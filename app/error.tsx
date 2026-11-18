@@ -30,6 +30,7 @@ export default function ErrorPage({ error, retry, reset }: { error: Error & { di
           </button>
         </p>
         <p style={{ margin: "0 0 18px" }}>
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full reload is the point after a crash */}
           <a style={link} href="/">Home</a>{"  "}
           <a style={link} href="/tldr">The short version</a>{"  "}
           <a style={link} href="/resume">Resume</a>{"  "}

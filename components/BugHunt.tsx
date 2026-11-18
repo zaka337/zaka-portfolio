@@ -50,7 +50,7 @@ export default function BugHunt() {
     if (!target || squashedList().includes(target.id) || timesSeen(target.id) >= 2) return;
 
     let cancelled = false;
-    let raf = 0;
+    const raf = 0;
     let wait = 0;
 
     // It waits for a quiet moment: not during the tour, the page crumble or the receipt

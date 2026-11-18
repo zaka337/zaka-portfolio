@@ -173,7 +173,7 @@ export default function PortraitSheet({ openOnMount }: { openOnMount?: boolean }
   }, [fail]);
 
   /* ---- the camera ---- */
-  const useCamera = useCallback(async () => {
+  const startCamera = useCallback(async () => {
     if (!navigator.mediaDevices?.getUserMedia || typeof WebAssembly === "undefined") { fail(TXT.noCamera); return; }
     reset();
     const id = run.current;
@@ -256,7 +256,7 @@ export default function PortraitSheet({ openOnMount }: { openOnMount?: boolean }
   }, [fail, makeAndDraw, reset, stopCamera]);
 
   /* ---- a photo instead ---- */
-  const usePhoto = useCallback(async (file: File) => {
+  const readPhoto = useCallback(async (file: File) => {
     reset();
     const id = run.current;
     setErr(""); setNote(""); setHint("Reading your picture..."); setPhase("reading");
@@ -356,7 +356,7 @@ export default function PortraitSheet({ openOnMount }: { openOnMount?: boolean }
             <input type="text" value={name} maxLength={24} autoComplete="off" spellCheck={false} placeholder="Your name" onChange={(e) => setName(e.target.value)} />
           </label>
           <div className="zp-actions">
-            <button type="button" className="zp-btn" data-primary data-first onClick={() => void useCamera()}>Use my camera</button>
+            <button type="button" className="zp-btn" data-primary data-first onClick={() => void startCamera()}>Use my camera</button>
             <button type="button" className="zp-btn" onClick={() => fileRef.current?.click()}>Choose a photo</button>
           </div>
           <p className="zp-fine"><b>Private.</b> {TXT.fine}</p>
@@ -373,7 +373,7 @@ export default function PortraitSheet({ openOnMount }: { openOnMount?: boolean }
           <h2 id="zp-title" className="zp-title" style={{ fontSize: "clamp(32px,6vw,52px)" }}>Hm.</h2>
           <p className="zp-err">{err}</p>
           <div className="zp-actions">
-            <button type="button" className="zp-btn" data-primary data-first onClick={() => void useCamera()}>Try the camera</button>
+            <button type="button" className="zp-btn" data-primary data-first onClick={() => void startCamera()}>Try the camera</button>
             <button type="button" className="zp-btn" onClick={() => fileRef.current?.click()}>Choose a photo</button>
             <button type="button" className="zp-btn" onClick={close}>Close</button>
           </div>
@@ -431,7 +431,7 @@ export default function PortraitSheet({ openOnMount }: { openOnMount?: boolean }
         )}
       </div>
 
-      <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void usePhoto(f); }} />
+      <input ref={fileRef} type="file" accept="image/*" hidden onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) void readPhoto(f); }} />
     </div>
   );
 }

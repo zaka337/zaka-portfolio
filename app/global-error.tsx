@@ -22,6 +22,7 @@ export default function GlobalError({ error, retry, reset }: { error: Error & { 
               </button>
             </p>
             <p style={{ margin: "0 0 18px" }}>
+              {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full reload is the point after a crash */}
               <a style={link} href="/">Home</a>{"  "}
               <a style={link} href="/resume">Resume</a>
             </p>

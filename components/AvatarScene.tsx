@@ -706,7 +706,7 @@ export default function AvatarScene() {
       if (n >= 8) window.clearInterval(id);
     }, 3000);
     return () => { window.clearInterval(id); window.removeEventListener("pointerdown", touch, true); };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+   
   }, [mode]);
 
   return (

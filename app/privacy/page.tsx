@@ -100,7 +100,7 @@ export default function PrivacyPage() {
           <section>
             <h2>Supporting the game</h2>
             <p>
-              The game's results screen has a link to a page where you can support it. Nothing is loaded from that page unless you
+              The game{"'"}s results screen has a link to a page where you can support it. Nothing is loaded from that page unless you
               follow the link; once you do, you are on another service with its own privacy rules.
             </p>
           </section>

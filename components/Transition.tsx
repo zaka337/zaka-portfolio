@@ -122,7 +122,7 @@ export default function Transition() {
       timers.current.forEach((t) => window.clearTimeout(t));
       timers.current = [];
     };
-  // eslint-disable-next-line react-hooks/exhaustive-deps
+   
   }, [router]);
 
   if (!run) return null;

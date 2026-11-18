@@ -216,7 +216,7 @@ export default function MiniMayhem() {
   }, [screen, racer, faceOpen]);
 
   // the face booth hands over a finished face
-  const useFace = (sf: Selfie | null) => {
+  const applyFace = (sf: Selfie | null) => {
     engine.current?.setSelfie(sf);
     saveSelfie(sf);
     setFace(sf ? { thumb: sf.canvas.toDataURL("image/png") } : null);
@@ -314,14 +314,14 @@ export default function MiniMayhem() {
                 {face ? <img src={face.thumb} alt="" width={24} height={24} /> : <i className="mm-facedot" aria-hidden="true" />}
                 {face ? "YOUR FACE IS ON" : "ADD YOUR FACE"}
               </button>
-              {face && <button type="button" className="mm-chip" aria-label="Remove your face" onClick={() => useFace(null)}>{'\u00d7'}</button>}
+              {face && <button type="button" className="mm-chip" aria-label="Remove your face" onClick={() => applyFace(null)}>{'\u00d7'}</button>}
             </span>
           )}
           <button type="button" className="mm-chip" aria-pressed={muted} onClick={toggleMute}>SOUND {muted ? "OFF" : "ON"}</button>
         </div>
       )}
 
-      {screen === "select" && faceOpen && <FaceBooth onUse={(sf) => useFace(sf)} onClose={() => setFaceOpen(false)} />}
+      {screen === "select" && faceOpen && <FaceBooth onUse={(sf) => applyFace(sf)} onClose={() => setFaceOpen(false)} />}
 
       {screen === "select" && (
         <div className="mm-select">

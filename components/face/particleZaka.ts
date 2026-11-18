@@ -91,7 +91,7 @@ export function sampleHead(model: THREE.Object3D, meshes: THREE.Mesh[], cutY: nu
     const z = wp[a * 3 + 2] * wa + wp[b * 3 + 2] * wb + wp[c * 3 + 2] * wc;
     home[p * 3] = x; home[p * 3 + 1] = y; home[p * 3 + 2] = z;
     center.x += x; center.y += y; center.z += z;
-    let col = flat[mi];
+    const col = flat[mi];
     const T = tex[mi];
     let rr = col.r, gg = col.g, bb = col.b;
     if (T && uv) {

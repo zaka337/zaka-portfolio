@@ -66,7 +66,7 @@ export default function Reveal({
       io.unobserve(el);
       revealCallbacks.delete(el);
     };
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []);  
 
   const durationVal = duration !== undefined ? `${duration}ms` : "var(--duration-slow)";
   const easing      = `var(--ease-out)`;
