@@ -21,7 +21,7 @@ A visitor's face, drawn live in ink by the five cursors from the home screen (Ne
 - MediaPipe's engine tries to POST anonymous usage logs to `odml.pa.googleapis.com/v1/log` (found when the network test failed in dev, where
   there is no CSP). In production the CSP (`connect-src 'self'`) blocks it. `blockTrackerTelemetry()` in `components/portrait/tracker.ts`
   stops the attempt everywhere (fetch, XHR and sendBeacon to that one address only), so the privacy sentence is true by construction.
-  The older camera mirror (`components/LookBack.tsx`) does not have this guard yet: it relies on the CSP alone.
+  The camera mirror (`components/LookBack.tsx`) calls the same guard.
 - The test `portrait-int.cjs` asserts: same-origin requests only, no non-GET requests, camera tracks `ended` right after capture and on close.
 
 ## Files

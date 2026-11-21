@@ -16,7 +16,7 @@ export interface Tracker {
 /* MediaPipe's engine can report anonymous usage to a Google address (odml.pa.googleapis.com). The site's Content-Security-Policy already
    stops that in production; this stops the attempt everywhere (development, a changed policy), so "nothing leaves your device" is true
    by construction. Only that one address is touched: every other request goes through as before. */
-function blockTrackerTelemetry() {
+export function blockTrackerTelemetry() {
   const w = window as unknown as { __zkNoLog?: boolean };
   if (w.__zkNoLog) return;
   w.__zkNoLog = true;

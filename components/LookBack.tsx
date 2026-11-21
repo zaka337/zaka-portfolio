@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import type { FaceLandmarker } from "@mediapipe/tasks-vision";
 import { mirror, mirrorFace, resetMirrorFace, poseFromMatrix, toBlend, expressionFromBlend, type Blend, type MirrorFace } from "@/lib/mirror";
 import { found } from "@/lib/secrets";
+import { blockTrackerTelemetry } from "@/components/portrait/tracker";
 import "./lookback.css";
 
 /* Look back: the avatar copies the visitor's head. Run `camera` in the secret terminal (or press
@@ -114,6 +115,7 @@ export default function LookBack() {
 
     show("loading", "Loading the face tracker (about 6 MB, once)...");
     try {
+      blockTrackerTelemetry(); // the same guard as "Get drawn": MediaPipe never reports usage to Google
       const vision = await import("@mediapipe/tasks-vision");
       if (cancelled) return;
       const fileset = await vision.FilesetResolver.forVisionTasks("/mediapipe/wasm");
