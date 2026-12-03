@@ -1,0 +1,78 @@
+/* The tesseract prototype (components/tesseract/TesseractLab.tsx). Every rule starts with .tl */
+
+.tl-root {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--paper);
+  background-image: radial-gradient(rgba(var(--ink-rgb), 0.14) 1px, transparent 1.5px);
+  background-size: 28px 28px;
+  color: var(--ink);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.tl-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; pointer-events: auto; } /* the site's global `canvas { pointer-events: none }` is for the 3D head: this one must take clicks and drags */
+
+.tl-top { position: absolute; z-index: 3; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; gap: 12px; padding: 16px clamp(16px, 3vw, 36px); pointer-events: none; }
+.tl-top > * { pointer-events: auto; }
+.tl-back, .tl-tag { font: 700 11px/1.3 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink); text-decoration: none; }
+.tl-back:hover { text-decoration: underline; }
+.tl-tag { color: var(--ink-50); text-align: right; }
+
+.tl-title { position: absolute; z-index: 2; left: clamp(16px, 3vw, 36px); bottom: clamp(70px, 12vh, 120px); max-width: min(30ch, 44vw); pointer-events: none; }
+.tl-eyebrow { margin: 0 0 8px; font: 700 11px/1.3 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-50); }
+.tl-title h1 { margin: 0 0 12px; font-size: clamp(36px, 5.6vw, 84px); line-height: 0.9; font-weight: 900; letter-spacing: -0.04em; }
+.tl-lede { margin: 0; font-size: clamp(13px, 1.1vw, 16px); line-height: 1.5; color: var(--ink-70); }
+
+.tl-hud { position: absolute; z-index: 2; right: clamp(72px, 6vw, 96px); bottom: clamp(70px, 12vh, 120px); text-align: right; pointer-events: none; }
+.tl-hud span { display: block; font: 700 10px/1.3 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.14em; color: var(--ink-50); }
+.tl-hud b { display: block; margin-top: 4px; font-size: clamp(18px, 2vw, 28px); font-weight: 900; letter-spacing: -0.02em; text-transform: uppercase; }
+
+.tl-controls { position: absolute; z-index: 3; left: 50%; bottom: clamp(14px, 3vh, 28px); transform: translateX(-50%); display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: max-content; max-width: calc(100% - 32px); }
+.tl-btn {
+  font: 700 11px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 10px 14px; border: 1px solid var(--ink); border-radius: 999px; background: rgba(var(--paper-rgb), 0.92); color: var(--ink); cursor: pointer;
+}
+.tl-btn:hover, .tl-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.tl-btn:focus-visible, .tl-go:focus-visible, .tl-back:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+.tl-panel {
+  position: absolute; z-index: 4; right: clamp(12px, 3vw, 36px); top: clamp(70px, 12vh, 110px);
+  width: min(280px, calc(100% - 24px)); padding: 14px 16px 16px;
+  background: var(--paper); border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--ink);
+  animation: tl-in 0.4s var(--ease-out, ease) both;
+}
+.tl-sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.tl-panel h2 { margin: 0 0 10px; font-size: clamp(28px, 3.4vw, 44px); line-height: 0.95; font-weight: 900; letter-spacing: -0.03em; text-transform: uppercase; }
+.tl-panel p { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--ink-70); }
+.tl-panel .tl-eyebrow { margin-bottom: 10px; }
+.tl-chips { font: 700 11px/1.5 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.04em; color: var(--ink) !important; }
+.tl-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.tl-go { font: 700 12px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.08em; text-transform: uppercase; padding: 11px 16px; background: var(--ink); color: var(--paper); border-radius: 999px; text-decoration: none; }
+@keyframes tl-in { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
+
+.tl-list { position: absolute; left: -9999px; top: 0; }
+.tl-list:focus-within { left: 16px; top: 52px; z-index: 5; display: flex; flex-direction: column; gap: 6px; padding: 12px; background: var(--paper); border: 1px solid var(--ink); }
+.tl-list a { color: var(--ink); font-weight: 700; }
+
+@media (max-width: 760px) {
+  .tl-title { max-width: 62vw; bottom: auto; top: 54px; }
+  .tl-title h1 { font-size: clamp(34px, 11vw, 52px); }
+  .tl-lede { display: none; }
+  .tl-hud { bottom: 128px; right: 16px; }
+  .tl-panel { top: auto; bottom: 86px; right: 64px; left: 12px; width: auto; animation: none; box-shadow: 4px 4px 0 var(--ink); }
+}
+@media (prefers-reduced-motion: reduce) { .tl-panel { animation: none; } }
+
+/* the index of the eight cells: a button each, on a wide screen only (on a phone, "Next cell" does the job) */
+.tl-index { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; pointer-events: auto; }
+.tl-index button {
+  display: flex; align-items: baseline; gap: 8px; width: 100%; padding: 6px 0; border: 0; background: none; cursor: pointer; text-align: left;
+  font: 700 11px/1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-70);
+}
+.tl-index button span { color: var(--ink-50); }
+.tl-index button:hover, .tl-index button[data-front], .tl-index button[aria-current="true"] { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.tl-index button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 760px) { .tl-index { display: none; } }
