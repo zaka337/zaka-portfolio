@@ -37,6 +37,7 @@ export const HUB: HubGroup[] = [
       { id: "call", title: "Find a call time", blurb: "See the hours we are both working in your own time zone, and send a call request.", href: "/hire#call", tags: ["FREE"] },
       { id: "estimate", title: "Project estimate", blurb: "Say what you need and how big it is, and get a rough timeline.", href: "/hire#estimate", tags: ["FREE", "TIMELINE, NOT A PRICE"] },
       { id: "qa", title: "QA challenge", blurb: "Six bugs are hidden in a made-up checkout. Find them, then see the Playwright check that would catch each one.", href: "/qa-challenge", tags: ["A GAME FOR TESTERS"] },
+      { id: "portrait", title: "Get drawn", blurb: "Five cursors draw your portrait in ink, live, and you can save it as a card. Your camera or photo stays on your device: nothing is uploaded.", href: "/?portrait", tags: ["FREE", "STAYS ON YOUR DEVICE"] },
     ],
   },
   {

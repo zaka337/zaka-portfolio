@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { pickVoice } from "@/lib/speech";
+import { setSound, soundOn } from "@/lib/sound";
 import "./access.css";
 
 /* The reading and access toolbar: a small "Aa" button on every page that opens a panel with
@@ -88,6 +89,8 @@ export default function Access() {
   const [rate, setRate] = useState(1);
   const [canSpeak, setCanSpeak] = useState(true);
   const [reloading, setReloading] = useState(false);
+  const [snd, setSnd] = useState(false); // the site's little sounds (lib/sound.ts): the same switch as `sound` in the terminal
+  useEffect(() => { if (open) setSnd(soundOn()); }, [open]);
   const btn = useRef<HTMLButtonElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const blocks = useRef<HTMLElement[]>([]);
@@ -258,6 +261,8 @@ export default function Access() {
           <Switch label="Easy-read font" hint="Clear letters, more space" on={prefs.easy} onChange={(v) => update({ ...prefs, easy: v })} />
           <Switch label="High contrast" hint="Stronger text and lines" on={prefs.contrast} onChange={(v) => update({ ...prefs, contrast: v })} />
           <Switch label="Calm mode" hint={reloading ? "Reloading..." : "No motion. Reloads the page"} on={prefs.calm} onChange={setCalm} />
+          {/* inside the tap: this is the moment a browser allows audio to start */}
+          <Switch label="Sound" hint="Soft clicks, page turns, the intro's music" on={snd} onChange={(v) => setSnd(setSound(v) ? v : false)} />
 
           <div className="ax-row ax-read">
             <span className="ax-label" id="ax-l-read">Read this page aloud</span>

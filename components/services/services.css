@@ -36,7 +36,7 @@
 
 .sv-hero { padding: clamp(36px, 7vh, 84px) var(--pad) clamp(28px, 5vh, 56px); border-bottom: 1px solid var(--ink); }
 .sv-jump { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 26px 0 0; }
-.sv-jump a { font-size: 0.78rem; font-weight: 700; color: var(--ink); text-underline-offset: 4px; }
+.sv-jump a { display: inline-flex; align-items: center; min-height: 28px; font-size: 0.78rem; font-weight: 700; color: var(--ink); text-underline-offset: 4px; } /* 28 px tall: a comfortable tap target (WCAG 2.2 asks for 24) */
 .sv-jump a:hover { text-decoration-thickness: 2px; }
 
 /* ── The four offers ────────────────────────────────────────────── */

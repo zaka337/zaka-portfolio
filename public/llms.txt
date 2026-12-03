@@ -31,6 +31,7 @@ This is his portfolio site: a 3D interactive site with a live avatar, case studi
 ## Play
 - [MINI MAYHEM](https://zaka-portfolio-two.vercel.app/mini-mayhem): a free 3D racing game in the browser. Four tiny cars with giant cartoon heads, three laps around an island.
 - [QA challenge](https://zaka-portfolio-two.vercel.app/qa-challenge): six bugs hidden in a made-up checkout. Find them, then see the Playwright check that would catch each one.
+- [Get drawn](https://zaka-portfolio-two.vercel.app/?portrait): five cursors draw your portrait in ink from your camera or a photo, and you can save it as a card. Free; your picture stays on your device and nothing is uploaded.
 
 ## Elsewhere
 - GitHub: https://github.com/zaka337

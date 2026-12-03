@@ -25,6 +25,8 @@ export interface Project {
   facts: { value: string; label: string }[];
   outcome: string[];
   note?: string;
+  /** Optional: what the work taught, written from what actually happened (shown as "What I learned" when present) */
+  learned?: { title: string; text: string }[];
 
   live?: string;
   repo?: string;
@@ -332,13 +334,21 @@ export const PROJECTS: Project[] = [
     points: ["Cursor-tracking WebGL avatar", "Scroll-driven About and Projects pages", "A working Nokia 3310 contact page"],
     chips: ["Next.js", "React", "Three.js", "TypeScript"],
     summary:
-      "This portfolio. A rigged 3D avatar follows your cursor, the About and Projects pages play out as scroll stories, and the contact page is a working Nokia 3310 plus a project brief builder.",
+      "This portfolio. A rigged 3D avatar follows your cursor, five labelled cursors build the home screen in front of you, the contact page is a working Nokia 3310, and a camera feature draws your portrait in ink without your picture ever leaving your device.",
     goal:
-      "A portfolio that shows the work by being the work: real-time 3D, careful motion and interaction details, while staying fast, accessible and easy to find in search.",
+      "A portfolio that shows the work by being the work: real-time 3D, careful motion and interaction details, while staying fast, accessible, private and easy to find in search.",
     built: [
       {
         title: "3D avatar",
         text: "A rigged avatar rendered with React Three Fiber. The head tracks the cursor, breathes and drifts while idle, nods when clicked, and the lighting and materials are tuned so it looks like a person rather than a flat model.",
+      },
+      {
+        title: "The intro",
+        text: "On a first visit five labelled cursors (Next.js, React, TypeScript, Three.js, CSS) build the home screen and draw the avatar's head in ink before the real 3D head fades in. It starts only once the head has finished building. A click, key press or scroll skips it, and it never plays for people who prefer less motion. Its soundtrack is synthesised in the browser and stays off until you tap for sound.",
+      },
+      {
+        title: "Get drawn",
+        text: "Your camera or a photo is read by a face tracker running inside the page, and the same five cursors draw it in ink onto a card you can save or share. The camera switches off the moment the picture is taken, and nothing is uploaded or stored.",
       },
       {
         title: "Scroll stories",
@@ -349,22 +359,50 @@ export const PROJECTS: Project[] = [
         text: "A working Nokia 3310 with a menu and multi-tap messaging, and a project brief builder that composes a ready-to-send email.",
       },
       {
-        title: "Performance and search",
-        text: "Compressed model and screenshots, a loading screen, structured data, a sitemap and a case study for each project.",
+        title: "Tools and a game",
+        text: "A website health check, a job-fit checker, a call-time helper, a project estimator, a QA challenge and a playable 3D racing game, all on the same site.",
+      },
+      {
+        title: "Performance, search and offline",
+        text: "Compressed model and screenshots, a loading screen, structured data, a sitemap, a case study for each project, and an installable offline version of the whole site.",
       },
     ],
     stack: [
       { group: "Framework", items: ["Next.js", "React 19", "TypeScript"] },
       { group: "3D", items: ["Three.js", "React Three Fiber"] },
+      { group: "Face tracking", items: ["MediaPipe (runs in the browser)"] },
+      { group: "Sound", items: ["Web Audio (no audio files)"] },
       { group: "Hosting", items: ["Vercel"] },
     ],
     facts: [
-      { value: "1", label: "rigged 3D avatar" },
+      { value: "5", label: "cursors that build the home screen" },
+      { value: "0", label: "pictures uploaded by Get drawn" },
+      { value: "0", label: "audio files: every sound is synthesised" },
       { value: "6", label: "case studies" },
     ],
     outcome: [
       "Live on Vercel.",
       "Structured data and a sitemap in place for search engines.",
+      "Installable as an offline app.",
+      "The intro and the portrait drawing turn their animation off for people who prefer reduced motion.",
+    ],
+    learned: [
+      {
+        title: "Wait for the slow part before animating",
+        text: "The 3D head freezes the page in waves while it builds. An intro that started at the same time dropped frames, so it now waits for the head to be ready. Measured on a laptop's integrated graphics, the slowest frame during the intro went from over 400 ms to under 30 ms.",
+      },
+      {
+        title: "Check what leaves the device",
+        text: "The face tracker's own library tried to send anonymous usage reports to Google. A browser test that logs every network request caught it. The page now blocks it, and the site's security policy blocks it as well, so nothing from the camera feature leaves the visitor's device.",
+      },
+      {
+        title: "Browsers decide when sound can start",
+        text: "Audio can only start after a tap, and the intro starts by itself. Instead of fighting that, the intro offers a small \"Tap for sound\" button and stays silent until it is pressed.",
+      },
+      {
+        title: "Browser tests find what you cannot see",
+        text: "Running the portrait feature in a real browser found three bugs before any visitor did: Escape did nothing after clicking a blank part of the sheet, a progress ring was the wrong shape, and a drawing ran past the edge of its card.",
+      },
     ],
     live: SITE_URL,
     repo: `${GH}/zaka-portfolio`,

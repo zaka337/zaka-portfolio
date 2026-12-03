@@ -11,7 +11,7 @@ export default function ToolsDoor() {
   return (
     <div className="home-tools-wrap">
       <div className="home-enter home-enter-5">
-        <Link href="/tools" prefetch={false} className="home-tools" aria-label="Free tools and services: a website health check, AI testing, hiring tools and more">
+        <Link href="/tools" prefetch={false} className="home-tools" aria-label="Free tools &amp; services: a website health check, AI testing, hiring tools and more">
           <span>{HUB_TEASER}</span>
           <span className="home-tools-arrow" aria-hidden="true">{'→'}</span>
         </Link>

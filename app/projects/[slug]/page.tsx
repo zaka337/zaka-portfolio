@@ -186,6 +186,21 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
         </div>
       </section>
 
+      {/* What the work taught: only shown for a project that has it written (lib/projects.ts, `learned`) */}
+      {p.learned && p.learned.length > 0 && (
+        <section className="cs-sec">
+          <h2 className="cs-h2">What I learned</h2>
+          <ul className="cs-built">
+            {p.learned.map((l) => (
+              <li key={l.title}>
+                <h3>{l.title}</h3>
+                <p>{l.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
       {/* Proof: the project checked for real, while the visitor watches */}
       {(p.live || p.repo) && (
         <section className="cs-sec">

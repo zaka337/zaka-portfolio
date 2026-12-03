@@ -242,7 +242,7 @@
 }
 .cs-more a + a { border-left: 1px solid var(--ink); text-align: right; align-items: flex-end; }
 .cs-more a:hover { background: var(--ink); color: var(--paper); }
-.cs-more span { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.22em; opacity: 0.55; }
+.cs-more span { font-size: 0.62rem; font-weight: 700; letter-spacing: 0.22em; opacity: 0.72; } /* 0.55 measured under the 4.5:1 text contrast minimum */
 .cs-more strong { font-size: clamp(1.4rem, 3.4vw, 3.4rem); font-weight: 900; letter-spacing: -0.035em; line-height: 0.95; text-transform: uppercase; }
 
 .cs-cta { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; text-align: center; padding: clamp(56px, 12vh, 140px) var(--pad); }

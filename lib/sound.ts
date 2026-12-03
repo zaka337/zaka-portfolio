@@ -236,10 +236,10 @@ export function cue(name: CueName, o: CueOpts = {}) {
       burst(t, Math.max(0.1, Math.min(d, 1.2)), { type: "lowpass", from: 700, to: 2200, q: 0.6, gain: 0.11 * g });
       break;
     case "slide": // a block of paper slides in
-      burst(t, Math.max(0.12, Math.min(d, 0.6)), { type: "bandpass", from: 600, to: 2200, q: 0.7, gain: 0.1 * g });
+      burst(t, Math.max(0.12, Math.min(d, 0.6)), { type: "bandpass", from: 600, to: 2200, q: 0.7, gain: 0.075 * g });
       break;
     case "zip": // a guide line is dragged down the page
-      burst(t, Math.max(0.1, Math.min(d, 0.5)), { type: "bandpass", from: 1000, to: 5200, q: 0.9, gain: 0.08 * g });
+      burst(t, Math.max(0.1, Math.min(d, 0.5)), { type: "bandpass", from: 1000, to: 5200, q: 0.9, gain: 0.065 * g });
       break;
     case "pop": // a badge pops into place
       tone(t, 0.1, { from: n * 0.8, to: n * 1.25, gain: 0.06 * g });
@@ -250,14 +250,14 @@ export function cue(name: CueName, o: CueOpts = {}) {
       tone(t, 0.06, { from: n * 0.5, gain: 0.05 * g });
       break;
     case "chord": // the shared click: one soft chord, a low thump and a click
-      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(t + i * 0.012, 0.9, { type: "triangle", from: f, gain: 0.035 * g }));
+      [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => tone(t + i * 0.012, 0.9, { type: "triangle", from: f, gain: 0.045 * g }));
       tone(t, 0.7, { type: "triangle", from: 130.81, gain: 0.07 * g });
-      tone(t, 0.22, { from: 110, to: 52, gain: 0.2 * g });
+      tone(t, 0.22, { from: 110, to: 52, gain: 0.26 * g });
       burst(t, 0.03, { type: "highpass", from: 2200, q: 0.9, gain: 0.2 * g });
       break;
     case "bloom": // the real head comes in: a rising sweep, then four bright notes
-      burst(t, 0.85, { type: "bandpass", from: 300, to: 2600, q: 0.7, gain: 0.14 * g });
-      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(t + 0.12 + i * 0.075, 0.7, { from: f, gain: 0.07 * g }));
+      burst(t, 0.85, { type: "bandpass", from: 300, to: 2600, q: 0.7, gain: 0.15 * g });
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(t + 0.12 + i * 0.075, 0.7, { from: f, gain: 0.08 * g }));
       break;
     case "hello": // the head's own hello
       tone(t, 0.1, { from: 988, gain: 0.07 * g });

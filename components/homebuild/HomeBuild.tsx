@@ -32,6 +32,7 @@ export default function HomeBuild() {
   // So while it runs, a small "Tap for sound" button is offered unless the audio is already awake. The tap turns sound on for good
   // (the same switch as `sound` in the terminal) and the rest of the build is heard.
   const [snd, setSnd] = useState<"hidden" | "ask" | "thanks">("hidden");
+  const [go, setGo] = useState(false); // the choreography has started (the loader is gone): the skip and sound buttons show
   const thanksTimer = useRef(0);
   const onSound = () => {
     const ok = setSound(true); // inside the tap: this is what lets the browser start the audio
@@ -42,7 +43,7 @@ export default function HomeBuild() {
   };
   useEffect(() => {
     // offered the moment the choreography really starts (after the loader), not while the loader still covers the page
-    const onPlay = () => setSnd(audioRunning() ? "hidden" : "ask");
+    const onPlay = () => { setGo(true); setSnd(audioRunning() ? "hidden" : "ask"); };
     window.addEventListener("zk-build-play", onPlay);
     return () => { window.removeEventListener("zk-build-play", onPlay); window.clearTimeout(thanksTimer.current); };
   }, []);
@@ -77,6 +78,7 @@ export default function HomeBuild() {
           // add the classes and start in the same task: no frame is painted in between, so the home never flashes
           if (replay) root.classList.remove("zb-done", "zb-head");
           root.classList.add("zb");
+          setGo(false);
           handle = startBuild(layer, { lite, seek: Number.isFinite(seek) ? seek : undefined, speed: Number.isFinite(speed) ? speed : undefined });
           if (handle) w.__zb = handle;
           else root.classList.remove("zb");
@@ -105,10 +107,14 @@ export default function HomeBuild() {
 
   return (
     <>
-    <button type="button" className="zb-sound" data-state={snd} onClick={onSound} aria-label="Turn on sound for this intro">
-      <svg viewBox="0 0 20 16" width="16" height="13" aria-hidden="true"><path d="M1 5.5h3.6L9 2v12L4.6 10.5H1z" /><path d="M12.2 5.2c1.4 1.5 1.4 4.1 0 5.6M14.6 3c2.6 2.7 2.6 7.3 0 10" /></svg>
-      <span>{snd === "thanks" ? "Sound on" : "Tap for sound"}</span>
-    </button>
+    {/* While the intro plays: "Skip intro" (any click, key press or scroll skips too: this says so) and, unless the audio is already awake, "Tap for sound" */}
+    <div className="zb-bar" data-go={go ? "" : undefined}>
+      <button type="button" className="zb-sound" data-state={snd} onClick={onSound}>
+        <svg viewBox="0 0 20 16" width="16" height="13" aria-hidden="true"><path d="M1 5.5h3.6L9 2v12L4.6 10.5H1z" /><path d="M12.2 5.2c1.4 1.5 1.4 4.1 0 5.6M14.6 3c2.6 2.7 2.6 7.3 0 10" /></svg>
+        <span>{snd === "thanks" ? "Sound on" : "Tap for sound"}</span>
+      </button>
+      <button type="button" className="zb-skip">Skip intro</button>
+    </div>
     <div ref={ref} className="zb-layer" aria-hidden="true">
       <div className="zb-grid" data-zb-el="grid" />
       <svg className="zb-marks" data-zb-el="marks"><path d="" /></svg>
