@@ -51,6 +51,10 @@
 .sv-time { display: flex; flex-direction: column; gap: 4px; margin: 22px 0; padding: 12px 0; border-top: 1px solid rgba(var(--ink-rgb), 0.25); border-bottom: 1px solid rgba(var(--ink-rgb), 0.25); }
 .sv-time b { font-size: 1.25rem; font-weight: 900; letter-spacing: -0.02em; }
 
+.sv-more { margin: 0 0 18px; }
+.sv-more a { display: inline-flex; align-items: center; min-height: 28px; font-size: 0.86rem; font-weight: 700; color: var(--ink); text-underline-offset: 4px; }
+.sv-more a:hover { text-decoration-thickness: 2px; }
+
 .sv-btn {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 48px; padding: 0 22px;

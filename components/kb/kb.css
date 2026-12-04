@@ -1,0 +1,162 @@
+/* The guides, the glossary and the service detail pages (app/guides, app/glossary, app/services/[slug]).
+   Same paper and ink as the rest of the site. These are plain reading pages: no animation on the first screen (a headline
+   that starts invisible costs the largest-contentful-paint score), no scripts of their own. The global reduced-motion
+   rule in app/globals.css covers the little hover movement that is here. */
+
+.kb-root {
+  width: 100%;
+  min-height: 100dvh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  overflow-x: clip;
+  --pad: clamp(20px, 5vw, 64px);
+}
+
+.kb-nav {
+  position: sticky; top: 0; z-index: 100;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  height: 52px; padding: 0 var(--pad);
+  border-bottom: 1px solid var(--ink); background: var(--paper);
+  font-size: clamp(0.52rem, 0.78vw, 0.68rem); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-50);
+}
+.kb-nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink-50); text-decoration: none; transition: color 0.15s; }
+.kb-nav a:hover { color: var(--ink); }
+.kb-nav a:last-child { justify-content: flex-end; }
+
+.kb-wrap { max-width: 1100px; margin: 0 auto; padding: clamp(28px, 5vh, 56px) var(--pad) clamp(40px, 8vh, 90px); }
+.kb-col { max-width: 46rem; }
+
+.kb-micro { margin: 0; font-size: 0.6rem; font-weight: 800; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink-50); }
+
+/* breadcrumb */
+.kb-crumbs ol { display: flex; flex-wrap: wrap; gap: 4px 10px; margin: 0; padding: 0; list-style: none; font-size: 0.74rem; font-weight: 600; color: var(--ink-50); }
+.kb-crumbs li + li::before { content: "/"; margin-right: 10px; color: var(--ink-50); }
+.kb-crumbs a { display: inline-flex; align-items: center; min-height: 28px; color: var(--ink-70); text-underline-offset: 3px; }
+.kb-crumbs a:hover { color: var(--ink); }
+
+.kb-h1 { margin: clamp(14px, 2.4vh, 24px) 0 0; font-size: clamp(2rem, 5.6vw, 3.9rem); font-weight: 900; line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance; }
+.kb-lead { margin: 20px 0 0; font-size: clamp(1.05rem, 1.6vw, 1.22rem); line-height: 1.55; color: var(--ink); }
+.kb-meta { margin: 16px 0 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 0.74rem; font-weight: 600; color: var(--ink-50); }
+
+/* the short box at the top: the numbers a reader came for */
+.kb-glance { margin: 28px 0 0; padding: 18px 20px; border: 1.5px solid var(--ink); border-radius: 2px; background: rgba(var(--ink-rgb), 0.04); }
+.kb-glance .kb-micro { margin-bottom: 8px; }
+.kb-glance ul { margin: 0; padding-left: 1.1em; font-size: 0.95rem; line-height: 1.6; }
+.kb-glance li { margin: 0 0 4px; }
+
+/* on this page */
+.kb-toc { margin: 26px 0 0; font-size: 0.86rem; }
+.kb-toc ol { margin: 8px 0 0; padding-left: 1.3em; line-height: 1.7; }
+.kb-toc a { display: inline-flex; align-items: center; min-height: 28px; color: var(--ink); text-underline-offset: 3px; } /* 28 px tall: WCAG 2.2 asks for 24 */
+
+/* the reading text */
+.kb-body h2 { margin: clamp(34px, 6vh, 56px) 0 0; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.025em; scroll-margin-top: 66px; text-wrap: balance; }
+.kb-body h3 { margin: 26px 0 0; font-size: 1.02rem; font-weight: 800; letter-spacing: -0.01em; scroll-margin-top: 66px; }
+.kb-body p { margin: 14px 0 0; font-size: 1rem; line-height: 1.7; color: var(--ink-70); }
+.kb-body ul, .kb-body ol { margin: 14px 0 0; padding-left: 1.3em; font-size: 1rem; line-height: 1.65; color: var(--ink-70); }
+.kb-body li { margin: 0 0 6px; padding-left: 3px; }
+.kb-body strong { color: var(--ink); font-weight: 800; }
+.kb-body a, .kb-faq a, .kb-see a, .kb-foot a, .kb-glance a { color: var(--ink); text-underline-offset: 3px; }
+.kb-body a:hover, .kb-faq a:hover, .kb-see a:hover { text-decoration-thickness: 2px; }
+.kb-body code, .kb-faq code, .kb-glance code { padding: 1px 5px; border-radius: 2px; background: rgba(var(--ink-rgb), 0.08); font: 500 0.88em ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink); overflow-wrap: anywhere; }
+.kb-ext { margin-left: 2px; font-size: 0.8em; }
+.kb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.kb-code { margin: 20px 0 0; }
+.kb-code figcaption { margin: 0 0 6px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: var(--ink-50); }
+.kb-code pre {
+  margin: 0; padding: 16px 18px;
+  border: 1.5px solid var(--ink); border-radius: 2px; background: rgba(var(--ink-rgb), 0.04);
+  font: 500 0.8rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink);
+  overflow-x: auto; white-space: pre; tab-size: 2;
+}
+.kb-code pre:focus-visible, .kb-tablewrap:focus-visible { outline: 3px solid rgba(var(--ink-rgb), 0.3); outline-offset: 2px; }
+.kb-code code { padding: 0; background: none; font: inherit; }
+
+.kb-tablewrap { margin: 20px 0 0; overflow-x: auto; border: 1px solid rgba(var(--ink-rgb), 0.3); }
+.kb-tablewrap table { width: 100%; border-collapse: collapse; font-size: 0.86rem; line-height: 1.5; }
+.kb-tablewrap caption { padding: 10px 12px; text-align: left; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; color: var(--ink-50); caption-side: top; }
+.kb-tablewrap th, .kb-tablewrap td { padding: 9px 12px; text-align: left; vertical-align: top; border-top: 1px solid rgba(var(--ink-rgb), 0.2); color: var(--ink-70); }
+.kb-tablewrap thead th { border-top: 1px solid var(--ink); font-size: 0.66rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); white-space: nowrap; }
+.kb-tablewrap tbody th { font-weight: 700; color: var(--ink); }
+.kb-tablewrap td code, .kb-tablewrap th code { white-space: nowrap; }
+
+.kb-note { margin: 22px 0 0; padding: 14px 18px; border-left: 4px solid var(--ink); background: rgba(var(--ink-rgb), 0.05); }
+.kb-body .kb-note p { margin: 0; font-size: 0.95rem; }
+.kb-body .kb-note p + p { margin-top: 8px; }
+.kb-note-t { font-weight: 800; color: var(--ink); }
+
+/* questions */
+.kb-faq { margin: clamp(34px, 6vh, 56px) 0 0; max-width: 46rem; }
+.kb-faq h2 { margin: 0; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.025em; }
+.kb-qs { margin-top: 18px; border-top: 1px solid var(--ink); }
+.kb-qs details { border-bottom: 1px solid rgba(var(--ink-rgb), 0.25); }
+.kb-qs summary { padding: 15px 0; font-size: 1.02rem; font-weight: 800; letter-spacing: -0.01em; cursor: pointer; }
+.kb-qs summary:focus-visible { outline: 3px solid rgba(var(--ink-rgb), 0.25); outline-offset: 2px; }
+.kb-qs p { margin: 0 0 16px; font-size: 0.97rem; line-height: 1.65; color: var(--ink-70); }
+
+/* further reading and see also */
+.kb-see { margin: clamp(30px, 5vh, 48px) 0 0; max-width: 46rem; }
+.kb-see h2 { margin: 0 0 8px; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-50); }
+.kb-see ul { margin: 0; padding-left: 1.2em; font-size: 0.95rem; line-height: 1.7; }
+.kb-see li { color: var(--ink-70); }
+.kb-see + .kb-see { margin-top: 22px; }
+
+/* easier and harder: the way through the pages */
+.kb-ladder { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: clamp(30px, 5vh, 48px) 0 0; max-width: 46rem; border: 1.5px solid var(--ink); }
+.kb-ladder a { display: flex; flex-direction: column; justify-content: center; gap: 4px; min-height: 84px; padding: 14px 18px; color: var(--ink); text-decoration: none; transition: background 0.2s, color 0.2s; }
+.kb-ladder a + a { border-left: 1.5px solid var(--ink); text-align: right; }
+.kb-ladder a:hover, .kb-ladder a:focus-visible { background: var(--ink); color: var(--paper); }
+.kb-ladder a:hover .kb-micro, .kb-ladder a:focus-visible .kb-micro { color: var(--paper); }
+.kb-ladder b { font-size: 0.98rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; }
+.kb-ladder .is-only { grid-column: 1 / -1; border-left: 0; text-align: left; }
+.kb-hublink { margin: 14px 0 0; font-size: 0.86rem; }
+.kb-hublink a { color: var(--ink); text-underline-offset: 3px; font-weight: 700; }
+
+/* the free checker, last on every guide */
+.kb-cta { margin: clamp(30px, 5vh, 48px) 0 0; max-width: 46rem; padding: 22px 22px 24px; border: 1.5px solid var(--ink); background: var(--ink); color: var(--paper); }
+.kb-cta h2 { margin: 6px 0 0; font-size: clamp(1.3rem, 2.6vw, 1.7rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.02em; }
+.kb-cta p { margin: 12px 0 0; font-size: 0.97rem; line-height: 1.6; color: rgba(var(--paper-rgb), 0.82); }
+.kb-cta .kb-micro { color: rgba(var(--paper-rgb), 0.7); }
+.kb-btn {
+  display: inline-flex; align-items: center; justify-content: center; margin-top: 18px;
+  min-height: 48px; padding: 0 22px;
+  border: 1.5px solid currentColor; border-radius: 2px; background: transparent; color: inherit;
+  font: 800 0.66rem/1 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none;
+  transition: background 0.2s, color 0.2s, transform 0.25s var(--ease-out);
+}
+.kb-cta .kb-btn { border-color: var(--paper); color: var(--paper); }
+.kb-cta .kb-btn:hover, .kb-cta .kb-btn:focus-visible { background: var(--paper); color: var(--ink); transform: translateY(-2px); }
+.kb-cta .kb-btn:focus-visible { outline: 3px solid rgba(var(--paper-rgb), 0.5); outline-offset: 3px; }
+.kb-btn.is-solid { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.kb-btn.is-solid:hover, .kb-btn.is-solid:focus-visible { background: transparent; color: var(--ink); transform: translateY(-2px); }
+.kb-acts { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* hubs: the list of pages */
+.kb-list { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid var(--ink); }
+.kb-list li { border-bottom: 1px solid rgba(var(--ink-rgb), 0.25); }
+.kb-list a { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 4px 14px; padding: 16px 0; color: var(--ink); text-decoration: none; }
+.kb-list a:hover b { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+.kb-list .kb-n { font-size: 0.7rem; font-weight: 800; letter-spacing: 0.18em; color: var(--ink-50); padding-top: 3px; }
+.kb-list b { display: block; font-size: 1.08rem; font-weight: 800; line-height: 1.25; letter-spacing: -0.01em; }
+.kb-list span.kb-d { display: block; margin-top: 4px; font-size: 0.9rem; line-height: 1.5; color: var(--ink-70); }
+
+/* service detail: the facts */
+.kb-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0; margin: 26px 0 0; border: 1.5px solid var(--ink); }
+.kb-facts > div { padding: 16px 18px; border-right: 1px solid rgba(var(--ink-rgb), 0.3); }
+.kb-facts > div:last-child { border-right: 0; }
+.kb-facts b { display: block; margin-top: 4px; font-size: 1.12rem; font-weight: 900; letter-spacing: -0.02em; }
+
+.kb-foot { margin: clamp(36px, 6vh, 60px) 0 0; padding-top: 18px; border-top: 1px solid var(--ink); font-size: 0.82rem; color: var(--ink-70); }
+.kb-foot ul { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; padding: 0; list-style: none; }
+.kb-foot a { display: inline-flex; align-items: center; min-height: 28px; }
+
+@media (max-width: 640px) {
+  .kb-ladder { grid-template-columns: 1fr; }
+  .kb-ladder a + a { border-left: 0; border-top: 1.5px solid var(--ink); text-align: left; }
+  .kb-code pre { font-size: 0.72rem; padding: 14px; }
+  .kb-facts > div { border-right: 0; border-bottom: 1px solid rgba(var(--ink-rgb), 0.3); }
+  .kb-facts > div:last-child { border-bottom: 0; }
+  .kb-btn { width: 100%; }
+}

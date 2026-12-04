@@ -176,6 +176,10 @@ export default function LlmcheckPage() {
             </p>
           </>
         )}
+        <p className="sv-lead lc-more">
+          The piece of work, step by step: <Link href="/services/ai-feature-quality-testing">quality checks for your AI feature</Link>{'. '}
+          A term used on this page, with a real example: <Link href="/glossary/flaky-test">flaky test</Link>{'.'}
+        </p>
       </section>
     </main>
   );

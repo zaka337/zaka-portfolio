@@ -45,6 +45,8 @@ const WHERE: Record<string, { label: string; to: string; external?: boolean }> =
   qa: { label: "the QA challenge", to: "/qa-challenge" },
   tldr: { label: "the one-screen summary", to: "/tldr" },
   tools: { label: "the tools and services", to: "/tools" },
+  guides: { label: "the website health check guides", to: "/guides" },
+  glossary: { label: "the QA glossary", to: "/glossary" },
   race: { label: "MINI MAYHEM", to: "/mini-mayhem" },
   home: { label: "home", to: "/" },
 };

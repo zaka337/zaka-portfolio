@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { GUIDE_OF_CHECK } from "@/lib/kb/checkGuides";
 import { useScrollUnlock } from "@/lib/scrollStory";
 import { SITE_URL } from "@/lib/site";
 import { SITEPULSE } from "@/lib/sitepulseLinks";
@@ -22,7 +23,7 @@ type Phase = "idle" | "running" | "done" | "error";
 
 const hostOf = (u: string) => { try { return new URL(u).host; } catch { return u; } };
 
-export default function SiteCheck() {
+export default function SiteCheck({ children }: { children?: React.ReactNode }) {
   useScrollUnlock();
   const [url, setUrl] = useState("");
   const [phase, setPhase] = useState<Phase>("idle");
@@ -176,6 +177,8 @@ export default function SiteCheck() {
         )}
       </section>
 
+      {children}
+
       <footer className="sc-foot">
         <p>Want someone to fix what it finds? <Link href="/services#audit">See how I can help</Link>{', or '}<Link href="/contact-me">send a project brief</Link>{'.'} More free tools: <Link href="/tools">all tools</Link>{'.'}</p>
       </footer>
@@ -246,6 +249,7 @@ function Result({ report, headingRef, copied, onCopy, onAgain }: { report: Repor
                 <div className="sc-item-h"><Tag status={r.status} /><h3 className="sc-item-t">{r.title}</h3></div>
                 <p className="sc-item-m">{r.message}</p>
                 {r.fix && <p className="sc-item-f"><b>Fix:</b> {r.fix}</p>}
+                {GUIDE_OF_CHECK[r.id] && <p className="sc-item-g"><Link href={`/guides/${GUIDE_OF_CHECK[r.id]}`} prefetch={false}>What this check means, and the exact rule</Link></p>}
                 {r.details && r.details.length > 0 && (
                   <ul className="sc-det">{r.details.map((d, i) => <li key={i}>{d}</li>)}</ul>
                 )}

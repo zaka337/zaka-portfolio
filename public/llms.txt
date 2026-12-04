@@ -23,10 +23,40 @@ This is his portfolio site: a 3D interactive site with a live avatar, case studi
 - [Website health check](https://zakaullahwaheed.com/tools/site-check): paste a web address and get a score and a fix for 35 checks of security headers, SEO, performance, accessibility and broken links. Free, nothing stored.
 - [llmcheck](https://zakaullahwaheed.com/tools/llmcheck): an open-source test runner for AI features: YAML test cases, repeated runs that catch flaky answers, a pass rate, JUnit reports. Works with any OpenAI-compatible endpoint.
 
+## Guides to the website health check
+- [All guides](https://zakaullahwaheed.com/guides): what each of the 35 checks of the free website health check means, how it is scored (the exact pass, warning and fail rules) and how to fix it. Eleven guides, from the simplest fix to the hardest.
+- [Title tag and meta description length](https://zakaullahwaheed.com/guides/title-tag-and-meta-description-length): a title of 10 to 60 characters and a meta description of 50 to 170 pass the website health check. What each check counts, and how to fix both.
+- [Image alt text, form labels and link names](https://zakaullahwaheed.com/guides/image-alt-text-form-labels-and-link-names): how the website health check judges image alt text, form field labels and link or button names, with the exact limits and the fix for each.
+- [One h1, heading order and the main landmark](https://zakaullahwaheed.com/guides/one-h1-heading-order-and-main-landmark): the website health check wants one h1, headings that go down one level at a time, and a main element. What each check counts and how to fix it.
+- [Viewport, canonical, lang, Open Graph and favicon tags](https://zakaullahwaheed.com/guides/viewport-canonical-lang-open-graph-and-favicon-tags): six small tags in the head of a page, what the website health check wants from each one, the exact pass and warning rules, and the line that fixes it.
+- [Page not indexed? Status, noindex, robots.txt and sitemap](https://zakaullahwaheed.com/guides/page-not-indexed-robots-txt-sitemap-and-noindex): why a page may stay out of search results: its status code, a noindex tag, a robots.txt block or no sitemap. What the health check tests and how to fix each.
+- [JSON-LD structured data errors](https://zakaullahwaheed.com/guides/json-ld-structured-data-errors): the website health check warns when a page has no JSON-LD and fails when a block is not valid JSON. What it can and cannot see, and how to do it safely.
+- [What counts as a broken link](https://zakaullahwaheed.com/guides/what-counts-as-a-broken-link): how the website health check tests links: which answers are broken, which are only blocked, how many it tries, and when a few broken links fail the page.
+- [Slow server response, compression and redirect chains](https://zakaullahwaheed.com/guides/slow-server-response-compression-and-redirect-chains): the four speed checks in the website health check: server response time, compression, HTML size and redirects. Exact limits, causes and fixes.
+- [HTTPS, the HTTP redirect, HSTS and mixed content](https://zakaullahwaheed.com/guides/https-redirect-hsts-and-mixed-content): four checks on keeping the connection safe: HTTPS, the redirect from HTTP, the HSTS header and mixed content. The exact rules and the fix for each.
+- [Security headers and cookie flags](https://zakaullahwaheed.com/guides/security-headers-and-cookie-flags): nosniff, clickjacking protection, Referrer-Policy, Permissions-Policy, server version leaks and cookie flags: the exact rules of the health check and the fix.
+- [Content-Security-Policy: unsafe-inline, nonces and hashes](https://zakaullahwaheed.com/guides/content-security-policy-unsafe-inline-and-nonces): what the website health check calls a weak Content-Security-Policy, why unsafe-inline is flagged, and the Next.js trade-off between nonces and static pages.
+
+## QA glossary
+- [QA glossary](https://zakaullahwaheed.com/glossary): testing terms explained with real examples from the QA challenge, the Zong Health Scanner and llmcheck.
+- [Regression testing](https://zakaullahwaheed.com/glossary/regression-testing): regression testing re-runs checks after every change to catch what broke. A plain definition, with real examples from a QA challenge and a scanner project.
+- [Boundary value analysis](https://zakaullahwaheed.com/glossary/boundary-value-analysis): boundary value analysis picks test inputs at the edges of a rule, because bugs gather there. Two real boundary bugs from a QA challenge, with the checks.
+- [Off-by-one error](https://zakaullahwaheed.com/glossary/off-by-one-error): an off-by-one error is a mistake of exactly one step at an edge, such as > instead of >=. A real example from a QA challenge, and the test that catches it.
+- [Double-submit bug](https://zakaullahwaheed.com/glossary/double-submit-bug): a double-submit bug turns one quick double-click into two orders or two payments. The real example from a QA challenge, the fix and the test that catches it.
+- [Visual regression testing](https://zakaullahwaheed.com/glossary/visual-regression-testing): visual regression testing compares a screenshot with an approved baseline and fails if too much changed. How the Zong scanner does it, and a Playwright test.
+- [Flaky test](https://zakaullahwaheed.com/glossary/flaky-test): a flaky test passes on some runs and fails on others with no code change. Why it happens, how to catch one with Playwright, and why AI answers are flaky.
+
 ## Work with him
 - [Services](https://zakaullahwaheed.com/services): five fixed-scope pieces of work (website health audit, automated tests, a Next.js marketing site, one automated workflow, quality checks for an AI feature), each with a written scope and timeline before work starts.
 - [Hire](https://zakaullahwaheed.com/hire): paste a job description to check the fit, find a call time in your time zone, or get a rough project estimate.
 - [Contact](https://zakaullahwaheed.com/contact-me): start a project brief or reach out directly.
+
+## Each service in detail
+- [Website health audit](https://zakaullahwaheed.com/services/website-health-audit): a website health audit: your live site checked for security headers, search basics, speed, accessibility and broken links, with a ranked list of fixes.
+- [Playwright test automation for web apps](https://zakaullahwaheed.com/services/playwright-test-automation): automated Playwright tests for the journeys that matter most (sign-up, login, checkout), running in your CI on every push with a clear pass or fail.
+- [A fast marketing website in Next.js](https://zakaullahwaheed.com/services/nextjs-marketing-website): a responsive Next.js and React marketing site of up to five pages, with titles, descriptions, sitemap and structured data set up, and speed checked.
+- [n8n workflow automation for one repetitive task](https://zakaullahwaheed.com/services/n8n-workflow-automation): one repetitive workflow built end to end with n8n and connected to your tools through their APIs, with error handling and alerts so it never fails silently.
+- [Quality checks for your AI feature](https://zakaullahwaheed.com/services/ai-feature-quality-testing): a test suite for your AI feature built with llmcheck: the facts it must get right, what it must never say, repeated runs to catch flaky answers, and CI.
 
 ## Play
 - [MINI MAYHEM](https://zakaullahwaheed.com/mini-mayhem): a free 3D racing game in the browser. Four tiny cars with giant cartoon heads, three laps around an island.

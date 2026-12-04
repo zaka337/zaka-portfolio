@@ -121,6 +121,9 @@
 .sc-item-t { margin: 0; font-size: clamp(1.05rem, 1.8vw, 1.35rem); font-weight: 800; letter-spacing: -0.02em; }
 .sc-item-m { margin: 8px 0 0; max-width: 52rem; font-size: 0.92rem; line-height: 1.55; color: var(--ink-70); }
 .sc-item-f { margin: 6px 0 0; max-width: 52rem; font-size: 0.92rem; line-height: 1.55; }
+.sc-item-g { margin: 6px 0 0; font-size: 0.8rem; }
+.sc-item-g a { display: inline-flex; align-items: center; min-height: 28px; color: var(--ink); text-underline-offset: 3px; }
+.sc-item-g a:hover { text-decoration-thickness: 2px; }
 .sc-det { margin: 8px 0 0; padding-left: 18px; font: 0.76rem/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink-70); overflow-wrap: anywhere; }
 
 .sc-tag {
@@ -149,6 +152,15 @@
 .sc-cmd { display: flex; flex-direction: column; gap: 6px; }
 .sc-cmd-row { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1.5px solid var(--ink); border-radius: 2px; }
 .sc-cmd-row code { flex: 1; min-width: 0; font: 600 0.82rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; }
+
+/* the guides, as plain links (components/kb/GuideLinks.tsx) */
+.sc-guides { max-width: 1240px; margin: 0 auto; padding: clamp(36px, 7vh, 80px) var(--pad); border-top: 1px solid var(--ink); }
+.sc-guides .sc-h2 { max-width: 20ch; }
+.sc-guide-list { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 0 32px; border-top: 1px solid var(--ink); }
+.sc-guide-list li { border-bottom: 1px solid rgba(var(--ink-rgb), 0.25); }
+.sc-guide-list a { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; min-height: 44px; padding: 12px 0; color: var(--ink); font-size: 0.92rem; font-weight: 700; line-height: 1.3; text-decoration: none; }
+.sc-guide-list a:hover span, .sc-guide-list a:focus-visible span { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 2px; }
+.sc-guide-list i { font-style: normal; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.14em; color: var(--ink-50); white-space: nowrap; }
 
 .sc-foot { padding: 0 var(--pad) 60px; text-align: center; font-size: 0.85rem; color: var(--ink-70); }
 .sc-foot a { color: var(--ink); text-underline-offset: 3px; }

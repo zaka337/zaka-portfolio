@@ -5,6 +5,7 @@ import Reveal from "@/components/Reveal";
 import ScrollUnlock from "@/components/ScrollUnlock";
 import ServiceAsk from "@/components/services/ServiceAsk";
 import { AVAIL } from "@/lib/availability";
+import { pageForService } from "@/lib/kb/services";
 import { breadcrumbNode, personRef } from "@/lib/seo";
 import { SERVICES, STEPS, askMessage, timelineOf } from "@/lib/services";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
@@ -24,6 +25,13 @@ export const metadata: Metadata = {
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: `Services by ${SITE_NAME}` }],
   },
 };
+
+/** Each offer has a page of its own (lib/kb/services); the offer's search data points there */
+const detailPath = (id: string) => {
+  const p = pageForService(id);
+  return p ? `/services/${p.slug}` : `/services#${id}`;
+};
+const detailUrl = (id: string) => `${SITE_URL}${detailPath(id)}`;
 
 const hhmm = (min: number) => `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
 
@@ -62,7 +70,7 @@ export default function ServicesPage() {
             "@id": `${SITE_URL}/services#${s.id}`,
             name: s.title,
             description: s.summary,
-            url: `${SITE_URL}/services#${s.id}`,
+            url: detailUrl(s.id),
             serviceType: s.need,
             areaServed: "Worldwide",
             provider: personRef(),
@@ -100,6 +108,9 @@ export default function ServicesPage() {
                 <p className="sv-for"><b>For:</b> {s.forWho}</p>
                 <p className="sv-sum">{s.summary}</p>
                 <p className="sv-time"><span className="sv-micro">TYPICAL TIME</span><b>{timelineOf(s.pick)}</b></p>
+                <p className="sv-more">
+                  <Link href={detailPath(s.id)} prefetch={false}>Read the details: {pageForService(s.id)?.h1 ?? s.title}</Link>
+                </p>
                 <ServiceAsk message={askMessage(s)} need={s.need} className="sv-btn is-main">Ask about this</ServiceAsk>
               </div>
               <div className="sv-right">
