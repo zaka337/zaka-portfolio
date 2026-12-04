@@ -6,7 +6,8 @@
 
    Nothing may be lost in the meantime, so this tiny script sits in the head from the first byte and keeps what an extra
    would have heard:
-     - the key presses that open a hidden feature (backtick, / , Ctrl+K, Shift+X, Shift+V, Shift+C, hold D);
+     - the key presses that open a hidden feature (backtick, / , Ctrl+K, Shift+X, Shift+V, Shift+C, hold D); not the ones typed
+       into a form field (every extra ignores those, except Ctrl+K), so a field never hears the same key twice;
      - the events the page itself sends to an extra (the face long-press that opens the terminal, a secret found, the lamp
        button, the contact form being sent, the install button);
      - the browser's "install this app" offer, which the browser sends only once.
@@ -18,11 +19,12 @@ export const EXTRAS_SCRIPT = `(function(){try{
 var w=window,Z=w.__zkx={q:[],on:1,hit:0,bip:null,cb:null,L:[]};
 function add(t,f,o){w.addEventListener(t,f,o);Z.L.push([t,f,o])}
 function hit(){if(!Z.hit){Z.hit=1;if(Z.cb)Z.cb()}}
-function feat(e){var c=e.code,m=e.ctrlKey||e.metaKey;
-if(c==='Backquote'||e.key==='/')return !m&&!e.altKey;
+function ed(t){return !!t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))}
+function feat(e){var c=e.code,m=e.ctrlKey||e.metaKey,t=e.target;
+if(c==='Backquote'||e.key==='/')return !m&&!e.altKey&&!ed(t);
 if(c==='KeyK')return m&&!e.altKey;
-if(c==='KeyX'||c==='KeyV'||c==='KeyC')return e.shiftKey&&!m&&!e.altKey;
-if(c==='KeyD')return !m&&!e.altKey;
+if(c==='KeyX'||c==='KeyV'||c==='KeyC')return e.shiftKey&&!m&&!e.altKey&&!ed(t);
+if(c==='KeyD')return !m&&!e.altKey&&!ed(t);
 return false}
 function key(e){if(!Z.on)return;
 if(e.type==='keydown')hit();

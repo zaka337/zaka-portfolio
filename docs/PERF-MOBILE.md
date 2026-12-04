@@ -27,6 +27,8 @@ The mobile Lighthouse scores of the inner pages were weak (53 to 66 on /hire, /a
 - `app/ClientProviders.tsx` (`Extras`) opens the gate on the first `keydown`, a non-touch `pointerdown`, a mouse `pointermove`, any `click`, a recorded custom event, or after `load` plus the settle time and an idle moment. Touch scrolling does not open it.
 - It then asks for the code of the 18 extras and puts them on the page one by one (`flushSync` per extra), and it measures its own work: when a task has used about `SLICE_MS` (6 ms) it hands the thread back on a message channel (no timer delay), so no task of ours is long and the browser can paint and answer a tap in between. **Only after the last one is in** it calls `window.__zkx.flush()`. The recorded keys and events are replayed in order, so every extra hears them.
 - Each extra still sits in its own `Guard` (one that cannot load only loses itself).
+- Keys typed into a form field (input, textarea, select, contenteditable) are **not** recorded, except Ctrl/Cmd+K: every extra ignores them anyway, and a replayed key would reach the field's own handlers a second time.
+- Known edge, left as it is: in the few tenths of a second while the extras are being put on the page, a feature key (or a custom event) can be heard twice by the extras that are already there (once live, once in the replay), so a toggle may flip back. Pressing it again fixes it. Before this change such a key was lost altogether.
 - If the head script is missing or fails, `window.__zkx` is undefined and the extras start at once, as they did before.
 
 ### Rules
