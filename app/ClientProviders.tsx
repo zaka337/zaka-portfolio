@@ -154,7 +154,7 @@ function Extras() {
     return () => window.clearTimeout(t);
   }, [ready]);
 
-  // Only the home page shows the 3D head, and it asks for the file itself (app/page.tsx). On any other page the file is
+  // Only the home page shows the 3D head, and it asks for the file itself (components/HomeScreen.tsx). On any other page the file is
   // fetched here instead, quietly and last, so that a click on "home" later finds it already on the phone. Not on Save-Data
   // or a very slow connection, and not in a hidden tab.
   useEffect(() => {

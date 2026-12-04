@@ -39,6 +39,43 @@ The mobile Lighthouse scores of the inner pages were weak (53 to 66 on /hire, /a
 - **Never put a preload (or `ReactDOM.preload`) for a big file in a server component or in the layout.** It becomes a hint in every prefetch of that page. Put it in a client component of the page that needs it.
 - Do not make the home or any page depend on an extra being there.
 
+## Results (lab, 2026-12-04)
+
+Mobile Lighthouse 12.8 (slow 4G, 4x CPU), a production build of the old code ("before") and of this branch ("after"), both behind the same HTTP/2 stand-in, 10 runs per page and build (two rounds of 5), runs interleaved, median and (range):
+
+| Page | Score before (median, range) | Score after (median, range) | TBT ms before > after | LCP s before > after | n |
+|---|---|---|---|---|---|
+| / | 66 (62-68) | 68 (63-70) | 2577 > 1956 | 1.8 > 1.8 | 10/10 |
+| /about | 86 (82-92) | 93 (87-99) | 539 > 308 | 1.2 > 1.3 | 10/10 |
+| /hire | 82 (76-86) | 88 (78-91) | 751 > 485 | 1.4 > 1.5 | 10/10 |
+| /services | 84 (75-87) | 95 (80-99) | 659 > 276 | 1.2 > 1.3 | 10/10 |
+| /tldr | 86 (80-91) | 91 (81-99) | 534 > 384 | 1.8 > 1.8 | 10/10 |
+| /projects | 59 (48-64) | 86 (79-91) | 665 > 484 | 8.6 > 2.4 | 10/10 |
+| /tools | 83 (80-92) | 93 (77-96) | 686 > 317 | 1.9 > 1.9 | 10/10 |
+| /contact-me | 84 (77-87) | 95 (82-98) | 659 > 251 | 1.8 > 1.9 | 10/10 |
+
+Load of the PC during these runs: Lighthouse benchmark index median 1239 (before) and 1218 (after); CPU busy before each run, median 67% and 76%.
+
+The PC was not quiet (the Lighthouse benchmark index was about 1200 here against 1800 to 2300 on a quiet PC, and another project's video render overlapped the second half of the first round), so every score is lower than it would be on a quiet PC, for both builds. The fairest number is the **paired change**: the two builds are measured one right after the other in the same run, so the same load hits both.
+
+| Page | Paired score change (median, range) | New build better in | First-load download before > after (KB) | Script KB before > after | JS run time ms before > after | Simulated time to interactive before > after (s) |
+|---|---|---|---|---|---|---|
+| / (home) | +1 (-3 to +4) | 7 of 10 | 1850 > 1853 | 534 > 536 | 4929 > 4605 | 11.6 > 10.9 |
+| /about | +8 (-2 to +15) | 8 of 10 | 1416 > 190 | 231 > 146 | 1210 > 859 | 7.9 > 2.1 |
+| /hire | +4.5 (+1 to +13) | 10 of 10 | 1452 > 225 | 262 > 177 | 1565 > 1305 | 8.2 > 2.4 |
+| /services | +10.5 (-4 to +20) | 9 of 10 | 1427 > 201 | 238 > 153 | 1144 > 841 | 7.9 > 2.0 |
+| /tldr | +3 (-4 to +14) | 9 of 10 | 1431 > 204 | 244 > 159 | 1290 > 1029 | 7.9 > 2.1 |
+| /projects | +27.5 (+20 to +34) | 10 of 10 | 1518 > 296 | 261 > 176 | 1207 > 1034 | 8.6 > 2.4 |
+| /tools | +5 (-3 to +14) | 9 of 10 | 1383 > 155 | 209 > 123 | 1031 > 604 | 7.9 > 1.9 |
+| /contact-me | +11 (+5 to +16) | 10 of 10 | 1452 > 232 | 262 > 179 | 1225 > 1021 | 8.0 > 2.1 |
+
+(The last four columns are medians of the second round only, 5 runs per page and build.)
+
+- **The inner pages no longer download the 3D head on first load** (about 1.2 MB less): that is the whole drop of "first-load download", and it is what removed the 6 to 8 s simulated LCP of /projects (8.6 s > 2.4 s). The quiet warm-up fetch comes later, after the page is idle.
+- **The home page score is about the same** (the paired change is +1, TBT is 600 ms lower). It is held down by the 3D head's first frame, React's start-up of the big scene and the "build" intro (its Speed Index is high by design). None of that was changed.
+- The gain is smaller on /tldr (+3) and /tools (+5): they were already high and what is left is mostly each page's own React start-up.
+- Every figure above is lab data on this PC. The old live scores (53 to 66 on the inner pages, Google's PageSpeed) could not be re-measured; in the lab the old code swings between the 50s and the 90s from run to run (the bad runs are those where the 3D head finished downloading before the page's first paint) and the new code mostly stays above 80, so a clear rise is expected after deploying, but that is not a promise of a number.
+
 ## Measuring (what the numbers mean)
 
 - Lighthouse 12 (`npx lighthouse@12`), mobile, simulated slow 4G and 4x CPU, performance only, a fresh Chrome profile for every run, runs interleaved between the two builds so the load of the machine hits both alike. Never judge from one run: the same page moves by 5 to 15 points between runs, and a busy machine (another build or test running) moves it much more. Use five runs or more and the median.
@@ -51,3 +88,6 @@ The mobile Lighthouse scores of the inner pages were weak (53 to 66 on /hire, /a
 - No real phone and no real Safari were tested: only Chrome with a 4x slowdown. A real phone has a different GPU and a slower main thread.
 - The 3D head's first frame is one long task (about 150 ms here, one synchronous `getProgramInfoLog` of about 110 to 150 ms inside it, when the graphics driver finishes linking). That is the driver, not our code, and it is the biggest part of the home page's blocking time. It was left alone.
 - Scores of the live site cannot be re-measured until the change is deployed.
+- The PC was busy (another project's video render, and Explorer using two cores all the time) while these numbers were taken, so absolute scores are lower than on a quiet PC, for both builds. Use the paired change, and measure again on a quiet PC if an exact figure matters.
+- Blocking single files (`chunk-fault`): every extra and every shared file can fail without the page dying. The page's own files (the home page file, its small lazy-loader file, the error page file) sometimes show the friendly error page when blocked: a race between the runtime asking for the file and the failure arriving. The old build does it too (about 3 in 100 tries; the new one about 5 in 100, too few tries to tell them apart).
+- Not every keyboard shortcut was tried on every browser: the early-key replay was tested in Chrome only.
