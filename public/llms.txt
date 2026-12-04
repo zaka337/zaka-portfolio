@@ -20,11 +20,11 @@ This is his portfolio site: a 3D interactive site with a live avatar, case studi
 
 ## Free tools
 - [Tools and services](https://zakaullahwaheed.com/tools): everything on the site that a visitor can use, in one place.
-- [Website health check](https://zakaullahwaheed.com/tools/site-check): paste a web address and get a score and a fix for 35 checks of security headers, SEO, performance, accessibility and broken links. Free, nothing stored.
+- [Website health check](https://zakaullahwaheed.com/tools/site-check): paste a web address and get a score and a fix for 36 checks of security headers, SEO, performance, accessibility and broken links. Free, nothing stored.
 - [llmcheck](https://zakaullahwaheed.com/tools/llmcheck): an open-source test runner for AI features: YAML test cases, repeated runs that catch flaky answers, a pass rate, JUnit reports. Works with any OpenAI-compatible endpoint.
 
 ## Guides to the website health check
-- [All guides](https://zakaullahwaheed.com/guides): what each of the 35 checks of the free website health check means, how it is scored (the exact pass, warning and fail rules) and how to fix it. Eleven guides, from the simplest fix to the hardest.
+- [All guides](https://zakaullahwaheed.com/guides): what each of the 36 checks of the free website health check means, how it is scored (the exact pass, warning and fail rules) and how to fix it. Eleven guides, from the simplest fix to the hardest.
 - [Title tag and meta description length](https://zakaullahwaheed.com/guides/title-tag-and-meta-description-length): a title of 10 to 60 characters and a meta description of 50 to 170 pass the website health check. What each check counts, and how to fix both.
 - [Image alt text, form labels and link names](https://zakaullahwaheed.com/guides/image-alt-text-form-labels-and-link-names): how the website health check judges image alt text, form field labels and link or button names, with the exact limits and the fix for each.
 - [One h1, heading order and the main landmark](https://zakaullahwaheed.com/guides/one-h1-heading-order-and-main-landmark): the website health check wants one h1, headings that go down one level at a time, and a main element. What each check counts and how to fix it.

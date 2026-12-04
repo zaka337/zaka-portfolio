@@ -31,7 +31,7 @@ A 3D, scroll-driven developer portfolio built with Next.js, React and three.js, 
 ### Tools and play
 
 - **Tools hub.** `/tools` lists everything a visitor can use on the site.
-- **Website health check.** `/tools/site-check`: paste an address and get a score and a fix for 35 checks of security headers, SEO, performance, accessibility and broken links. It runs [sitepulse](https://github.com/zaka337/sitepulse), my open-source scanner (also on npm), with protection against being pointed at private networks.
+- **Website health check.** `/tools/site-check`: paste an address and get a score and a fix for 36 checks of security headers, SEO, performance, accessibility and broken links. It runs [sitepulse](https://github.com/zaka337/sitepulse), my open-source scanner (also on npm), with protection against being pointed at private networks.
 - **llmcheck.** `/tools/llmcheck` explains [llmcheck](https://github.com/zaka337/llmcheck), my open-source test runner for AI features.
 - **MINI MAYHEM.** `/mini-mayhem`: a 3D racing game in the browser. Four tiny cars with giant cartoon heads, three laps; you can race with your own face.
 - **QA challenge.** `/qa-challenge`: six bugs hidden in a made-up checkout. Find them, then see the Playwright check that would catch each one.

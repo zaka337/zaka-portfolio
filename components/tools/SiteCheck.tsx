@@ -108,7 +108,7 @@ export default function SiteCheck({ children }: { children?: React.ReactNode }) 
           <span>Check any</span>
           <span>website.</span>
         </h1>
-        <p className="sc-lead">35 automatic checks of the things that quietly cost sites visitors and trust: security headers, search basics, speed hints, accessibility basics and broken links. Paste an address, get a score and a fix for every problem.</p>
+        <p className="sc-lead">36 automatic checks of the things that quietly cost sites visitors and trust: security headers, search basics, speed hints, accessibility basics and broken links. Paste an address, get a score and a fix for every problem.</p>
 
         <form className="sc-form" onSubmit={(e) => { e.preventDefault(); void run(url); }} noValidate>
           <label className="sc-micro" htmlFor="sc-url">WEB ADDRESS</label>

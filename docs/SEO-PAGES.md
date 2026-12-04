@@ -24,7 +24,7 @@ Shared pieces: `lib/kb/types.ts` (the shape of a page), `components/kb/` (render
 
 One file of plain data per page (`lib/kb/types.ts`: `Guide`, `Term`, `ServicePage`). Text uses a tiny inline markup: `**bold**`, `` `code` `` and `[label](address)` (an address that starts with `/` is a page of this site and becomes a `next/link`; an outside address opens in a new tab with `rel="noopener noreferrer"`). Blocks are `p`, `h2`, `h3`, `ul`, `ol`, `code`, `table` (always with a caption) and `note`. Do not type non-ASCII characters into JSX text (it crashes the Turbopack compiler); the content files are plain `.ts`, where they are fine.
 
-A guide also names the scanner checks it explains (`checks`). Each of the 35 checks belongs to exactly one guide, and the hub and the "checks covered" table on each guide read titles and points from the scanner's own check list, so they cannot drift from it.
+A guide also names the scanner checks it explains (`checks`). Each of the 36 checks belongs to exactly one guide, and the hub and the "checks covered" table on each guide read titles and points from the scanner's own check list, so they cannot drift from it.
 
 ## The link ladder
 
@@ -54,7 +54,7 @@ After any change to a page, run `node scripts/page-dates.mjs` and commit the res
 
 ## Checking the outside sources
 
-`scripts/verify-guide-sources.mjs` fetches every outside page the guides cite and tests, with plain regular expressions, the statements the guides make about them (for example that Google says a robots.txt file is not a way to keep a page out of Google, that W3C says placeholder text is not a replacement for labels, that Google no longer shows FAQ rich results). Run on 2026-12-04: 42 of 42 checks passed. Google serves its pages in a language picked from the visitor's address, so the script asks for English explicitly.
+`scripts/verify-guide-sources.mjs` fetches every outside page the guides cite and tests, with plain regular expressions, the statements the guides make about them (for example that Google says a robots.txt file is not a way to keep a page out of Google, that W3C says placeholder text is not a replacement for labels, that Google no longer shows FAQ rich results). Run on 2026-12-05: 50 of 50 checks passed (eight of them are the post-quantum section of the HTTPS guide: NIST, the IETF RFC, Cloudflare twice, OpenSSL, Go, nginx and the NSA). Google serves its pages in a language picked from the visitor's address, so the script asks for English explicitly.
 
 ## Tests (outside the repository, in `D:\Projects\Zaka_Promo\_tmp`)
 

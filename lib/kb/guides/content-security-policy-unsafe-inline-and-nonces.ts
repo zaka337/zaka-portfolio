@@ -5,7 +5,7 @@ const guide: Guide = {
   title: "Content-Security-Policy: unsafe-inline, Nonces and Hashes",
   description: "What the website health check calls a weak Content-Security-Policy, why unsafe-inline is flagged, and the Next.js trade-off between nonces and static pages.",
   h1: "Content-Security-Policy: unsafe-inline, nonces and hashes",
-  lead: "A Content-Security-Policy is the strongest header against injected scripts, and it is the hardest one to get right. The checker passes a policy only when it restricts scripts: no 'unsafe-eval', no 'unsafe-inline' without a nonce or a hash, and no * as a script source. No policy, a report-only policy or a weak one is a warning. It never fails, and it carries 5 of the 118 points.",
+  lead: "A Content-Security-Policy is the strongest header against injected scripts, and it is the hardest one to get right. The checker passes a policy only when it restricts scripts: no 'unsafe-eval', no 'unsafe-inline' without a nonce or a hash, and no * as a script source. No policy, a report-only policy or a weak one is a warning. It never fails, and it carries 5 of the 120 points.",
   checks: ["sec-csp"],
   glance: [
     "**No `Content-Security-Policy` header:** a warning. **Only `Content-Security-Policy-Report-Only`:** a warning, because it blocks nothing.",

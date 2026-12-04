@@ -95,7 +95,7 @@ export function CheckCta({ title = "Check your own site", text }: { title?: stri
     <section className="kb-cta" aria-labelledby="cta-t">
       <p className="kb-micro">FREE {'·'} ABOUT TEN SECONDS {'·'} NOTHING STORED</p>
       <h2 id="cta-t">{title}</h2>
-      <p>{text ?? "Paste a web address into the free website health check. It runs the 35 checks these guides explain, gives a score out of 100, and says what to fix first."}</p>
+      <p>{text ?? "Paste a web address into the free website health check. It runs the 36 checks these guides explain, gives a score out of 100, and says what to fix first."}</p>
       <Link href="/tools/site-check" prefetch={false} className="kb-btn">Open the free website health check</Link>
     </section>
   );

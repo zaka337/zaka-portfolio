@@ -5,7 +5,7 @@ const guide: Guide = {
   title: "JSON-LD Structured Data Errors: What the Check Tests",
   description: "The website health check warns when a page has no JSON-LD and fails when a block is not valid JSON. What it can and cannot see, and how to do it safely.",
   h1: "JSON-LD structured data errors",
-  lead: "The structured data check does two things. It warns when a page has no JSON-LD block at all, and it fails when any block is not valid JSON, because search engines ignore a block they cannot read. It does not check that the data is correct, so passing is only the first step. It carries 1 of the 118 points, the lowest weight any check has, but a broken block is a mistake that is quick to fix and never worth leaving.",
+  lead: "The structured data check does two things. It warns when a page has no JSON-LD block at all, and it fails when any block is not valid JSON, because search engines ignore a block they cannot read. It does not check that the data is correct, so passing is only the first step. It carries 1 of the 120 points, the lowest weight any check has, but a broken block is a mistake that is quick to fix and never worth leaving.",
   checks: ["seo-structured-data"],
   glance: [
     "**No JSON-LD block:** a warning.",
@@ -65,7 +65,7 @@ export default function JsonLd({ data }: { data: object | object[] }) {
     {
       t: "note",
       title: "What the check cannot see",
-      x: "A block added by JavaScript after the page loads is not seen, because the scanner reads the HTML the server sends. A valid block that describes the wrong thing passes. And the check is weighted 1 out of 118 points, so a page can lose it and still score well: the score is a guide to priorities, not a verdict.",
+      x: "A block added by JavaScript after the page loads is not seen, because the scanner reads the HTML the server sends. A valid block that describes the wrong thing passes. And the check is weighted 1 out of 120 points, so a page can lose it and still score well: the score is a guide to priorities, not a verdict.",
     },
   ],
   faq: [

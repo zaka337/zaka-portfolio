@@ -6,7 +6,7 @@ const page: ServicePage = {
   title: "Website Health Audit: Written, Ranked Fixes for Your Site",
   description: "A website health audit: your live site checked for security headers, search basics, speed, accessibility and broken links, with a ranked list of fixes.",
   h1: "Website health audit",
-  lead: "A website health audit is a written, ranked list of what is wrong with a live site and exactly how to fix each thing. I run your site through the same 35 checks as the free website health check, go through it by hand, and give you the report with a walkthrough call.",
+  lead: "A website health audit is a written, ranked list of what is wrong with a live site and exactly how to fix each thing. I run your site through the same 36 checks as the free website health check, go through it by hand, and give you the report with a walkthrough call.",
   blocks: [
     { t: "h2", x: "What the audit covers" },
     { t: "p", x: "The report has five parts, the same five groups the free tool scores. Each group has its own explainer, so you can see what a finding means before you buy anything:" },
@@ -48,7 +48,7 @@ const page: ServicePage = {
     },
     {
       q: "Can I try the checks for free first?",
-      a: "Yes. The [free website health check](/tools/site-check) runs all 35 checks on one address in about ten seconds and stores nothing. The audit is for when you want a person to go through your site and rank what the tool finds.",
+      a: "Yes. The [free website health check](/tools/site-check) runs all 36 checks on one address in about ten seconds and stores nothing. The audit is for when you want a person to go through your site and rank what the tool finds.",
     },
     {
       q: "Do you fix the problems too?",

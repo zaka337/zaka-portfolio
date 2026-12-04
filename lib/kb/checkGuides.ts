@@ -21,6 +21,7 @@ export const GUIDE_OF_CHECK: Record<string, string> = {
   "sec-http-redirect": "https-redirect-hsts-and-mixed-content",
   "sec-https": "https-redirect-hsts-and-mixed-content",
   "sec-mixed-content": "https-redirect-hsts-and-mixed-content",
+  "sec-pq-kex": "https-redirect-hsts-and-mixed-content",
   "sec-nosniff": "security-headers-and-cookie-flags",
   "sec-permissions": "security-headers-and-cookie-flags",
   "sec-referrer": "security-headers-and-cookie-flags",

@@ -49,7 +49,7 @@ export const ITEMS: Item[] = [
   page("brief", "Send a project brief", "Tell him what you need", "/contact-me", "contact message email form inquiry hire write"),
   page("nokia", "The phone", "Pick up a Nokia, iPhone, Pixel or Nothing", "/contact", "contact nokia iphone pixel phone snake call"),
   // the explainer pages (docs/SEO-PAGES.md): hubs first, then each page, so a search for "hsts" or "flaky" finds the one that explains it
-  page("guides", "Website health check guides", "What each of the 35 checks means and how to fix it", "/guides", "guides explain checks meaning how to fix seo security accessibility performance score sitepulse"),
+  page("guides", "Website health check guides", "What each of the 36 checks means and how to fix it", "/guides", "guides explain checks meaning how to fix seo security accessibility performance score sitepulse"),
   page("g-title", "Title tag and meta description length", "Guide: how long, and what search shows", "/guides/title-tag-and-meta-description-length", "seo title meta description length characters snippet truncated search results"),
   page("g-alt", "Image alt text, form labels and link names", "Guide: the names a screen reader reads", "/guides/image-alt-text-form-labels-and-link-names", "alt text image form label link name accessibility a11y screen reader aria"),
   page("g-h1", "One h1, heading order and the main landmark", "Guide: the structure of a page", "/guides/one-h1-heading-order-and-main-landmark", "h1 heading headings order main landmark accessibility structure outline"),

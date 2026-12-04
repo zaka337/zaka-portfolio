@@ -78,7 +78,7 @@ for (const e of everything) {
   if (/\{time\}/.test(JSON.stringify(p)) && e.kind !== "service") bad(`${e.path}: has a {time} token but is not a service page`);
 }
 
-/* ── the 35 checks: each explained by exactly one guide ───────────────── */
+/* ── the checks of the scanner: each explained by exactly one guide ────── */
 const checkIds = [];
 for (const f of readdirSync(join(root, "lib/sitepulse/checks")).filter((x) => /^(accessibility|links|performance|security|seo)\.ts$/.test(x))) {
   for (const m of read(`lib/sitepulse/checks/${f}`).matchAll(/\bid:\s*"([a-z0-9-]+)"/g)) checkIds.push(m[1]);
@@ -96,6 +96,35 @@ const mapText = read("lib/kb/checkGuides.ts");
 const mapped = new Map([...mapText.matchAll(/"([a-z0-9-]+)":\s*"([a-z0-9-]+)"/g)].map((m) => [m[1], m[2]]));
 for (const [id, slug] of owner) if (mapped.get(id) !== slug) bad(`lib/kb/checkGuides.ts: ${id} should point at ${slug}, not ${mapped.get(id)}`);
 for (const id of mapped.keys()) if (!owner.has(id)) bad(`lib/kb/checkGuides.ts: ${id} is not a check of any guide`);
+
+// "36 checks" is written out in words in several places (pages that ship to the browser keep it as a plain number rather
+// than import the check list), so a new check that is not counted there would leave the site contradicting itself
+const COUNT_FILES = [
+  "README.md", "app/tools/site-check/layout.tsx", "components/tools/SiteCheck.tsx", "components/kb/Parts.tsx", "docs/SITECHECK.md", "docs/SEO-PAGES.md",
+  "lib/kb/services/website-health-audit.ts", "lib/palette.ts", "lib/tools.ts", "public/llms.txt",
+];
+for (const f of COUNT_FILES) {
+  let found = 0;
+  for (const m of read(f).matchAll(/\b(\d+)\s+(?:automatic\s+)?checks\b(?!\s+passed)/gi)) { // "42 of 42 checks passed" counts source checks, not these
+    if (Number(m[1]) < 20) continue; // "4 checks" is about something else
+    found++;
+    if (Number(m[1]) !== checkIds.length) bad(`${f}: says ${m[1]} checks, but the scanner has ${checkIds.length}`);
+  }
+  if (!found) bad(`${f}: no longer says how many checks there are (if that is on purpose, take the file out of COUNT_FILES in scripts/check-seo-pages.mjs)`);
+}
+
+// the weights add up to the number a few guides quote ("5 of the 120 points")
+const weights = [];
+for (const f of readdirSync(join(root, "lib/sitepulse/checks")).filter((x) => /^(accessibility|links|performance|security|seo)\.ts$/.test(x))) {
+  for (const m of read(`lib/sitepulse/checks/${f}`).matchAll(/\bweight:\s*(\d+)/g)) weights.push(Number(m[1]));
+}
+const totalWeight = weights.reduce((a, b) => a + b, 0);
+if (weights.length !== checkIds.length) bad(`found ${weights.length} weights for ${checkIds.length} checks in lib/sitepulse/checks, so the total of the points cannot be checked`);
+for (const e of everything) {
+  for (const m of JSON.stringify(e.page).matchAll(/\b(?:of|out of)(?: the)?\s+(\d+)\s+points\b/gi)) {
+    if (Number(m[1]) !== totalWeight) bad(`${e.path}: says "${m[0]}", but the checks weigh ${totalWeight} points together`);
+  }
+}
 
 /* ── routes that exist, so every link inside the content can be tested ─ */
 const routes = new Set();

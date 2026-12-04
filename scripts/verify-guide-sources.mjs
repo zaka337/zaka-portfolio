@@ -5,7 +5,7 @@
 
      node scripts/verify-guide-sources.mjs
 
-   Last run 2026-12-04: all 42 checks passed (every page answered 200 and said what the guides say); before that run, three addresses had moved (MDN viewport and mixed content, the old web.dev redirects
+   Last run 2026-12-05: all 50 checks passed (every page answered 200 and said what the guides say; eight are for the post-quantum section of the HTTPS guide). Run 2026-12-04: 42 of 42; before that run, three addresses had moved (MDN viewport and mixed content, the old web.dev redirects
    article) and Google had removed its FAQ rich result page: the guides were changed to match. */
 
 const UA = "Mozilla/5.0 (compatible; link-check)";
@@ -62,6 +62,15 @@ const tests = [
   ["https://playwright.dev/docs/best-practices", [/web-first|auto-wait|wait/i]],
   ["https://playwright.dev/docs/api-testing", [/APIRequestContext|request/i]],
   ["https://letsencrypt.org/getting-started/", [/free|certificate/i]],
+  // the post-quantum key exchange section of the HTTPS guide (sec-pq-kex)
+  ["https://csrc.nist.gov/pubs/fips/203/final", [/Module-Lattice-Based Key-Encapsulation Mechanism Standard/i, /Date Published: August 13, 2024/i, /believed to be secure, even against adversaries who possess a quantum computer/i]],
+  ["https://www.rfc-editor.org/rfc/rfc10024.html", [/Hybrid Key Agreement Mechanisms for TLS 1\.3/i, /X25519MLKEM768/, /Standards Track/i, /as long as at least one of the component algorithms remains secure/i]],
+  ["https://developers.cloudflare.com/ssl/post-quantum-cryptography/", [/its security can be broken by quantum computers using Shor's algorithm/i, /harvesting today's encrypted communications/i, /X25519MLKEM768/, /safer path in case of an unexpected breakthrough that renders all variants of ML-KEM insecure/i]],
+  ["https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/", [/Default in Chrome 131\+/, /Default in Edge 131\+/, /Default in Firefox 132\+/, /Default in Safari 26\+/, /Merkle Tree Certificates/i, /Signatures:\s*Not yet/i]],
+  ["https://openssl-library.org/news/openssl-3.5-notes/", [/default TLS supported groups list has been changed to include and prefer hybrid PQC KEM groups/i, /default TLS keyshares have been changed to offer X25519MLKEM768/i]],
+  ["https://go.dev/doc/go1.24", [/X25519MLKEM768 key exchange mechanism is now supported and is enabled by default when Config\.CurvePreferences is nil/i, /buggy TLS servers that do not handle large records correctly/i]],
+  ["https://nginx.org/en/docs/http/ngx_http_ssl_module.html", [/Default:\s*ssl_protocols TLSv1\.2 TLSv1\.3/i, /TLSv1\.3 parameter \(1\.13\.0\) works only when OpenSSL 1\.1\.1 or higher is used/i, /TLSv1\.3 parameter is used by default since 1\.23\.4/i]],
+  ["https://www.nsa.gov/Cybersecurity/Quantum-Key-Distribution-QKD-and-Quantum-Cryptography-QC/", [/Quantum key distribution requires special purpose equipment/i, /cannot be implemented in software or as a service on a network/i, /views quantum-resistant \(or post-quantum\) cryptography as a more cost effective and easily maintained solution/i]],
   ["https://en.wikipedia.org/wiki/Boundary-value_analysis", [/boundary/i]],
   ["https://en.wikipedia.org/wiki/Off-by-one_error", [/off-by-one|fencepost/i]],
   ["https://en.wikipedia.org/wiki/Regression_testing", [/regression/i]],

@@ -32,7 +32,7 @@ export const HUB: HubGroup[] = [
     title: "Free tools",
     lead: "Use them now. Nothing to install, no account, nothing stored.",
     items: [
-      { id: "site-check", title: "Website health check", blurb: "Paste an address and get a score and a fix for 35 checks of security, SEO, speed, accessibility and links.", href: "/tools/site-check", tags: ["FREE", "ABOUT 10 SECONDS"] },
+      { id: "site-check", title: "Website health check", blurb: "Paste an address and get a score and a fix for 36 checks of security, SEO, speed, accessibility and links.", href: "/tools/site-check", tags: ["FREE", "ABOUT 10 SECONDS"] },
       { id: "fit", title: "Job-fit check", blurb: "Paste a job description and see how my skills match it, and where they do not.", href: "/hire#fit", tags: ["FREE", "RUNS IN YOUR BROWSER"] },
       { id: "call", title: "Find a call time", blurb: "See the hours we are both working in your own time zone, and send a call request.", href: "/hire#call", tags: ["FREE"] },
       { id: "estimate", title: "Project estimate", blurb: "Say what you need and how big it is, and get a rough timeline.", href: "/hire#estimate", tags: ["FREE", "TIMELINE, NOT A PRICE"] },
@@ -69,7 +69,7 @@ export const HUB: HubGroup[] = [
     items: [
       { id: "projects", title: "Projects", blurb: "Six featured projects, each with a case study of what was built and how.", href: "/projects", tags: ["CASE STUDIES"] },
       { id: "all-projects", title: "All repositories", blurb: "Every public GitHub repository in a 3D carousel.", href: "/projects/all", tags: ["3D"] },
-      { id: "guides", title: "Website health check guides", blurb: "What each of the 35 checks means, how it is scored and how to fix it, with the exact rules the scanner uses.", href: "/guides", tags: ["TO READ", "FREE"] },
+      { id: "guides", title: "Website health check guides", blurb: "What each of the 36 checks means, how it is scored and how to fix it, with the exact rules the scanner uses.", href: "/guides", tags: ["TO READ", "FREE"] },
       { id: "glossary", title: "QA glossary", blurb: "Testing terms explained with real examples from the QA challenge, the Zong scanner and llmcheck.", href: "/glossary", tags: ["TO READ", "FREE"] },
       { id: "about", title: "About", blurb: "My story, toolkit and journey from first HTML to production apps.", href: "/about", tags: [] },
       { id: "tldr", title: "The short version", blurb: "What I do, three projects worth opening, and how to work with me, on one screen.", href: "/tldr", tags: ["THIRTY SECONDS", "ALSO IN URDU"] },
