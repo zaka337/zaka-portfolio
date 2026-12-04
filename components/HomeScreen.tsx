@@ -91,6 +91,12 @@ export default function HomeScreen() {
 
   return (
     <main ref={rootRef} className="portfolio-root">
+      {/* The 3D head is the one big file only the home page needs: ask for it now, while the page is still being parsed, so it
+          is there by the time the scene starts. It used to be asked for by every page of the site, which cost the other pages a
+          megabyte at the highest priority. It is written here, in a client component, on purpose: in a server component (or
+          with ReactDOM.preload) the request travels inside the prefetch of this page, which every other page makes, and the
+          download would start again on those pages. They fetch it quietly once idle instead (app/ClientProviders.tsx). */}
+      <link rel="preload" href="/Avatar.glb" as="fetch" crossOrigin="anonymous" />
       <div className="home-ghost" aria-hidden="true"><span>ZAKA</span></div>
       {/* If the scene's own code cannot load or run, the page carries on without the head instead of dying */}
       <SceneGuard>

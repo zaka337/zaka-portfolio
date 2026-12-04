@@ -727,6 +727,13 @@ html.zk-skip #zk-loader { display: none !important; }
   pointer-events: none;
 }
 
+/* The loader exists to cover the wait for the 3D head, which only the home page has. On any other page (the head script adds
+   zk-inner when the address is not "/") it shows the name for about a second and goes by itself, even if the page's scripts
+   are slow, instead of covering the finished page for four seconds until its safety timer ran out (components/LoaderCleanup.tsx).
+   It is a CSS animation, not a script, so a busy phone cannot hold it up. */
+html.zk-inner #zk-loader { animation: zkAway 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.9s forwards; }
+@keyframes zkAway { to { opacity: 0; visibility: hidden; } }
+
 .zk-wordmark {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: clamp(4.5rem, 18vw, 11rem);

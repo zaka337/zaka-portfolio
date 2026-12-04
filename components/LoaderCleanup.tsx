@@ -21,6 +21,13 @@ export default function LoaderCleanup() {
       return;
     }
 
+    // Any page but the home has no 3D head to wait for: the loader leaves by itself after about a second (a CSS animation, see
+    // html.zk-inner in globals.css, so it does not depend on this code). All that is left to do here is to mark it done afterwards.
+    if (document.documentElement.classList.contains("zk-inner")) {
+      const t = setTimeout(dismiss, 1600);
+      return () => clearTimeout(t);
+    }
+
     window.addEventListener("zk-ready", dismiss, { once: true });
     const t = setTimeout(dismiss, 4200);
 
