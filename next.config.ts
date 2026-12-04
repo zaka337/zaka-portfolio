@@ -91,6 +91,9 @@ const nextConfig: NextConfig = {
   async redirects() {
     const to = (destination: string, sources: string[]) => sources.map((source) => ({ source, destination, permanent: true }));
     return [
+      // The old free address (zaka-portfolio-two.vercel.app) sends everything, path and query included, to the real domain for good (308).
+      // Only that exact host: previews, localhost and the new domain are untouched.
+      { source: "/:path*", has: [{ type: "host" as const, value: "zaka-portfolio-two.vercel.app" }], destination: "https://zakaullahwaheed.com/:path*", permanent: true },
       ...to("/tools/site-check", ["/sitecheck", "/site-check", "/site_check", "/health-check", "/tools/sitecheck", "/tools/site_check", "/tools/site-checker", "/tool/site-check", "/tool/sitecheck"]),
       ...to("/tools/llmcheck", ["/llmcheck", "/llm-check", "/llm_check", "/tools/llm-check", "/tools/llm_check", "/tool/llmcheck", "/tool/llm-check"]),
       ...to("/tools", ["/tool", "/toolbox", "/free-tools", "/tools/index"]),

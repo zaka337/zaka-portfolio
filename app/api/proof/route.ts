@@ -12,7 +12,7 @@ import { PROJECTS } from "@/lib/projects";
 export const dynamic = "force-dynamic";
 export const maxDuration = 20;
 
-const UA = "zaka-portfolio-proof/1.0 (+https://zaka-portfolio-two.vercel.app)";
+const UA = "zaka-portfolio-proof/1.0 (+https://zakaullahwaheed.com)";
 
 const HEADER_CHECKS: { key: string; label: string; has: (h: Headers) => boolean }[] = [
   { key: "hsts", label: "HSTS", has: (h) => h.has("strict-transport-security") },

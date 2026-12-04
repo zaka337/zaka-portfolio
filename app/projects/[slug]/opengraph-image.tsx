@@ -86,7 +86,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
             {chips}
           </span>
           <span style={{ fontSize: 15, fontWeight: 600, letterSpacing: "0.18em", color: MUTED, textTransform: "uppercase" }}>
-            zaka-portfolio-two.vercel.app
+            zakaullahwaheed.com
           </span>
         </div>
       </div>

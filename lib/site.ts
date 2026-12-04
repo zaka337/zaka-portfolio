@@ -1,6 +1,6 @@
 export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ??
-  "https://zaka-portfolio-two.vercel.app";
+  "https://zakaullahwaheed.com";
 
 export const QA_ZAKA = {
   name: "QA with Zaka",

@@ -49,7 +49,7 @@ People answer a short, specific message far more often than a vague one.
 
 **English (LinkedIn, email or WhatsApp)**
 
-> Hi NAME, I hope you are well. I am updating my portfolio (zaka-portfolio-two.vercel.app) and I would be very grateful
+> Hi NAME, I hope you are well. I am updating my portfolio (zakaullahwaheed.com) and I would be very grateful
 > for one or two sentences about what it was like to work with me on PROJECT / at COMPANY, for example the quality of the
 > work, how I communicated, or something I fixed or built that helped you. If you are happy for it to appear on my site
 > with your name and job title, please just reply "yes" to this message. A LinkedIn recommendation works even better,
@@ -57,7 +57,7 @@ People answer a short, specific message far more often than a vague one.
 
 **Roman Urdu (WhatsApp)**
 
-> Assalam o alaikum NAME, umeed hai aap theek honge. Main apni portfolio website (zaka-portfolio-two.vercel.app) update
+> Assalam o alaikum NAME, umeed hai aap theek honge. Main apni portfolio website (zakaullahwaheed.com) update
 > kar raha hoon. Agar aap PROJECT / COMPANY mein mere saath kaam ke bare mein 1-2 jumle likh dein (kaam ka quality, meri
 > communication, ya koi cheez jo maine fix ya build ki), to meherbani hogi. Agar aap is baat se agree hain ke ye aapke
 > naam aur job title ke saath meri website par aaye, to bas "yes" likh kar reply kar dein. LinkedIn recommendation

@@ -5,33 +5,33 @@
 This is his portfolio site: a 3D interactive site with a live avatar, case studies, a resume, and a small racing game. The pages below are the useful ones. Everything on them is written by Zaka and checked against the projects themselves.
 
 ## About him
-- [About](https://zaka-portfolio-two.vercel.app/about): his story, toolkit and journey from first HTML to production apps.
-- [Resume](https://zaka-portfolio-two.vercel.app/resume): full-stack developer and QA automation engineer. Interned at Zong 5G (QA automation, 2026) and Apexify Technologies (frontend, 2025). PDF: https://zaka-portfolio-two.vercel.app/Zaka-Ullah-Waheed-Resume.pdf
-- [The short version](https://zaka-portfolio-two.vercel.app/tldr): what he does, three projects worth opening, how to work with him, on one screen.
+- [About](https://zakaullahwaheed.com/about): his story, toolkit and journey from first HTML to production apps.
+- [Resume](https://zakaullahwaheed.com/resume): full-stack developer and QA automation engineer. Interned at Zong 5G (QA automation, 2026) and Apexify Technologies (frontend, 2025). PDF: https://zakaullahwaheed.com/Zaka-Ullah-Waheed-Resume.pdf
+- [The short version](https://zakaullahwaheed.com/tldr): what he does, three projects worth opening, how to work with him, on one screen.
 
 ## Projects (each has a case study)
-- [QA with Zaka](https://zaka-portfolio-two.vercel.app/projects/qa-with-zaka): a QA automation learning platform with four courses (Python, Selenium, Playwright, Appium), a student dashboard, an admin dashboard, an AI assistant and Stripe payments. Built with React, TypeScript, Vite and Supabase. Live at https://qa-with-zaka-4pc9.vercel.app/
-- [Zong Health Scanner](https://zaka-portfolio-two.vercel.app/projects/zong-health-scanner): a website health scanner built during the Zong 5G internship. It runs eight checks (visual changes, broken links, console errors, load time, SEO basics, security headers, mobile layout, accessibility) and emails one report. Python, Flask, Playwright, Docker, n8n.
-- [MomCare AI](https://zaka-portfolio-two.vercel.app/projects/momcare-ai): a prototype FastAPI backend that predicts maternal health risk (low, mid or high) from a patient's vitals. Python, scikit-learn.
-- [GlamourHub](https://zaka-portfolio-two.vercel.app/projects/glamourhub): a premium e-commerce web app for the Pakistani market.
-- [BazaarBox](https://zaka-portfolio-two.vercel.app/projects/bazaarbox): a Flutter e-commerce app on Firebase.
-- [This portfolio](https://zaka-portfolio-two.vercel.app/projects/portfolio): Next.js, React, Three.js, WebGL.
-- [All repositories](https://zaka-portfolio-two.vercel.app/projects/all): every public GitHub repository in a 3D carousel.
+- [QA with Zaka](https://zakaullahwaheed.com/projects/qa-with-zaka): a QA automation learning platform with four courses (Python, Selenium, Playwright, Appium), a student dashboard, an admin dashboard, an AI assistant and Stripe payments. Built with React, TypeScript, Vite and Supabase. Live at https://qa-with-zaka-4pc9.vercel.app/
+- [Zong Health Scanner](https://zakaullahwaheed.com/projects/zong-health-scanner): a website health scanner built during the Zong 5G internship. It runs eight checks (visual changes, broken links, console errors, load time, SEO basics, security headers, mobile layout, accessibility) and emails one report. Python, Flask, Playwright, Docker, n8n.
+- [MomCare AI](https://zakaullahwaheed.com/projects/momcare-ai): a prototype FastAPI backend that predicts maternal health risk (low, mid or high) from a patient's vitals. Python, scikit-learn.
+- [GlamourHub](https://zakaullahwaheed.com/projects/glamourhub): a premium e-commerce web app for the Pakistani market.
+- [BazaarBox](https://zakaullahwaheed.com/projects/bazaarbox): a Flutter e-commerce app on Firebase.
+- [This portfolio](https://zakaullahwaheed.com/projects/portfolio): Next.js, React, Three.js, WebGL.
+- [All repositories](https://zakaullahwaheed.com/projects/all): every public GitHub repository in a 3D carousel.
 
 ## Free tools
-- [Tools and services](https://zaka-portfolio-two.vercel.app/tools): everything on the site that a visitor can use, in one place.
-- [Website health check](https://zaka-portfolio-two.vercel.app/tools/site-check): paste a web address and get a score and a fix for 35 checks of security headers, SEO, performance, accessibility and broken links. Free, nothing stored.
-- [llmcheck](https://zaka-portfolio-two.vercel.app/tools/llmcheck): an open-source test runner for AI features: YAML test cases, repeated runs that catch flaky answers, a pass rate, JUnit reports. Works with any OpenAI-compatible endpoint.
+- [Tools and services](https://zakaullahwaheed.com/tools): everything on the site that a visitor can use, in one place.
+- [Website health check](https://zakaullahwaheed.com/tools/site-check): paste a web address and get a score and a fix for 35 checks of security headers, SEO, performance, accessibility and broken links. Free, nothing stored.
+- [llmcheck](https://zakaullahwaheed.com/tools/llmcheck): an open-source test runner for AI features: YAML test cases, repeated runs that catch flaky answers, a pass rate, JUnit reports. Works with any OpenAI-compatible endpoint.
 
 ## Work with him
-- [Services](https://zaka-portfolio-two.vercel.app/services): five fixed-scope pieces of work (website health audit, automated tests, a Next.js marketing site, one automated workflow, quality checks for an AI feature), each with a written scope and timeline before work starts.
-- [Hire](https://zaka-portfolio-two.vercel.app/hire): paste a job description to check the fit, find a call time in your time zone, or get a rough project estimate.
-- [Contact](https://zaka-portfolio-two.vercel.app/contact-me): start a project brief or reach out directly.
+- [Services](https://zakaullahwaheed.com/services): five fixed-scope pieces of work (website health audit, automated tests, a Next.js marketing site, one automated workflow, quality checks for an AI feature), each with a written scope and timeline before work starts.
+- [Hire](https://zakaullahwaheed.com/hire): paste a job description to check the fit, find a call time in your time zone, or get a rough project estimate.
+- [Contact](https://zakaullahwaheed.com/contact-me): start a project brief or reach out directly.
 
 ## Play
-- [MINI MAYHEM](https://zaka-portfolio-two.vercel.app/mini-mayhem): a free 3D racing game in the browser. Four tiny cars with giant cartoon heads, three laps around an island.
-- [QA challenge](https://zaka-portfolio-two.vercel.app/qa-challenge): six bugs hidden in a made-up checkout. Find them, then see the Playwright check that would catch each one.
-- [Get drawn](https://zaka-portfolio-two.vercel.app/?portrait): five cursors draw your portrait in ink from your camera or a photo, and you can save it as a card. Free; your picture stays on your device and nothing is uploaded.
+- [MINI MAYHEM](https://zakaullahwaheed.com/mini-mayhem): a free 3D racing game in the browser. Four tiny cars with giant cartoon heads, three laps around an island.
+- [QA challenge](https://zakaullahwaheed.com/qa-challenge): six bugs hidden in a made-up checkout. Find them, then see the Playwright check that would catch each one.
+- [Get drawn](https://zakaullahwaheed.com/?portrait): five cursors draw your portrait in ink from your camera or a photo, and you can save it as a card. Free; your picture stays on your device and nothing is uploaded.
 
 ## Elsewhere
 - GitHub: https://github.com/zaka337

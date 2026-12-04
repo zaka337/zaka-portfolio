@@ -2,7 +2,7 @@
 
 A 3D, scroll-driven developer portfolio built with Next.js, React and three.js, with free tools, a browser racing game and an Urdu version of the key pages.
 
-**Live:** https://zaka-portfolio-two.vercel.app
+**Live:** https://zakaullahwaheed.com
 
 <p align="center">
   <img src="docs/screenshots/home.jpg" alt="Home: a 3D avatar that follows the cursor" width="49%">
