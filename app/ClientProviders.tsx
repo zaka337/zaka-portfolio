@@ -67,6 +67,10 @@ const SETTLE_DESKTOP_MS = 300;
    are both cut up like this: none of our tasks runs for more than about SLICE_MS before it hands the thread back. A hand-back
    is a macrotask on a message channel: no timer delay, and the browser can paint and answer a tap between two of them. */
 const SLICE_MS = 6;
+// While the extras come in, what the visitor pressed is kept back for them (lib/extrasGate.ts). If no further extra has arrived for
+// this long (a download that stalls), the ones that are there are given it, rather than keeping a key waiting for something that
+// may never come.
+const STALL_MS = 3000;
 const nextTask = () => new Promise<void>((resolve) => {
   const c = new MessageChannel();
   c.port1.onmessage = () => { c.port1.close(); resolve(); };
@@ -88,6 +92,7 @@ function Extras() {
     let dead = false;
     let started = false;
     let timer = 0;
+    let stall = 0;
     const gate = window.__zkx;
 
     const bringIn = async () => {
@@ -113,6 +118,11 @@ function Extras() {
         else if (!last) continue; // one that could not load is simply left out
         const t = performance.now();
         flushSync(() => { setLoaded(mounted.slice()); if (last) setReady(true); });
+        // From here on an extra is listening: whatever the visitor presses is kept back and handed over once, to all of them
+        // (lib/extrasGate.ts), not heard now by the ones already here and again later.
+        if (gate) gate.live = 1;
+        window.clearTimeout(stall);
+        if (!last) stall = window.setTimeout(() => window.__zkx?.flush(), STALL_MS);
         spent += performance.now() - t;
         if (!last && spent > SLICE_MS) { await nextTask(); if (dead) return; spent = 0; }
       }
@@ -141,6 +151,7 @@ function Extras() {
     return () => {
       dead = true;
       window.clearTimeout(timer);
+      window.clearTimeout(stall);
       window.removeEventListener("load", settle);
       if (gate && gate.cb === start) gate.cb = null;
     };
