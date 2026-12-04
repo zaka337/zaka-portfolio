@@ -26,6 +26,7 @@ const NL = String.fromCharCode(10);
 const IGNORE = {
   "295ea7b": "lint fixes across many files, and the README",
   "93bdf53": "the move to the new domain: canonical addresses changed, page content did not",
+  "9a869d8": "the mobile speed pass: when the extras start, which page preloads the 3D head, how long the loader shows; no page says anything different (docs/PERF-MOBILE.md)",
 };
 
 const slugs = (dir) => (existsSync(join(root, dir)) ? readdirSync(join(root, dir)).filter((f) => f.endsWith(".ts") && f !== "index.ts").map((f) => f.slice(0, -3)).sort() : []);

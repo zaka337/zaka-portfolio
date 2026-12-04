@@ -38,7 +38,7 @@ Cross links: every guide ends with the free checker (`/tools/site-check`) and li
 
 ## Dates in the sitemap
 
-`app/sitemap.ts` reads `lib/pageDates.ts`, which `scripts/page-dates.mjs` writes from the git history: for each address, the date of the last commit that touched that page's own files (its route, its content file, the components only it uses). Uncommitted changes count as today. Two commits are ignored on purpose because they touched every page without changing what a reader sees: `295ea7b` (lint and README) and `93bdf53` (the domain move). Vercel builds from a shallow clone, which has no history, so the dates are committed in the generated file and not worked out at build time.
+`app/sitemap.ts` reads `lib/pageDates.ts`, which `scripts/page-dates.mjs` writes from the git history: for each address, the date of the last commit that touched that page's own files (its route, its content file, the components only it uses). Uncommitted changes count as today. Three commits are ignored on purpose because they touched pages without changing what a reader sees: `295ea7b` (lint and README), `93bdf53` (the domain move) and `9a869d8` (the mobile speed pass: when the extras start and what is preloaded, not what a page says; it touched the home page's component and the projects page's animation timing). Vercel builds from a shallow clone, which has no history, so the dates are committed in the generated file and not worked out at build time.
 
 After any change to a page, run `node scripts/page-dates.mjs` and commit the result. A project case study's date is the later of its template and its own entry in `lib/projects.ts`; the template is shared, so changing it moves all six.
 
