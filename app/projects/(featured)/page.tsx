@@ -142,7 +142,7 @@ function Index({ onPick }: { onPick: (i: number) => void }) {
     <>
       <ol className="pj-index" ref={listRef}>
         {PROJECTS.map((p, i) => (
-          <li key={p.slug} style={cv({ "--d": 0.5 + i * 0.07 })}>
+          <li key={p.slug} style={cv({ "--d": 0.25 + i * 0.035 })}>
             <a href={`#${p.slug}`} onClick={(e) => { e.preventDefault(); onPick(i); }}>
               <span className="n">0{i + 1}</span>
               <span className="t">{p.title}</span>

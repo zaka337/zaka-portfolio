@@ -7,6 +7,7 @@ import JsonLd from "@/components/JsonLd";
 import { personNode, websiteNode } from "@/lib/seo";
 import { SITE_URL, SITE_NAME, SOCIAL } from "@/lib/site";
 import { DEBUG_SCRIPT } from "@/lib/debugNote";
+import { EXTRAS_SCRIPT } from "@/lib/extrasGate";
 
 export const viewport: Viewport = {
   // Light is the default theme for every visitor, so the browser chrome matches it.
@@ -120,11 +121,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* The reading and access choices (components/Access.tsx), applied before first paint.
             Calm mode also makes every "prefers reduced motion" check on the site answer yes. */}
         <script dangerouslySetInnerHTML={{ __html: `try{var a=JSON.parse(localStorage.getItem('zk-a11y')||'{}'),h=document.documentElement;if(a.text>0&&a.text<4)h.setAttribute('data-text',String(a.text));if(a.easy)h.setAttribute('data-easy','');if(a.contrast)h.setAttribute('data-contrast','');if(a.calm){h.setAttribute('data-calm','');var mm=window.matchMedia;window.matchMedia=function(q){var r=mm.call(window,q);if(q.indexOf('prefers-reduced-motion')>-1){return{matches:q.indexOf('no-preference')<0,media:q,onchange:null,addListener:function(){},removeListener:function(){},addEventListener:function(){},removeEventListener:function(){},dispatchEvent:function(){return false}}}return r}}}catch(e){}` }} />
-        {/* Hide loader immediately if already shown this session (prevents re-show on back nav) */}
-        <script dangerouslySetInnerHTML={{ __html: `try{if(sessionStorage.getItem('zk-shown'))document.documentElement.classList.add('zk-skip');}catch(e){}` }} />
-        {/* Preload the 3D avatar so the browser fetches it immediately on HTML parse,
-            before JS hydrates — cuts perceived load time significantly */}
-        <link rel="preload" href="/Avatar.glb" as="fetch" crossOrigin="anonymous" />
+        {/* Hide loader immediately if already shown this session (prevents re-show on back nav).
+            Any page but the home has nothing to wait for (no 3D head), so there the loader only lasts about a second (zk-inner, globals.css). */}
+        <script dangerouslySetInnerHTML={{ __html: `try{var h=document.documentElement;if(sessionStorage.getItem('zk-shown'))h.classList.add('zk-skip');else if(location.pathname!=='/')h.classList.add('zk-inner');}catch(e){}` }} />
+        {/* Keeps what the extras would have heard (a key, a click, an install offer) until they are loaded: lib/extrasGate.ts */}
+        <script dangerouslySetInnerHTML={{ __html: EXTRAS_SCRIPT }} />
+        {/* (The 3D avatar is preloaded by the home page itself, components/HomeScreen.tsx: only the home needs it, and on
+            every other page a megabyte at the highest priority only slows the page that was asked for. Do not put it back
+            here, and do not write it in a server component either: see docs/PERF-MOBILE.md.) */}
         <link rel="preconnect" href="https://api.github.com" />
         <meta name="google-site-verification" content="DKB_MhzU-pvDYGsvo2EjCQA0mimMBQFvWqICbRasY1Q" />
         {/* rel="me" — social identity proof for Google's Knowledge Graph */}

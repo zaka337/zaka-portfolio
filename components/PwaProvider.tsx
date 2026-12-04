@@ -106,6 +106,8 @@ export default function PwaProvider() {
     const mq = matchMedia("(display-mode: standalone)");
     const onMode = () => setPwa({ installed: isStandalone() });
     window.addEventListener("beforeinstallprompt", onPrompt);
+    // the browser sends its install offer once, and it may have come before this code was loaded (lib/extrasGate.ts kept it)
+    if (window.__zkx?.bip) onPrompt(window.__zkx.bip);
     window.addEventListener("appinstalled", onInstalled);
     window.addEventListener("offline", onOffline);
     window.addEventListener("online", onOnline);
