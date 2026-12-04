@@ -97,6 +97,9 @@ function burst(t: number, dur: number, o: { type: BiquadFilterType; from: number
   f.frequency.setValueAtTime(o.from, t);
   if (o.to) f.frequency.exponentialRampToValueAtTime(o.to, t + dur);
   const g = ctx.createGain();
+  // A gain starts at 1 until its first scheduled value takes over. Sounds start exactly on a sample (the clock plus 2 ms), so about 1 burst
+  // in 40 let its first noise sample through at full level: a one-sample click of 0.5 (measured up to 1.2 with two together). Starting silent fixes it.
+  g.gain.value = 0.0001;
   g.gain.setValueAtTime(0.0001, t);
   g.gain.linearRampToValueAtTime(o.gain, t + Math.min(0.006, dur / 3));
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
@@ -111,6 +114,7 @@ function tone(t: number, dur: number, o: { type?: OscillatorType; from: number; 
   osc.frequency.setValueAtTime(o.from, t);
   if (o.to) osc.frequency.exponentialRampToValueAtTime(o.to, t + dur);
   const g = ctx.createGain();
+  g.gain.value = 0.0001; // same reason as in burst(): a square or sawtooth tone begins at full height, not at zero
   g.gain.setValueAtTime(0.0001, t);
   g.gain.linearRampToValueAtTime(o.gain, t + Math.min(0.008, dur / 3));
   g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
