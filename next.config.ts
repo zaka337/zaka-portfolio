@@ -91,9 +91,13 @@ const nextConfig: NextConfig = {
   async redirects() {
     const to = (destination: string, sources: string[]) => sources.map((source) => ({ source, destination, permanent: true }));
     return [
-      // The old free address (zaka-portfolio-two.vercel.app) sends everything, path and query included, to the real domain for good (308).
-      // Only that exact host: previews, localhost and the new domain are untouched.
-      { source: "/:path*", has: [{ type: "host" as const, value: "zaka-portfolio-two.vercel.app" }], destination: "https://zakaullahwaheed.com/:path*", permanent: true },
+      // The old free address (zaka-portfolio-two.vercel.app) sends everything, path and query included, to the real domain for good.
+      // Only that exact host: previews, localhost and the new domain are untouched. Two details, both about Google Search Console,
+      // where the old address stays a property while Google learns about the move (keep this rule for at least 180 days):
+      //  - a true 301: that is the status Google's Change of Address tool is written around (search engines treat a 308 the same, the tool's wording says 301);
+      //  - the ownership file is NOT redirected: Search Console does not follow a redirect to another domain when it re-checks that file, so the
+      //    old property would lose its verification. Redirects run before /public, so the file is left out in the pattern itself (the lookahead).
+      { source: "/:path((?!googlecbb2b4b64257bcd2\\.html$).*)", has: [{ type: "host" as const, value: "zaka-portfolio-two.vercel.app" }], destination: "https://zakaullahwaheed.com/:path", statusCode: 301 },
       ...to("/tools/site-check", ["/sitecheck", "/site-check", "/site_check", "/health-check", "/tools/sitecheck", "/tools/site_check", "/tools/site-checker", "/tool/site-check", "/tool/sitecheck"]),
       ...to("/tools/llmcheck", ["/llmcheck", "/llm-check", "/llm_check", "/tools/llm-check", "/tools/llm_check", "/tool/llmcheck", "/tool/llm-check"]),
       ...to("/tools", ["/tool", "/toolbox", "/free-tools", "/tools/index"]),
