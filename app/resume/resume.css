@@ -123,6 +123,10 @@
 .rs-sheet li { padding-left: 0.1em; font-size: 0.93em; }
 .rs-sheet li + li { margin-top: 0.15em; }
 
+/* The line under the certifications that points to the page where each one can be checked. Print only: on screen the
+   "Certificates and internships" link under the sheet (.rs-more) does that job, so the PDF is the one that needs it. */
+.rs-sheet .rs-proof { display: none; margin-top: 0.7em; font-size: 0.86em; color: rgba(var(--ink-rgb), 0.68); }
+
 .rs-skills > div { display: grid; grid-template-columns: 9.5em 1fr; gap: 0.8em; padding: 0.18em 0; }
 .rs-skills dt { font-size: 0.9em; font-weight: 800; }
 .rs-skills dd { font-size: 0.93em; }
@@ -141,12 +145,14 @@
   .rs-head h1 { font-size: 2em; }
 }
 
-/* A pointer to the certificates page, under the sheet (screen only: the printed page stays one A4 sheet) */
+/* A pointer to the certificates page, under the sheet (screen only: hidden in print, where .rs-proof inside the sheet does it) */
 .rs-more { max-width: 860px; margin: 22px auto 0; font-size: clamp(0.8rem, 1vw, 0.9rem); line-height: 1.55; color: var(--ink-70); }
 .rs-more a { color: var(--ink); font-weight: 700; text-underline-offset: 4px; }
 .rs-more a:hover { text-decoration-thickness: 2px; }
 
-/* ─── Print: one A4 page ────────────────────────────────────────── */
+/* ─── Print: A4, one or two pages ───────────────────────────────────
+   Short sections (summary, skills, education, certifications) never split across a page. The two long ones (experience and
+   projects, `rs-flow`) may start on page one and continue on page two, but only between items: an item never splits. */
 
 @page { size: A4; margin: 11mm 13mm; }
 
@@ -168,6 +174,8 @@
   .rs-contact { font-size: 0.8em; flex-wrap: nowrap; white-space: nowrap; }
   .rs-sheet h2 { break-after: avoid; }
   .rs-sheet section { break-inside: avoid-page; }
+  .rs-sheet section.rs-flow { break-inside: auto; }
+  .rs-sheet .rs-proof { display: block; }
   .rs-link { display: inline; }
   .rs-row { flex-direction: row; }
   .rs-skills > div { grid-template-columns: 9.5em 1fr; }

@@ -1,7 +1,10 @@
 import { SITE_URL, SOCIAL } from "@/lib/site";
 
 /* Resume content. Facts come from the About page, the project repositories and the
-   live sites. Anything not known (exact dates, grades, certificates) is left out. */
+   live sites. Anything not known (exact dates, grades) is left out. The numbers on the open-source
+   projects (checks, tests) were counted from the repositories on 2026-12-06: change them when the
+   projects change. Certifications and recognition use the same facts and wording rules as
+   lib/certificates.ts, which is the source of truth (every entry there is backed by a real document). */
 
 export const RESUME_PDF = "/Zaka-Ullah-Waheed-Resume.pdf";
 
@@ -53,6 +56,25 @@ export const resume = {
       ],
     },
     {
+      name: "sitepulse",
+      meta: "TypeScript, Node.js, MCP",
+      link: "github.com/zaka337/sitepulse",
+      bullets: [
+        "Open-source website health scanner on npm and in the official MCP registry: 36 checks for security, SEO, performance, accessibility and links, with a score from 0 to 100 and a fix for each finding.",
+        "Runs as a command line, an MCP server for AI assistants and a library. Guarded against being aimed at internal networks: it refuses private addresses and re-checks every redirect. 459 tests, CI on Linux and Windows.",
+        "Post-quantum check: sends a hand-built TLS 1.3 hello and reads which key exchange the server picks, to report whether it is the post-quantum hybrid X25519MLKEM768. Its answers matched Chrome's on all 25 sites compared.",
+      ],
+    },
+    {
+      name: "llmcheck",
+      meta: "Python, pytest, YAML",
+      link: "github.com/zaka337/llmcheck",
+      bullets: [
+        "Open-source test runner for AI features: write cases in YAML, run them against any OpenAI-compatible endpoint, repeat every prompt so flaky answers show up, and require a pass rate you choose.",
+        "14 deterministic checks plus a judge check that asks a second model, request errors kept apart from wrong answers, and text, Markdown, JSON and JUnit reports for CI. 169 tests, with CI on Linux and Windows.",
+      ],
+    },
+    {
       name: "MomCare AI",
       meta: "Python, FastAPI, scikit-learn",
       link: "github.com/zaka337/momcare-ai-backend",
@@ -91,9 +113,9 @@ export const resume = {
   skills: [
     { group: "Frontend", items: "React, Next.js, TypeScript, JavaScript, Tailwind CSS, HTML5, CSS3, Three.js" },
     { group: "Mobile", items: "Flutter, Dart" },
-    { group: "Backend and data", items: "Python (FastAPI, Flask), REST APIs, Supabase, Firebase, MongoDB, SQL" },
-    { group: "QA and testing", items: "Playwright, Selenium WebDriver, Postman and Newman, Apache JMeter, Vitest, GitHub Actions" },
-    { group: "Automation and AI", items: "n8n workflows, AI-assisted development, scikit-learn" },
+    { group: "Backend and data", items: "Python (FastAPI, Flask), Node.js, REST APIs, Supabase, Firebase, MongoDB, SQL" },
+    { group: "QA and testing", items: "Playwright, Selenium WebDriver, Postman and Newman, Apache JMeter, Vitest, pytest, GitHub Actions" },
+    { group: "Automation and AI", items: "n8n workflows, AI-assisted development, MCP servers, LLM testing, scikit-learn" },
     { group: "Tools", items: "Git and GitHub, Docker, Vercel, Netlify" },
   ],
 
@@ -102,6 +124,23 @@ export const resume = {
       school: "Air University",
       degree: "BS Information Technology",
       period: "Started 2023",
+    },
+  ],
+
+  /* Wording rules (lib/certificates.ts): the Aspire Leaders Program is run by Aspire Institute, never "a Harvard
+     certificate"; the Campus Ambassador role is voluntary, a student role and never a job, so it is not under Experience. */
+  certifications: [
+    {
+      title: "Aspire Leaders Program",
+      issuer: "Aspire Institute",
+      period: "December 2026",
+      bullets: ["Completed all modules of the 2026 program, a free online leadership course (40 hours of coursework)."],
+    },
+    {
+      title: "Campus Ambassador (voluntary)",
+      issuer: "PTE Pakistan, at Air University",
+      period: "November 2026",
+      bullets: ["Appointed on 30 November 2026; completed its Campus Ambassador Training Program (certificate dated 5 December 2026)."],
     },
   ],
 };

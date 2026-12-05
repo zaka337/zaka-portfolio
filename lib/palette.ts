@@ -33,7 +33,7 @@ export const ITEMS: Item[] = [
   page("projects", "Projects", "Six featured projects with case studies", "/projects", "work portfolio case studies featured built"),
   page("all", "All projects", "Every repository in a 3D carousel", "/projects/all", "repos github repositories carousel code"),
   page("tesseract", "Tesseract: projects in 4D", "The projects as the cells of a 4D cube you can turn (a prototype)", "/labs/tesseract", "tesseract 4d four dimensional fourth dimension hypercube cube lab labs prototype experiment 3d turn drag projects"),
-  page("resume", "Resume", "One page, printable", "/resume", "cv curriculum vitae experience print"),
+  page("resume", "Resume", "Printable, with a PDF", "/resume", "cv curriculum vitae experience print"),
   page("certificates", "Certificates and internships", "Courses, internship letters and recognition, with proof", "/certificates", "certificate certificates certification certifications certified credential credentials internship internships letter course courses training award recognition ambassador anthropic claude code aspire leaders harvard digiskills freelancing video editing elements ai helsinki zong developershub apexify apexcify pte pakistan"),
   page("tools", "Tools and services", "Everything in one place: free tools, services, open source", "/tools", "tools toolbox hub free utilities services everything all list menu overview site check health llmcheck ai testing hiring"),
   page("tldr", "TL;DR", "The whole portfolio on one screen", "/tldr", "tldr short summary overview brief quick version thirty seconds"),

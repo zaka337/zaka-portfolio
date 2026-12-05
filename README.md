@@ -21,7 +21,7 @@ A 3D, scroll-driven developer portfolio built with Next.js, React and three.js, 
 - **Case studies.** One statically generated page per featured project, all from a single data file (`lib/projects.ts`). Each can check its own live site and repository while the visitor watches.
 - **All repos in 3D.** A carousel of every public GitHub repo at `/projects/all`. The list comes from a cached server route (`/api/repos`) and falls back to a saved copy, then to the featured projects, so the page is never empty when GitHub is rate-limited.
 - **The short version.** `/tldr` fits who I am, three projects and how to work with me on one screen.
-- **Resume.** `/resume` prints to a single A4 page, and the PDF is downloadable.
+- **Resume.** `/resume` prints to two A4 pages (the page break falls between items), and the PDF is downloadable. The PDF is a print of the page: after a change to `lib/resume.ts`, print it again and replace `public/Zaka-Ullah-Waheed-Resume.pdf` (how, and the numbers that go stale: `docs/RESUME.md`).
 - **Certificates and internships.** `/certificates` lists real certificates, internship letters and recognition from one data file (`lib/certificates.ts`), each with its issuer, its date and a link to the document or to the issuer's own verification page.
 
 ### Work with me

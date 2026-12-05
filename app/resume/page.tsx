@@ -53,7 +53,7 @@ export default function ResumePage() {
           <p>{r.summary}</p>
         </section>
 
-        <section>
+        <section className="rs-flow">
           <h2>Experience</h2>
           {r.experience.map((e) => (
             <article key={e.org} className="rs-item">
@@ -68,7 +68,7 @@ export default function ResumePage() {
           ))}
         </section>
 
-        <section>
+        <section className="rs-flow">
           <h2>Projects</h2>
           {r.projects.map((p) => (
             <article key={p.name} className="rs-item">
@@ -103,6 +103,25 @@ export default function ResumePage() {
               <span>{e.period}</span>
             </div>
           ))}
+        </section>
+
+        <section>
+          <h2>Certifications and recognition</h2>
+          {r.certifications.map((c) => (
+            <article key={c.title} className="rs-item">
+              <div className="rs-row">
+                <p><strong>{c.title}</strong>, {c.issuer}</p>
+                <span>{c.period}</span>
+              </div>
+              <ul>
+                {c.bullets.map((b) => <li key={b}>{b}</li>)}
+              </ul>
+            </article>
+          ))}
+          <p className="rs-proof">
+            Each with its issuer and a link to check it:{" "}
+            <Link href="/certificates" prefetch={false}>{SITE_URL.replace(/^https?:\/\//, "")}/certificates</Link>
+          </p>
         </section>
       </main>
 

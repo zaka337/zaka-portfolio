@@ -35,7 +35,9 @@ const slugs = (dir) => (existsSync(join(root, dir)) ? readdirSync(join(root, dir
 /* Address -> the files (or folders) that make up that page's content. */
 const ROUTES = {
   "/": ["app/page.tsx", "components/HomeScreen.tsx", "components/homebuild", "components/face"],
-  "/about": ["app/about", "lib/resume.ts"],
+  // The About page has its own copy of the story (`cv` in lib/scrollStory.ts) and never reads lib/resume.ts (checked 2026-12-06:
+  // git log -S'lib/resume' finds no import in app/about). Listing it here moved the About date whenever the resume changed.
+  "/about": ["app/about"],
   "/projects": ["app/projects/(featured)", "lib/projects.ts"],
   "/resume": ["app/resume", "lib/resume.ts"],
   "/certificates": ["app/certificates", "components/certificates", "lib/certificates.ts"],

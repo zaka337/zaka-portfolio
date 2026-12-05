@@ -60,7 +60,7 @@ export const HUB: HubGroup[] = [
       { id: "hire", title: "Hire me", blurb: "The job-fit check, the call helper and the estimator together, with my current availability.", href: "/hire", tags: ["ALSO IN URDU"] },
       { id: "brief", title: "Send a project brief", blurb: "Tell me what you need in a short form. It sends me your brief, or opens your mail app if sending is not possible.", href: "/contact-me", tags: ["A SHORT FORM"] },
       { id: "phone", title: "Contact, on a phone", blurb: "Pick up a Nokia, an iPhone, a Pixel or a Nothing phone, each a small working one, and reach me by email, WhatsApp, LinkedIn, GitHub or Instagram.", href: "/contact", tags: ["SNAKE ON THE NOKIA"] },
-      { id: "resume", title: "Resume", blurb: "One page, printable, with a PDF to download.", href: "/resume", tags: ["PDF"] },
+      { id: "resume", title: "Resume", blurb: "Printable, with a PDF to download.", href: "/resume", tags: ["PDF"] },
     ],
   },
   {
