@@ -12,7 +12,7 @@ the page; the world is an extra that appears behind them once it is ready and ta
 | Hero | The portrait of the avatar made of thousands of pins (pin art) that follow the pointer; scrolling dives into the iris and the ground turns dark, then the camera flies on through the iris into a tunnel of drifting cubes and rings until the next chapter turns up (the plain page has nothing to show there) |
 | Story | A machine of real gears (teeth that mesh), two layers joined by an axle; scrolling is the crank, the camera travels round it |
 | Toolkit | A flight down a tunnel of rings; one big gate per skill group, the skills float past as engraved labels |
-| Journey | A roller coaster through the years; each year is a monumental block of cubes that builds itself as the rider comes near, standing where the camera of that beat sees it; cubes drift past |
+| Journey | A roller coaster through the years; each year is a monumental block of cubes (bold crossed hatching, every cube outlined, see "The years of the journey") that builds itself as the rider comes near, standing where the camera of that beat sees it; cubes drift past |
 | Facts | A gallery of five little worlds, one per fact (a pixel wall with one cube a pixel off that snaps into line, a clock running to midnight, a mug with steam and `</>`, a city of unfinished towers with three done, a giant `1px` and two frames that snap together); the camera whooshes from one to the next |
 | Closing | The plain paper block (the world is not drawn behind it) |
 
@@ -59,12 +59,53 @@ tier on a computer, `?awdebug` exposes `window.__awDebug` (`pose` puts the camer
   (every segment is a screen-space quad: the same few pixels wide at any distance and pixel density). Colours are raw sRGB (the
   renderer's output space is linear) and come from the CSS variables, so the site's dark theme works. Own fog to the zone's ground.
 - `components/about3d/zones/*.ts`: `hero.ts`, `story.ts`, `toolkit.ts`, `journey.ts`, `facts.ts`; helpers `gears.ts` (meshing
-  maths, building a gear) and `gearShape.ts` (a gear's outline and its edges; imports only three so a script can load it), `voxels.ts` (a 5 x 7 pixel font made of cubes), `drift.ts` (cubes that turn and bob), `cam.ts` (camera paths from keys).
+  maths, building a gear) and `gearShape.ts` (a gear's outline and its edges; imports only three so a script can load it), `voxels.ts` (a 5 x 7 pixel font made of cubes, in two looks: the light hatching for small ornaments, and the bold look, `bold: true`, for the journey's years), `drift.ts` (cubes that turn and bob), `cam.ts` (camera paths from keys).
 - `components/about3d/about3d.css`: everything is scoped to `.st-root[data-world]`: the sticky blocks become transparent windows, the
   journey panels stop sliding and take turns in place, the facts words move left, text gets a soft halo in the ground colour.
 - `app/about/page.tsx`: renders `<AboutWorld />` and gives every journey panel `--i` and `--n` (its place and the count) for the
   panel CSS. The words themselves are read from the page by the zones (skills, years, facts), so the plain page and the 3D can never
   disagree. Every element that reads the chapter's `--p` carries `data-pv` (see Smoothness).
+
+## The years of the journey (the bold numerals)
+
+The five numerals (`2022` .. `2026`, read from the panels' `.st-panel-year`, each "20" over "22", 11 x 15 cubes, `CELL` 2.3) are the
+headline of their chapter, so they use the **bold look** (`makeVoxelText(..., { bold: true })`, fragment shader `FRAG_BOLD` in
+`voxels.ts`). The light look (one thin hatch on the front, bare paper on the top) read faint ("these 2022, 23 text should be more
+visible"), and the lower rows fell apart because half of a cube's faces, seen from above, were bare paper. Small ornaments (the facts
+chapter's `</>`, ticks, `1px`) keep the light look.
+
+- **Every face is engraved.** The face you read is crossed (two diagonals 4 px apart, 1.8 px wide, laid on the screen like `inkShade`),
+  a left side is crossed too, a right side has one direction, the top is a lighter hatch, the underside is solid; every cube has a
+  1.9 px outline (`ink.boxes(VERT, FRAG_BOLD, uni, 1.9)`).
+- **Both themes lay `uInk` on `uBg`.** Never on the dim `lit` / `shade` colours the other shaders use on a dark ground (the first
+  version did that and the numerals went dim in the dark theme). What flips with the theme is which faces carry the most ink: on
+  paper the underside is darkest, on a dark ground the top is brightest (`lk` in the shader is 1 on a light ground, 0 on a dark one).
+- **Ghost: `uFirm`** = (the depth where a numeral is still full strength, the depth where it is only a ghost) = `(DIST + 6, DIST + 42)`.
+  The numeral at hand (depth ~54) is full strength; the neighbours (~95 away) keep 22 % of the ink and 25 % of the outline, so two
+  numerals that overlap on the screen do not turn into one grey tangle.
+- **Close: `uClose`** = (the distance where a cube is gone, where it is full size) = `(22, 44)`, staggered per cube by its seed. A
+  cube the rider flies past shrinks away instead of becoming a black slab across the words. `(0, 0)` is off, which is how the light
+  look keeps its old behaviour.
+- **Where a numeral stands:** `DIST` 54 ahead of the rider's eye at its beat and 20 degrees right of the middle of the screen, pushed
+  right by 3 units, up to 8 times, while the track is nearer than `CLEAR` 17. `stands[]` is the measured box of each numeral in the
+  view of its own beat (tangents of the angle from the lens axis). Tall screens use it to shift the lens (see above), wide screens
+  use it for the slide below.
+- **Wide screens: the lens slide.** At beat 3 (2025) the track swings across the whole view: for every sideways angle 0.2 .. 0.8 the
+  numeral's centre is only 5 .. 12 units from the track at depth 54, so the push-right rule leaves it at a tangent of ~0.8 and its
+  right edge landed at 98 .. 153 % of the width in all 9 window sizes measured (cropped). `camera()` now slides the lens (`out.cx`;
+  the lens is moved, not turned) just far enough to land the right edge `max(14 px, 5 % of the width)` inside the screen. Measured
+  slides at beat 3: 9 % of the width at 1536 x 730, 19 % at 1920 x 1080 / 1366 x 768 / 1280 x 720, 26 % at 1440 x 900, 41 % at
+  1024 x 768, 3 % at 2560 x 1080; beats 0, 1, 2, 4 do not move (a few percent at 1024 x 768 and 1000 x 900). Between two beats the
+  boxes are blended with a smoothstep, so the slide is a smooth sideways drift, not a jump.
+- **Tall screens: a build range per numeral.** A numeral builds only in the last stretch before its beat: fully built at
+  `dist + 4.5`, gone at `dist + 34.5`, where `dist` is its real distance from the eye at its own beat (57 for most, ~69 for 2025,
+  which the track pushes aside). A fixed 62 .. 92 left 2025 a cloud of specks on a phone.
+- **Tried and rejected:** standing 2025 "inside the bend" (depth 78, scaled up) so it needs no slide. It fixes the crop, but then the
+  rider's later pass sweeps the numeral across the left (text) side of the screen, with dark cubes under the 2026 words at
+  c = 0.78 .. 0.84.
+- **Known and accepted:** at 2025 the ribbon of the track crosses the lower left of the numeral (it is the track being ridden); at
+  1440 x 900 the left edge of the 2025 numeral (52 %) can touch the end of the longest body line; on some phones a numeral sits
+  under the floating `Aa` button (older than this change).
 
 ## Rules that keep it fast (from the 120 fps pass, see `project_perf_120fps` in the notes)
 
@@ -167,6 +208,14 @@ Plain version and its memory, reduced motion, calm, `?world=off`, lost context, 
 scripts are named in the Smoothness section above (`about3d-steps`, `about3d-early`, `about3d-firstdraw`, `about3d-trace`,
 `about3d-pvab`, `about3d-layers`, `about3d-gpumem`). Inside the repo: `node --no-warnings --experimental-strip-types
 scripts/check-gear-edges.mjs` (the gears' edges against `THREE.EdgesGeometry`; run it after touching `gearShape.ts`).
+
+The journey's numerals: `about3d-vis.cjs <base> <outdir>` shoots the five beats on the real GPU (the beat positions are measured from
+the page; `--desk=1536x730@1.25`, `--phone` or `--size=412x839`, `--between` also shoots the half-way points where one numeral
+leaves and the next builds, `--dark`, `--only=0,3`), and `about3d-scan.cjs <base> <outdir> <c1,c2,..> [--dark] [--phone]` shoots at
+chapter progress `c` and prints the panels' opacities. `about3d-probe.cjs` (how far a numeral's centre is from the track, for a grid
+of sideways angle and depth) and `about3d-edge.cjs` (where each numeral's right edge lands at 9 window sizes, `--shift` applies the
+lens slide) read two temporary hooks, `window.__tmpProbe` and `window.__tmpStands`, which are NOT in the code: add them to
+`journey.ts` for the run and take them out again.
 
 Where a chapter sits, in viewport heights from the top of the page (chapter heights are in `app/about/about.css`; a chapter is pinned
 for its height minus one screen): hero 0 (pinned to 1.4, then a page turn), story 2.4, toolkit 6.0, journey 12.4 (beat `i` of 5 at

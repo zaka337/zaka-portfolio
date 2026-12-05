@@ -110,7 +110,7 @@ export async function createJourney(ink: Ink, lite: boolean, root: HTMLElement, 
   const samples: THREE.Vector3[] = [];
   for (let i = 0; i <= 160; i++) samples.push(curve.getPointAt(i / 160));
   const nearest = (p: THREE.Vector3) => { let m = 1e9; for (const s of samples) m = Math.min(m, s.distanceTo(p)); return m; };
-  const nums: { v: Voxels }[] = [];
+  const nums: { v: Voxels; dist: number }[] = []; // dist: how far the numeral is from the rider's eye at its own beat (57 for most; the track pushed one to 69)
   // where each numeral really stands in the view of its own beat: the edges of its box as tangents of the angle from the lens axis
   // (l, r: sideways, right is plus; t, b: up is plus). The track may have pushed a numeral aside, so this is measured, not assumed.
   const stands: { l: number; r: number; t: number; b: number }[] = [];
@@ -126,11 +126,13 @@ export async function createJourney(ink: Ink, lite: boolean, root: HTMLElement, 
     uu.crossVectors(rr, f).normalize();
     const centre = e.clone().addScaledVector(f, DIST).addScaledVector(rr, DIST * TAN_X).addScaledVector(uu, DIST * TAN_Y);
     for (let k = 0; k < 8 && nearest(centre) < CLEAR; k++) centre.addScaledVector(rr, 3); // never in the track's way
-    const v = makeVoxelText(ink, y, CELL, { near: true, range: [140, 280], rows: 2 });
+    const v = makeVoxelText(ink, y, CELL, { near: true, range: [140, 280], rows: 2, bold: true });
+    v.uniforms.uFirm?.value.set(DIST + 6, DIST + 42); // full strength at its own beat (depth ~54), a ghost at the beats either side (~95)
+    v.uniforms.uClose.value.set(22, 44); // the cubes of a numeral the rider flies past shrink away (at its own beat the nearest are ~47 off)
     v.mesh.position.copy(centre);
     v.mesh.lookAt(e); // it faces the rider as the rider is at its beat
     scene.add(v.mesh);
-    nums.push({ v });
+    nums.push({ v, dist: centre.distanceTo(e) });
     nx.set(1, 0, 0).applyQuaternion(v.mesh.quaternion); ny.set(0, 1, 0).applyQuaternion(v.mesh.quaternion);
     const box = { l: 1e9, r: -1e9, t: -1e9, b: 1e9 };
     for (const sx of [-1, 1]) for (const sy of [-1, 1]) {
@@ -173,12 +175,12 @@ export async function createJourney(ink: Ink, lite: boolean, root: HTMLElement, 
     update(c, f2) {
       const u = ride(c);
       // a numeral builds itself as the rider comes near. On a wide screen that starts far off; on a tall one the next numeral would
-      // be a clutter of tiny cubes right beside the one being read, so it only shows in the last stretch (a numeral is ~57 away at its
-      // beat and ~95 at the beats either side)
-      const r0 = f2.portrait ? 62 : 140, r1 = f2.portrait ? 92 : 280;
+      // be a clutter of tiny cubes right beside the one being read, so it only shows in the last stretch: fully built a little beyond
+      // its own distance at its beat, gone at about 41 further (the beats either side). (A fixed 62..92 left the numeral the track had
+      // pushed aside, 2025, a cloud of specks at its own beat on a phone.)
       for (const n of nums) {
         n.v.uniforms.uCam.value.copy(eye);
-        n.v.uniforms.uRange.value.set(r0, r1);
+        n.v.uniforms.uRange.value.set(f2.portrait ? n.dist + 4.5 : 140, f2.portrait ? n.dist + 34.5 : 280);
       }
       const draw = clamp01(u + 0.2);
       matRail.uniforms.uDraw.value = draw; matTie.uniforms.uDraw.value = draw; matLeg.uniforms.uDraw.value = draw;
@@ -187,17 +189,20 @@ export async function createJourney(ink: Ink, lite: boolean, root: HTMLElement, 
       ride(c);
       out.px = eye.x + f2.ptr.x * 0.5; out.py = eye.y + f2.ptr.y * 0.3; out.pz = eye.z;
       out.lx = aim.x; out.ly = aim.y; out.lz = aim.z;
-      if (f2.portrait && stands.length) {
-        // a tall screen: the words take the top, so the lens is shifted (not turned) until the numeral of this beat fills the lower right
-        // of the screen, with the track running up beside it, and the lens is as wide as it takes to fit the numeral in. Between two
-        // beats the measured box of one numeral is blended into the next.
-        let bl = stands[0].l, br = stands[0].r, bt = stands[0].t, bb = stands[0].b;
+      // the measured box of the numeral of this beat; between two beats the box of one numeral is blended into the next
+      let bl = 0, br = 0, bt = 0, bb = 0;
+      if (stands.length) {
+        bl = stands[0].l; br = stands[0].r; bt = stands[0].t; bb = stands[0].b;
         if (stands.length > 1) {
           const p = Math.min(stands.length - 1, Math.max(0, clamp01(c) * N - 0.5));
           const i0 = Math.min(stands.length - 2, Math.floor(p));
           const t = p - i0, k = t * t * (3 - 2 * t), s0 = stands[i0], s1 = stands[i0 + 1];
           bl = s0.l + (s1.l - s0.l) * k; br = s0.r + (s1.r - s0.r) * k; bt = s0.t + (s1.t - s0.t) * k; bb = s0.b + (s1.b - s0.b) * k;
         }
+      }
+      if (f2.portrait && stands.length) {
+        // a tall screen: the words take the top, so the lens is shifted (not turned) until the numeral of this beat fills the lower right
+        // of the screen, with the track running up beside it, and the lens is as wide as it takes to fit the numeral in.
         const hFrac = Math.min(0.36, Math.max(0.3, f2.h / 2500));                  // how much of the screen height the numeral takes
         const fpx = Math.min((0.66 * f2.w) / (br - bl), (hFrac * f2.h) / (bt - bb)); // pixels per unit of tangent: the box fits both ways
         const wpx = (br - bl) * fpx, hpx = (bt - bb) * fpx;
@@ -210,6 +215,15 @@ export async function createJourney(ink: Ink, lite: boolean, root: HTMLElement, 
         out.fov = 58;
         out.cx = 0.5; out.cy = 0.5;
         out.roll = roll + f2.ptr.x * 0.02;
+        if (stands.length) {
+          // a numeral must never run off the screen. The track can push one far to the side (2025 stood half off the right edge), and
+          // a squarer window has less room to the right. When the measured right edge of this beat's numeral would land past the margin,
+          // the lens slides (it does not turn) by just that much, so the whole picture moves left and the numeral lands inside.
+          const fpx = f2.h / 2 / Math.tan((out.fov * Math.PI) / 360);   // pixels per unit of tangent
+          const room = f2.w - Math.max(14, f2.w * 0.05);                // the furthest right its edge may land
+          const edge = f2.w * 0.5 + br * fpx;                           // where it lands with the lens in the middle
+          if (edge > room) out.cx = 0.5 - (edge - room) / f2.w;
+        }
       }
     },
     dispose() {
