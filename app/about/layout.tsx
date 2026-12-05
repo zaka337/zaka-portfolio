@@ -4,6 +4,7 @@ import { breadcrumbNode, isoDateTime, personNode, WEBSITE_ID } from "@/lib/seo";
 import { dateOf } from "@/lib/pageDates";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import "./about.css";
+import "@/components/about3d/about3d.css";
 
 export const metadata: Metadata = {
   title: { absolute: "About Zaka Ullah Waheed | Full-Stack Developer, Islamabad" },

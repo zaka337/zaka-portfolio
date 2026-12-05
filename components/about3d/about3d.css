@@ -1,0 +1,100 @@
+/* The 3D world behind the About page (components/about3d). Everything here is scoped to .st-root[data-world], which the world sets
+   only once it is running; without it the page is exactly the plain scroll story of about.css. */
+
+.aw-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+}
+@media print { .aw-canvas, .aw-plain { display: none; } }
+
+/* The sticky blocks become windows: the world is drawn into the rectangle each one covers */
+.st-root[data-world] .st-sticky { background: transparent; }
+.st-root[data-world] .st-iris,
+.st-root[data-world] .st-gear,
+.st-root[data-world] .st-year-ghost { display: none; }
+/* the closing block is ordinary paper again: it must paint above the fixed canvas */
+.st-root[data-world] .st-cta { position: relative; z-index: 1; }
+
+/* JOURNEY: the five panels stop sliding sideways and take turns in place, exactly like the beats of the other chapters (--q is how far
+   through its own slice of the chapter a panel is); the ride through the 3D supplies the movement */
+.st-root[data-world] .st-journey .st-track {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100% !important;
+  transform: none;
+  will-change: auto;
+}
+.st-root[data-world] .st-journey .st-panel {
+  --q: clamp(0, calc((var(--p) - var(--i) / var(--n)) * var(--n)), 1);
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: clamp(0, calc(min(var(--q) * 7, (1 - var(--q)) * 7)), 1);
+  transform: translateY(calc((0.5 - var(--q)) * 44px));
+  pointer-events: none;
+}
+.st-root[data-world] .st-journey .st-panel:first-child { opacity: clamp(0, calc((1 - var(--q)) * 7), 1); }
+.st-root[data-world] .st-journey .st-panel:last-child { opacity: clamp(0, calc(var(--q) * 7), 1); }
+
+/* FACTS: the words move to the left and get a little smaller; each fact has its own little world on the right. */
+.st-root[data-world] .st-facts .st-beat {
+  align-items: flex-start;
+  text-align: left;
+  padding: 0 8vw;
+  padding-right: 48vw;
+}
+.st-root[data-world] .st-facts .st-fact { font-size: clamp(1.9rem, 4.6vw, 4.4rem); max-width: 11ch; }
+.st-root[data-world] .st-facts .st-big-head { font-size: clamp(2.4rem, 6.4vw, 6.4rem); }
+
+/* A TALL SCREEN (a phone, a tablet held upright, a narrow window): the words go to the top and the world takes the lower part. This
+   is the same line the engine draws (frame.portrait: width at most 9/10 of the height); a phone held sideways is a wide screen. */
+@media (max-aspect-ratio: 9/10) {
+  .st-root[data-world] .st-hero-content { justify-content: flex-start; padding-top: max(11vh, 70px); }
+  .st-root[data-world] .st-journey .st-panel { justify-content: flex-start; padding-top: max(16vh, 96px); }
+  .st-root[data-world] .st-facts .st-beat { justify-content: flex-start; padding: max(13vh, 76px) 7vw 0; }
+  .st-root[data-world] .st-facts .st-fact { font-size: clamp(1.7rem, 8.4vw, 3.4rem); max-width: 14ch; }
+  .st-root[data-world] .st-facts .st-big-head { font-size: clamp(2.2rem, 12vw, 4.6rem); }
+}
+
+/* SMOOTHNESS: every beat (and journey panel, and the hero's words) fades and slides a little on every frame of a scroll, and its halo
+   is a blurred shadow. As ordinary page content each of those changes repaints the text and re-rasters it on the GPU (measured: about
+   3.5 ms of every frame in the journey chapter, as much as the 3D itself). As layers of their own they are moved by the compositor
+   and nothing is painted. Only these few big blocks get a layer (not every word). They only move and fade; the one exception is the
+   hero's words, which grow by at most a tenth while they fade out. */
+.st-root[data-world] .st-hero-content,
+.st-root[data-world] .st-beat,
+.st-root[data-world] .st-journey .st-panel { will-change: transform, opacity; }
+
+/* text over the 3D: a soft halo in the ground colour keeps it readable wherever a line passes behind it */
+.st-root[data-world] .st-dark .st-beat { text-shadow: 0 0 26px var(--deep), 0 0 8px var(--deep); }
+.st-root[data-world] .st-hero-content,
+.st-root[data-world] .st-journey .st-panel-body { text-shadow: 0 0 24px var(--paper), 0 0 8px var(--paper); }
+
+/* the "Plain version" switch: small, bottom left, out of the way of the three round buttons on the right */
+.aw-plain {
+  position: fixed;
+  left: max(14px, 2.2vw);
+  bottom: max(14px, 2.4vh);
+  z-index: 60;
+  padding: 0.55rem 0.2rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 600 0.66rem/1 "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.62;
+  border-bottom: 1px solid currentColor;
+  cursor: pointer;
+  transition: opacity 0.2s, color 0.35s ease;
+}
+.aw-plain:hover, .aw-plain:focus-visible { opacity: 1; }
+.aw-plain[hidden] { display: none; }
+.st-root[data-tone="dark"] .aw-plain { color: var(--on-deep); }
+@media (max-width: 768px) { .aw-plain { bottom: max(12px, 2vh); font-size: 0.6rem; } }

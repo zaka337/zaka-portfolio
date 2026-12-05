@@ -17,6 +17,7 @@ A 3D, scroll-driven developer portfolio built with Next.js, React and three.js, 
 
 - **3D home.** A rigged avatar (React Three Fiber) that follows the cursor, blinks, breathes and reacts when you click it. On a first visit, five labelled cursors (Next.js, React, TypeScript, Three.js, CSS) build the page and sketch the head in ink before the real one appears. Visitors without WebGL, or who prefer reduced motion, get a still photo and the finished page at once.
 - **Scroll-story About and Projects pages.** Pinned chapters driven by one progress value each, with eased motion that feels the same on 60 Hz and 120 Hz screens. `/projects` is one pinned reel.
+- **3D About.** Where the device can run it well, `/about` gets a 3D world behind its words, drawn as ink on paper: a pin-art portrait that dives into its own iris, a machine of real gears, a flight down a tunnel of rings, a roller coaster through five years and a gallery of five little worlds. It stays off for reduced motion, software rendering and slow devices, and a **Plain version** button always gives the plain page back. Notes: `docs/ABOUT3D.md`.
 - **Case studies.** One statically generated page per featured project, all from a single data file (`lib/projects.ts`). Each can check its own live site and repository while the visitor watches.
 - **All repos in 3D.** A carousel of every public GitHub repo at `/projects/all`. The list comes from a cached server route (`/api/repos`) and falls back to a saved copy, then to the featured projects, so the page is never empty when GitHub is rate-limited.
 - **The short version.** `/tldr` fits who I am, three projects and how to work with me on one screen.
@@ -123,6 +124,7 @@ Each larger feature has a short note on how it works, how it was tested and how 
 | Note | Covers |
 | --- | --- |
 | [HOME-BUILD.md](docs/HOME-BUILD.md) | The five-cursor build of the home page, and its sound |
+| [ABOUT3D.md](docs/ABOUT3D.md) | The 3D About page: the one canvas, when it does not start, how to add a chapter's world |
 | [PORTRAIT.md](docs/PORTRAIT.md) | "Get drawn", and its privacy rules |
 | [SITECHECK.md](docs/SITECHECK.md) | The website health check and its safety rules |
 | [LLMCHECK.md](docs/LLMCHECK.md) | The llmcheck page |

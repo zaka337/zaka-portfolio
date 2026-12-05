@@ -3,6 +3,7 @@
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
+import AboutWorld from "@/components/about3d/AboutWorld";
 import { useScrollUnlock, useChapterProgress, cv } from "@/lib/scrollStory";
 
 /* ─── Hero text effects ─────────────────────────────────────────── */
@@ -124,7 +125,7 @@ function Gear({ teeth = 24, className }: { teeth?: number; className?: string })
 
 function Beat({ i, total, children }: { i: number; total: number; children: React.ReactNode }) {
   const cls = ["st-beat", i === 0 ? "st-beat-first" : "", i === total - 1 ? "st-beat-last" : ""].join(" ");
-  return <div className={cls} style={cv({ "--i": i, "--n": total })}>{children}</div>;
+  return <div className={cls} data-pv style={cv({ "--i": i, "--n": total })}>{children}</div>;
 }
 
 /* ─── Content ───────────────────────────────────────────────────── */
@@ -201,6 +202,8 @@ export default function About() {
 
   return (
     <main ref={rootRef} className="st-root">
+      {/* the 3D world behind the text (an extra: the page is complete without it, see components/about3d/AboutWorld.tsx) */}
+      <AboutWorld rootRef={rootRef} />
       <div className="st-nav">
         <Link href="/">{'←'} Back.</Link>
         <span>About me</span>
@@ -210,7 +213,7 @@ export default function About() {
       {/* 0 — HERO */}
       <section className="st-chapter st-hero" data-chapter data-dark-from="0.62">
         <div className="st-sticky">
-          <div className="st-hero-content">
+          <div className="st-hero-content" data-pv>
             <p className="st-hero-eyebrow">HEY, I&apos;M</p>
             <h1 className="st-hero-name" aria-label="ZAKA ULLAH WAHEED">
               <ScrambleText text="ZAKA" delay={80} /><br />
@@ -223,7 +226,7 @@ export default function About() {
             </div>
           </div>
           <div className="st-iris" />
-          <div className="st-scroll-hint" aria-hidden="true">
+          <div className="st-scroll-hint" data-pv aria-hidden="true">
             <span>SCROLL</span>
             <i />
           </div>
@@ -278,8 +281,8 @@ export default function About() {
             className="st-track"
             style={cv({ width: `${TIMELINE.length * 100}%`, "--shift": `${((TIMELINE.length - 1) / TIMELINE.length) * 100}%` })}
           >
-            {TIMELINE.map((t) => (
-              <div className="st-panel" key={t.year}>
+            {TIMELINE.map((t, i) => (
+              <div className="st-panel" key={t.year} data-pv style={cv({ "--i": i, "--n": TIMELINE.length })}>
                 <span className="st-year-ghost" aria-hidden="true">{t.year}</span>
                 <div className="st-panel-body">
                   <p className="st-panel-year">{t.year}</p>
@@ -289,7 +292,7 @@ export default function About() {
               </div>
             ))}
           </div>
-          <div className="st-bar" aria-hidden="true"><i /></div>
+          <div className="st-bar" aria-hidden="true"><i data-pv /></div>
         </div>
       </section>
 
