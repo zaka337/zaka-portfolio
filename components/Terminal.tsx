@@ -34,6 +34,7 @@ const WHERE: Record<string, { label: string; to: string; external?: boolean }> =
   whatsapp: { label: "WhatsApp", to: "/whatsapp", external: true },
   email: { label: "email", to: `mailto:${SOCIAL.email}`, external: true },
   resume: { label: "the resume", to: "/resume" },
+  certificates: { label: "the certificates and internships", to: "/certificates" },
   about: { label: "about", to: "/about" },
   projects: { label: "projects", to: "/projects" },
   contact: { label: "the Nokia", to: "/contact" },

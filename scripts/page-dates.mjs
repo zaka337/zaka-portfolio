@@ -38,6 +38,7 @@ const ROUTES = {
   "/about": ["app/about", "lib/resume.ts"],
   "/projects": ["app/projects/(featured)", "lib/projects.ts"],
   "/resume": ["app/resume", "lib/resume.ts"],
+  "/certificates": ["app/certificates", "components/certificates", "lib/certificates.ts"],
   "/hire": ["app/hire", "components/hire", "lib/estimate.ts"],
   "/ur/hire": ["app/ur/hire", "app/ur/layout.tsx", "lib/ur.ts", "components/i18n"],
   "/tldr": ["app/tldr", "components/tldr"],

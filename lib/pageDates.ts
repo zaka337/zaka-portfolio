@@ -3,9 +3,10 @@
 
 export const PAGE_DATES: Record<string, string> = {
   "/": "2026-12-03",
-  "/about": "2026-10-24",
+  "/about": "2026-12-05",
   "/projects": "2026-12-03",
-  "/resume": "2026-10-24",
+  "/resume": "2026-12-05",
+  "/certificates": "2026-12-05",
   "/hire": "2026-11-02",
   "/ur/hire": "2026-11-02",
   "/tldr": "2026-11-02",

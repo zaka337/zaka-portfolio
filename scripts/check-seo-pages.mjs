@@ -193,6 +193,56 @@ for (const h of hubs) if (!tools.includes(`href: "${h}"`)) bad(`${h}: missing fr
 const terminal = read("components/Terminal.tsx");
 for (const h of hubs) if (!terminal.includes(`to: "${h}"`)) bad(`${h}: missing from the terminal's open list (components/Terminal.tsx)`);
 
+/* ── /certificates: the data, the files it points at, the places that must list the page ─────────────
+   (the entries are real documents: docs/CERTIFICATES.md says what may and may not be published) */
+const certMod = await import(pathToFileURL(join(root, "lib/certificates.ts")).href);
+{
+  const { CREDENTIALS, GROUPS } = certMod;
+  const certPath = "/certificates";
+  const ids = new Set();
+  for (const c of CREDENTIALS) {
+    const where = `lib/certificates.ts, ${c.id}`;
+    const shown = Object.fromEntries(Object.entries(c).filter(([k]) => k !== "source")); // `source` is a note for whoever edits the file; it is never published
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(c.id)) bad(`${where}: the id must be lowercase words joined by hyphens`);
+    if (ids.has(c.id)) bad(`${where}: id used twice`);
+    ids.add(c.id);
+    if (!GROUPS.some((g) => g.kind === c.kind)) bad(`${where}: kind "${c.kind}" has no group`);
+    for (const key of ["title", "issuer", "doc", "date", "summary", "source"]) if (!String(c[key] ?? "").trim()) bad(`${where}: ${key} is empty`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(c.sort)) bad(`${where}: sort must be YYYY-MM-DD`);
+    if (c.summary.length < 40 || c.summary.length > 420) bad(`${where}: the summary is ${c.summary.length} characters (40 to 420)`);
+    if (!c.links.length) bad(`${where}: no link to the document or to the issuer's own page`);
+    for (const l of c.links) {
+      if (!l.label || !l.href) { bad(`${where}: a link with no label or no address`); continue; }
+      if (/^https?:\/\//.test(l.href)) {
+        if (!l.href.startsWith("https://")) bad(`${where}: ${l.href} is not https`);
+      } else if (/\.[a-z0-9]+$/i.test(l.href)) {
+        if (!existsSync(join(root, "public", l.href))) bad(`${where}: ${l.href} is not a file in public/`);
+      } else if (!routes.has(l.href.replace(/[#?].*$/, "") || "/")) bad(`${where}: links to ${l.href}, which is not a page of this site`);
+      if (l.href.includes("linkedin.com/feed/update") && !/^https:\/\/www\.linkedin\.com\/feed\/update\/urn:li:activity:\d{15,}\/$/.test(l.href)) bad(`${where}: ${l.href} is not a LinkedIn post address`);
+    }
+    const text = JSON.stringify(shown);
+    if (/commission|cashback|cash reward|\bPKR\b|student id/i.test(text)) bad(`${where}: mentions money terms or a student ID, which are not published`);
+    if (/by harvard|harvard (university )?(certificate|program|course)/i.test(text)) bad(`${where}: says Harvard issues or runs it; Aspire says it became independent of Harvard in 2021 (see the source note)`);
+  }
+  for (const g of GROUPS) if (!CREDENTIALS.some((c) => c.kind === g.kind)) bad(`lib/certificates.ts: the group "${g.title}" has no entries`);
+
+  if (!llms.includes(`${SITE}${certPath})`)) bad(`${certPath}: missing from public/llms.txt`);
+  if (!palette.includes(`"${certPath}"`)) bad(`${certPath}: missing from the Ctrl+K list (lib/palette.ts)`);
+  if (!new RegExp(`"${certPath}":\\s*"\\d{4}-\\d{2}-\\d{2}"`).test(dates)) bad(`${certPath}: no date in lib/pageDates.ts (run node scripts/page-dates.mjs)`);
+  if (!sitemap.includes(`page("${certPath}"`)) bad(`app/sitemap.ts does not list ${certPath}`);
+  if (!tools.includes(`href: "${certPath}"`)) bad(`${certPath}: missing from the tools hub (lib/tools.ts)`);
+  if (!terminal.includes(`to: "${certPath}"`)) bad(`${certPath}: missing from the terminal's open list (components/Terminal.tsx)`);
+  if (!read("app/about/page.tsx").includes(`href="${certPath}"`)) bad(`app/about/page.tsx no longer links to ${certPath}`);
+  if (!read("next.config.ts").includes(`to("${certPath}"`)) bad(`next.config.ts: the mistyped addresses of ${certPath} are not redirected`);
+
+  const src = read("app/certificates/page.tsx");
+  const desc = /const DESC = "([^"]+)"/.exec(src)?.[1] ?? "";
+  const title = (/absolute:\s*`([^`]+)`/.exec(src)?.[1] ?? "").replace("${SITE_NAME}", "Zaka Ullah Waheed");
+  if (title.length < 10 || title.length > 60) bad(`${certPath}: the title is ${title.length} characters (60 at most): ${title}`);
+  if (desc.length < 70 || desc.length > 160) bad(`${certPath}: the description is ${desc.length} characters (70 to 160)`);
+  console.log(`Certificates page: ${CREDENTIALS.length} entries in ${GROUPS.length} groups, title ${title.length}, description ${desc.length}\n`);
+}
+
 /* ── the link ladder, as a map ────────────────────────────────────────── */
 const lines = [];
 const chain = (name, order) => {

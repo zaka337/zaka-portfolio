@@ -1,0 +1,51 @@
+/* /certificates (app/certificates/page.tsx): a ruled ledger on top of the shared page styles in components/services/services.css (sv-*).
+   One row per document: the date on the left, what it is in the middle, where to check it on the right. Paper and ink, no images,
+   so the page is as light as /tools. The global reduced-motion rule in app/globals.css shortens every transition here. */
+
+/* "Certificates" is twelve letters: the shared h1 size would clip it on a small phone (the spans hide overflow) */
+.cf-h1 { font-size: clamp(2rem, 8.6vw, 8rem); }
+
+.cf-groups { max-width: 1240px; margin: 0 auto; padding: 0 var(--pad); }
+.cf-group { padding: clamp(32px, 6vh, 64px) 0; border-bottom: 1px solid var(--ink); scroll-margin-top: 52px; }
+.cf-group .sv-lead { max-width: 40rem; }
+
+.cf-list { list-style: none; margin: 26px 0 0; padding: 0; border-top: 1px solid var(--ink); }
+
+.cf-row {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 10.5rem) minmax(0, 1fr) minmax(0, 14.5rem);
+  gap: 10px clamp(18px, 3vw, 44px);
+  padding: 24px 12px;
+  margin: 0 -12px;
+  border-bottom: 1px solid rgba(var(--ink-rgb), 0.25);
+  scroll-margin-top: 64px;
+  transition: background 0.2s;
+}
+.cf-row:last-child { border-bottom: 0; }
+.cf-row:hover, .cf-row:target { background: rgba(var(--ink-rgb), 0.04); }
+
+.cf-date { margin: 4px 0 0; font-size: 0.64rem; font-weight: 800; letter-spacing: 0.16em; line-height: 1.5; text-transform: uppercase; color: var(--ink-50); }
+
+.cf-title { margin: 0; font-size: clamp(1.25rem, 2vw, 1.7rem); font-weight: 900; line-height: 1.08; letter-spacing: -0.02em; }
+.cf-issuer { margin: 6px 0 0; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.14em; line-height: 1.5; text-transform: uppercase; color: var(--ink-70); }
+.cf-sum { margin: 12px 0 0; max-width: 40rem; font-size: 0.95rem; line-height: 1.6; color: var(--ink-70); }
+
+.cf-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 14px 0 0; }
+.cf-doc { padding: 4px 8px; border: 1px solid var(--ink); font-size: 0.54rem; font-weight: 800; letter-spacing: 0.14em; line-height: 1; text-transform: uppercase; }
+.cf-fact { font: 600 0.78rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink-70); }
+
+.cf-links { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.cf-links a {
+  display: inline-flex; align-items: center; min-height: 28px; /* a comfortable tap target (WCAG 2.2 asks for 24) */
+  font-size: 0.86rem; font-weight: 700; color: var(--ink); text-underline-offset: 4px;
+}
+.cf-links a:hover { text-decoration-thickness: 2px; }
+.cf-arrow { margin-left: 0.35em; font-weight: 800; transition: transform 0.25s var(--ease-out); }
+.cf-links a:hover .cf-arrow, .cf-links a:focus-visible .cf-arrow { transform: translateX(2px); }
+.cf-links a:focus-visible { outline: 3px solid rgba(var(--ink-rgb), 0.35); outline-offset: 2px; }
+
+@media (max-width: 820px) {
+  .cf-row { grid-template-columns: 1fr; gap: 8px; }
+  .cf-date { margin-top: 0; }
+  .cf-links { flex-direction: row; flex-wrap: wrap; gap: 0 18px; margin-top: 4px; }
+}

@@ -72,6 +72,7 @@ export const HUB: HubGroup[] = [
       { id: "guides", title: "Website health check guides", blurb: "What each of the 36 checks means, how it is scored and how to fix it, with the exact rules the scanner uses.", href: "/guides", tags: ["TO READ", "FREE"] },
       { id: "glossary", title: "QA glossary", blurb: "Testing terms explained with real examples from the QA challenge, the Zong scanner and llmcheck.", href: "/glossary", tags: ["TO READ", "FREE"] },
       { id: "about", title: "About", blurb: "My story, toolkit and journey from first HTML to production apps.", href: "/about", tags: [] },
+      { id: "certificates", title: "Certificates and internships", blurb: "Courses, internship letters and recognition, each with who issued it, when, and a link to check it.", href: "/certificates", tags: ["WITH PROOF"] },
       { id: "tldr", title: "The short version", blurb: "What I do, three projects worth opening, and how to work with me, on one screen.", href: "/tldr", tags: ["THIRTY SECONDS", "ALSO IN URDU"] },
       { id: "mini-mayhem", title: "MINI MAYHEM", blurb: "A playable 3D racing game in the browser. Four tiny cars, giant cartoon heads, one island.", href: "/mini-mayhem", tags: ["FREE GAME"] },
     ],

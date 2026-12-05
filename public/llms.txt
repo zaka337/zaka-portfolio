@@ -7,6 +7,7 @@ This is his portfolio site: a 3D interactive site with a live avatar, case studi
 ## About him
 - [About](https://zakaullahwaheed.com/about): his story, toolkit and journey from first HTML to production apps.
 - [Resume](https://zakaullahwaheed.com/resume): full-stack developer and QA automation engineer. Interned at Zong 5G (QA automation, 2026) and Apexify Technologies (frontend, 2025). PDF: https://zakaullahwaheed.com/Zaka-Ullah-Waheed-Resume.pdf
+- [Certificates and internships](https://zakaullahwaheed.com/certificates): courses (Anthropic's Claude Code in Action, the Aspire Leaders Program, Elements of AI, two DigiSkills courses), three internships (Zong 5G, DevelopersHub, Apexcify) and a campus ambassador role at PTE Pakistan, each with the issuer, the date and a link to the document or the issuer's verification page.
 - [The short version](https://zakaullahwaheed.com/tldr): what he does, three projects worth opening, how to work with him, on one screen.
 
 ## Projects (each has a case study)

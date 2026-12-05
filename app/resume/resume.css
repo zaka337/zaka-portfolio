@@ -139,6 +139,11 @@
   .rs-head h1 { font-size: 2em; }
 }
 
+/* A pointer to the certificates page, under the sheet (screen only: the printed page stays one A4 sheet) */
+.rs-more { max-width: 860px; margin: 22px auto 0; font-size: clamp(0.8rem, 1vw, 0.9rem); line-height: 1.55; color: var(--ink-70); }
+.rs-more a { color: var(--ink); font-weight: 700; text-underline-offset: 4px; }
+.rs-more a:hover { text-decoration-thickness: 2px; }
+
 /* ─── Print: one A4 page ────────────────────────────────────────── */
 
 @page { size: A4; margin: 11mm 13mm; }
@@ -146,7 +151,7 @@
 @media print {
   html, body { background: #fff !important; overflow: visible !important; height: auto !important; }
   .zk-cur, #zk-loader { display: none !important; }
-  .rs-toolbar { display: none !important; }
+  .rs-toolbar, .rs-more { display: none !important; }
   .rs-page { padding: 0; background: #fff; min-height: 0; }
   .rs-sheet {
     max-width: none;

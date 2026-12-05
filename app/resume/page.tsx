@@ -105,6 +105,11 @@ export default function ResumePage() {
           ))}
         </section>
       </main>
+
+      <p className="rs-more">
+        Certificates, internship letters and recognition, each with who issued it and a link to check it:{" "}
+        <Link href="/certificates" prefetch={false}>Certificates and internships {"→"}</Link>
+      </p>
     </div>
   );
 }

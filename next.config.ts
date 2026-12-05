@@ -102,6 +102,7 @@ const nextConfig: NextConfig = {
       ...to("/tools/llmcheck", ["/llmcheck", "/llm-check", "/llm_check", "/tools/llm-check", "/tools/llm_check", "/tool/llmcheck", "/tool/llm-check"]),
       ...to("/tools", ["/tool", "/toolbox", "/free-tools", "/tools/index"]),
       ...to("/services", ["/service", "/offers"]),
+      ...to("/certificates", ["/certificate", "/certification", "/certifications", "/certs", "/certified", "/credentials", "/internship", "/internships"]),
     ];
   },
 };

@@ -21,6 +21,7 @@ A 3D, scroll-driven developer portfolio built with Next.js, React and three.js, 
 - **All repos in 3D.** A carousel of every public GitHub repo at `/projects/all`. The list comes from a cached server route (`/api/repos`) and falls back to a saved copy, then to the featured projects, so the page is never empty when GitHub is rate-limited.
 - **The short version.** `/tldr` fits who I am, three projects and how to work with me on one screen.
 - **Resume.** `/resume` prints to a single A4 page, and the PDF is downloadable.
+- **Certificates and internships.** `/certificates` lists real certificates, internship letters and recognition from one data file (`lib/certificates.ts`), each with its issuer, its date and a link to the document or to the issuer's own verification page.
 
 ### Work with me
 
@@ -97,7 +98,7 @@ Copy `.env.example` to `.env.local`. Everything is optional; the site runs witho
 ## Project structure
 
 ```
-app/                  Routes: home, about, projects (featured, all, [slug]), tldr, resume, services, hire,
+app/                  Routes: home, about, projects (featured, all, [slug]), tldr, resume, certificates, services, hire,
                       tools (hub, site-check, llmcheck), mini-mayhem, qa-challenge, contact, contact-me,
                       privacy, offline, ur/ (Urdu pages), whatsapp, api/ (contact, repos, site-check, proof,
                       region), 404, error pages, sitemap, robots, manifest, ads.txt
@@ -112,7 +113,7 @@ scripts/              bake-env, bake-face-lines, copy-mediapipe, make-sw, sync-s
 docs/                 One file per feature (below), screenshots for this README
 ```
 
-Content lives in a few files: projects in `lib/projects.ts`, the resume in `lib/resume.ts`, links and contact details in `lib/site.ts`, the offers in `lib/services.ts`, the tools hub in `lib/tools.ts`, testimonials in `lib/testimonials.ts`.
+Content lives in a few files: projects in `lib/projects.ts`, the resume in `lib/resume.ts`, links and contact details in `lib/site.ts`, the offers in `lib/services.ts`, the tools hub in `lib/tools.ts`, testimonials in `lib/testimonials.ts`, certificates and internships in `lib/certificates.ts`.
 
 ## Feature notes
 
@@ -128,6 +129,7 @@ Each larger feature has a short note on how it works, how it was tested and how 
 | [SERVICES.md](docs/SERVICES.md) | The services page |
 | [URDU.md](docs/URDU.md) | The Urdu pages and how to edit a translation |
 | [TESTIMONIALS.md](docs/TESTIMONIALS.md) | How to add a real testimonial |
+| [CERTIFICATES.md](docs/CERTIFICATES.md) | The certificates page: how to add an entry, and what is and is not published |
 | [ADS.md](docs/ADS.md) | The game's ad space (off) and how to turn it on |
 
 ## Performance notes
