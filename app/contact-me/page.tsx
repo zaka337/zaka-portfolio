@@ -358,6 +358,10 @@ export default function ContactMe() {
       {/* ── Footer ───────────────────────────────────────────── */}
       <footer className="cm-foot">
         <span>{'© 2026 — ZAKA ULLAH WAHEED'}</span>
+        <nav className="cm-foot-links" aria-label="More on this site">
+          <Link href="/tools" prefetch={false}>ALL TOOLS AND PAGES</Link>
+          <Link href="/privacy" prefetch={false}>PRIVACY</Link>
+        </nav>
         <span>BASED IN PAKISTAN</span>
       </footer>
     </main>

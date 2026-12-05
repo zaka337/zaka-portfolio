@@ -324,6 +324,7 @@ export default function About() {
             <Link href="/projects" className="st-btn st-btn-ghost">See work</Link>
             <Link href="/certificates" className="st-btn st-btn-ghost">Certificates</Link>
             <Link href="/resume" className="st-btn st-btn-ghost">Resume</Link>
+            <Link href="/tools" prefetch={false} className="st-btn st-btn-ghost">All tools and pages</Link>
           </div>
         </Reveal>
       </section>

@@ -3,7 +3,9 @@
 
 .rs-page {
   min-height: 100dvh;
-  padding: 0 clamp(12px, 4vw, 40px) 64px;
+  /* The bottom padding is room for the search / reading-options / dark-mode buttons that float over the corner of every page (about 130px
+     tall with all three), so the links under the sheet are never covered when the page is scrolled to the end. Print sets it to 0. */
+  padding: 0 clamp(12px, 4vw, 40px) 144px;
   background: var(--paper);
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   color: var(--ink);

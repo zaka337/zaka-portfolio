@@ -24,7 +24,7 @@ type Line = { kind: "in" | "out" | "dim" | "err"; text: string; href?: string };
 
 const COMMANDS = [
   "help", "whoami", "ls", "cat", "cd", "open", "neofetch", "theme", "sudo", "rm", "clear",
-  "exit", "ping", "date", "echo", "pwd", "history", "snake", "git", "hello", "xray", "talk", "say", "camera", "secrets", "lamp", "tour", "sound", "print", "bugs", "fit", "meet", "estimate", "qa", "tldr", "search", "doodle", "race", "dissolve", "boom", "look", "boop", "squish", "install", "tools", "rebuild", "portrait",
+  "exit", "ping", "date", "echo", "pwd", "history", "snake", "git", "hello", "xray", "talk", "say", "camera", "secrets", "lamp", "tour", "sound", "print", "bugs", "fit", "meet", "estimate", "qa", "tldr", "search", "doodle", "race", "dissolve", "boom", "look", "boop", "squish", "install", "tools", "rebuild", "portrait", "tesseract", "privacy",
 ];
 
 const WHERE: Record<string, { label: string; to: string; external?: boolean }> = {
@@ -49,8 +49,13 @@ const WHERE: Record<string, { label: string; to: string; external?: boolean }> =
   guides: { label: "the website health check guides", to: "/guides" },
   glossary: { label: "the QA glossary", to: "/glossary" },
   race: { label: "MINI MAYHEM", to: "/mini-mayhem" },
+  tesseract: { label: "the projects in 4D (a prototype)", to: "/labs/tesseract" },
+  privacy: { label: "the privacy page", to: "/privacy" },
   home: { label: "home", to: "/" },
 };
+
+/* Other words people type for the same place: `open lab` and `open 4d` go to the tesseract */
+const ALIAS: Record<string, string> = { "4d": "tesseract", lab: "tesseract", labs: "tesseract" };
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -279,7 +284,7 @@ export default function Terminal() {
       else if (/^secrets/.test(rest)) push({ kind: "err", text: "cat: secrets: permission denied" });
       else push({ kind: "err", text: `cat: ${rest || "(nothing)"}: no such file` });
     } else if (c === "open") {
-      const dest = WHERE[rest.toLowerCase()];
+      const dest = WHERE[ALIAS[rest.toLowerCase()] ?? rest.toLowerCase()];
       const slug = PROJECTS.find((p) => p.slug === rest.toLowerCase());
       if (dest) {
         if (dest.external) external(dest.label, dest.to);
@@ -357,6 +362,12 @@ export default function Terminal() {
     } else if (c === "tools") {
       out("the free tools, the services and the rest, in one place...");
       setTimeout(() => go("/tools"), 250);
+    } else if (c === "tesseract" || c === "4d" || c === "lab" || c === "labs") {
+      out("the projects as the eight cells of a four-dimensional cube. drag to turn it.");
+      setTimeout(() => go("/labs/tesseract"), 300);
+    } else if (c === "privacy") {
+      out("what this site keeps, measures and shares, in plain words...");
+      setTimeout(() => go("/privacy"), 250);
     } else if (c === "sound") {
       // Turning sound on has to happen inside this key press: it is the only time a browser lets audio start
       const want = /^off$/i.test(rest) ? false : /^on$/i.test(rest) ? true : !soundOn();

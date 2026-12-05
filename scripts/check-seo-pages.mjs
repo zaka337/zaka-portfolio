@@ -243,6 +243,38 @@ const certMod = await import(pathToFileURL(join(root, "lib/certificates.ts")).hr
   console.log(`Certificates page: ${CREDENTIALS.length} entries in ${GROUPS.length} groups, title ${title.length}, description ${desc.length}\n`);
 }
 
+/* ── nothing is left without a link ───────────────────────────────────────
+   Every page of the site is a card on the tools hub (lib/tools.ts), or is on the short list below with the reason it is not.
+   (The Tesseract lab was built and pushed with no link anywhere, so nobody could find it; the owner's rule is "there should be
+   a link to everything", and this check is what keeps a new page from being forgotten the same way.) The pages inside a family
+   (a guide, a glossary term, a service page, a case study) are linked from the hub page of their family; the ladder checks below
+   test that. */
+const UNLISTED = {
+  "/": "the home page: every other page links back to it, and the hub is one click from it",
+  "/tools": "the hub itself",
+  "/offline": "the page the service worker shows when there is no connection; nobody is sent there on purpose",
+  "/backstage": "the secrets page of the hidden hunt: it opens only after a visitor has found the hidden things (components/SecretToast.tsx)",
+  "/ur/tldr": "the Urdu version of /tldr, opened with the language switch on that page (its hub card says ALSO IN URDU)",
+  "/ur/hire": "the Urdu version of /hire, opened with the language switch on that page (its hub card says ALSO IN URDU)",
+};
+const inHub = (p) => tools.includes(`href: "${p}"`) || tools.includes(`href: "${p}#`);
+for (const p of [...routes].sort()) {
+  if (/^\/(guides|glossary|services|projects)\/[^/]+$/.test(p) && p !== "/projects/all") continue; // inside a family
+  if (UNLISTED[p]) { if (inHub(p)) bad(`${p}: is on the tools hub now, so take it off the UNLISTED list in scripts/check-seo-pages.mjs`); continue; }
+  if (!inHub(p)) bad(`${p}: has no card on the tools hub (lib/tools.ts), so a visitor cannot find it. Add a card, or add the page to UNLISTED with the reason`);
+}
+for (const p of Object.keys(UNLISTED)) if (!routes.has(p)) bad(`${p}: is on the UNLISTED list but is not a page of the site any more`);
+// the places that point at the pages that used to have no link at all
+for (const p of ["/labs/tesseract", "/privacy"]) {
+  if (!palette.includes(`"${p}"`)) bad(`${p}: missing from the Ctrl+K list (lib/palette.ts)`);
+  if (!terminal.includes(`to: "${p}"`)) bad(`${p}: missing from the terminal's open list (components/Terminal.tsx)`);
+}
+if (!read("app/projects/(featured)/page.tsx").includes('href="/labs/tesseract"')) bad("the Projects page no longer links to /labs/tesseract");
+if (!read("app/contact-me/page.tsx").includes('href="/privacy"')) bad("the contact page no longer links to /privacy");
+// the lab is linked for visitors but stays out of search and the sitemap: it shows the same projects as /projects and must not compete with it
+if (!/index:\s*false/.test(read("app/labs/tesseract/page.tsx"))) bad("/labs/tesseract is no longer noindex (docs/TESSERACT.md says why it is)");
+if (sitemap.includes("/labs")) bad("app/sitemap.ts lists the Tesseract lab, which is meant to stay out of the sitemap (docs/TESSERACT.md)");
+
 /* ── the link ladder, as a map ────────────────────────────────────────── */
 const lines = [];
 const chain = (name, order) => {

@@ -128,6 +128,7 @@ export default function CertificatesPage() {
         <p className="sv-end-acts">
           <Link href="/contact-me" prefetch={false} className="sv-btn is-main">Get in touch</Link>
           <Link href="/resume" prefetch={false} className="sv-btn">See the resume</Link>
+          <Link href="/tools" prefetch={false} className="sv-btn">All tools and pages</Link>
           <a className="sv-btn" href={SOCIAL.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn {"↗"}</a>
         </p>
       </section>

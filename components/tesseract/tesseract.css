@@ -124,3 +124,13 @@
   .tl-chip { padding: 2px 7px 2px 6px; }
   .tl-bar { bottom: 196px; } /* above the caption (bottom 128px), which sits above the two rows of controls */
 }
+
+/* ---- no WebGL: the page is only the title and the eight places as a plain list (data-nogl is set by TesseractLab when the 3D view cannot start) ---- */
+.tl-root[data-nogl] { height: auto; min-height: 100dvh; overflow: auto; user-select: auto; -webkit-user-select: auto; }
+.tl-root[data-nogl] :is(.tl-hud, .tl-controls, .tl-index, .tl-bar, .tl-layer, .tl-panel) { display: none; }
+.tl-root[data-nogl] .tl-title { position: static; max-width: 60ch; padding: 78px clamp(16px, 3vw, 36px) 0; pointer-events: auto; }
+.tl-nogl-note { display: none; margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink-70); }
+.tl-root[data-nogl] .tl-lede { display: none; }
+.tl-root[data-nogl] .tl-nogl-note { display: block; }
+.tl-root[data-nogl] .tl-list { position: static; display: flex; flex-direction: column; gap: 6px; padding: 22px clamp(16px, 3vw, 36px) 56px; }
+.tl-root[data-nogl] .tl-list a { font-size: clamp(18px, 2.4vw, 24px); }

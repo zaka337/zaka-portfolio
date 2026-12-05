@@ -106,10 +106,15 @@ export default function ResumePage() {
         </section>
       </main>
 
-      <p className="rs-more">
-        Certificates, internship letters and recognition, each with who issued it and a link to check it:{" "}
-        <Link href="/certificates" prefetch={false}>Certificates and internships {"→"}</Link>
-      </p>
+      {/* A footer, so the line is inside a landmark (the sheet above is the main one). Screen only: hidden in print. */}
+      <footer>
+        <p className="rs-more">
+          Certificates, internship letters and recognition, each with who issued it and a link to check it:{" "}
+          <Link href="/certificates" prefetch={false}>Certificates and internships {"→"}</Link>
+          {" "}Everything else on this site:{" "}
+          <Link href="/tools" prefetch={false}>All tools and pages {"→"}</Link>
+        </p>
+      </footer>
     </div>
   );
 }

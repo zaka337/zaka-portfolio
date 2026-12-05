@@ -32,6 +32,7 @@ export const ITEMS: Item[] = [
   page("about", "About", "Story, toolkit and journey", "/about", "bio story skills toolkit journey education experience background who react next.js typescript"),
   page("projects", "Projects", "Six featured projects with case studies", "/projects", "work portfolio case studies featured built"),
   page("all", "All projects", "Every repository in a 3D carousel", "/projects/all", "repos github repositories carousel code"),
+  page("tesseract", "Tesseract: projects in 4D", "The projects as the cells of a 4D cube you can turn (a prototype)", "/labs/tesseract", "tesseract 4d four dimensional fourth dimension hypercube cube lab labs prototype experiment 3d turn drag projects"),
   page("resume", "Resume", "One page, printable", "/resume", "cv curriculum vitae experience print"),
   page("certificates", "Certificates and internships", "Courses, internship letters and recognition, with proof", "/certificates", "certificate certificates certification certifications certified credential credentials internship internships letter course courses training award recognition ambassador anthropic claude code aspire leaders harvard digiskills freelancing video editing elements ai helsinki zong developershub apexify apexcify pte pakistan"),
   page("tools", "Tools and services", "Everything in one place: free tools, services, open source", "/tools", "tools toolbox hub free utilities services everything all list menu overview site check health llmcheck ai testing hiring"),
@@ -49,6 +50,7 @@ export const ITEMS: Item[] = [
   page("qa", "QA challenge", "Break this checkout", "/qa-challenge", "game bug test checkout break tester quality"),
   page("brief", "Send a project brief", "Tell him what you need", "/contact-me", "contact message email form inquiry hire write"),
   page("nokia", "The phone", "Pick up a Nokia, iPhone, Pixel or Nothing", "/contact", "contact nokia iphone pixel phone snake call"),
+  page("privacy", "Privacy", "What this site keeps, measures and shares", "/privacy", "privacy data cookies analytics tracking gdpr stored policy ads consent camera voice message"),
   // the explainer pages (docs/SEO-PAGES.md): hubs first, then each page, so a search for "hsts" or "flaky" finds the one that explains it
   page("guides", "Website health check guides", "What each of the 36 checks means and how to fix it", "/guides", "guides explain checks meaning how to fix seo security accessibility performance score sitepulse"),
   page("g-title", "Title tag and meta description length", "Guide: how long, and what search shows", "/guides/title-tag-and-meta-description-length", "seo title meta description length characters snippet truncated search results"),

@@ -59,6 +59,7 @@ export const HUB: HubGroup[] = [
       { id: "services", title: "Services", blurb: "Five fixed-scope offers, each with a written scope and timeline before any work starts.", href: "/services", tags: ["AUDIT", "TESTS", "WEBSITE", "AUTOMATION", "AI QUALITY"] },
       { id: "hire", title: "Hire me", blurb: "The job-fit check, the call helper and the estimator together, with my current availability.", href: "/hire", tags: ["ALSO IN URDU"] },
       { id: "brief", title: "Send a project brief", blurb: "Tell me what you need in a short form. It sends me your brief, or opens your mail app if sending is not possible.", href: "/contact-me", tags: ["A SHORT FORM"] },
+      { id: "phone", title: "Contact, on a phone", blurb: "Pick up a Nokia, an iPhone, a Pixel or a Nothing phone, each a small working one, and reach me by email, WhatsApp, LinkedIn, GitHub or Instagram.", href: "/contact", tags: ["SNAKE ON THE NOKIA"] },
       { id: "resume", title: "Resume", blurb: "One page, printable, with a PDF to download.", href: "/resume", tags: ["PDF"] },
     ],
   },
@@ -69,12 +70,14 @@ export const HUB: HubGroup[] = [
     items: [
       { id: "projects", title: "Projects", blurb: "Six featured projects, each with a case study of what was built and how.", href: "/projects", tags: ["CASE STUDIES"] },
       { id: "all-projects", title: "All repositories", blurb: "Every public GitHub repository in a 3D carousel.", href: "/projects/all", tags: ["3D"] },
+      { id: "tesseract", title: "Tesseract: projects in 4D", blurb: "The projects, plus About and Contact, as the eight cells of a four-dimensional cube. Drag to turn it, pick a cell to open it.", href: "/labs/tesseract", tags: ["PROTOTYPE", "3D"] },
       { id: "guides", title: "Website health check guides", blurb: "What each of the 36 checks means, how it is scored and how to fix it, with the exact rules the scanner uses.", href: "/guides", tags: ["TO READ", "FREE"] },
       { id: "glossary", title: "QA glossary", blurb: "Testing terms explained with real examples from the QA challenge, the Zong scanner and llmcheck.", href: "/glossary", tags: ["TO READ", "FREE"] },
       { id: "about", title: "About", blurb: "My story, toolkit and journey from first HTML to production apps.", href: "/about", tags: [] },
       { id: "certificates", title: "Certificates and internships", blurb: "Courses, internship letters and recognition, each with who issued it, when, and a link to check it.", href: "/certificates", tags: ["WITH PROOF"] },
       { id: "tldr", title: "The short version", blurb: "What I do, three projects worth opening, and how to work with me, on one screen.", href: "/tldr", tags: ["THIRTY SECONDS", "ALSO IN URDU"] },
       { id: "mini-mayhem", title: "MINI MAYHEM", blurb: "A playable 3D racing game in the browser. Four tiny cars, giant cartoon heads, one island.", href: "/mini-mayhem", tags: ["FREE GAME"] },
+      { id: "privacy", title: "Privacy", blurb: "What this site keeps on your device, what it measures, and what happens to a message you send, in plain words.", href: "/privacy", tags: [] },
     ],
   },
 ];

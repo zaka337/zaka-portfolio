@@ -29,8 +29,9 @@ const SHOWN_KEY = "zk-tess-shown";
    again (in ordinary 3D) until its poster faces you, upright.
 
    Everything on screen is redrawn every frame from 16 corners; nothing is pre-rendered. The ink colour follows the theme (light or dark),
-   also when it is switched while the page is open. Not linked from anywhere and kept out of search while it is a prototype. The normal
-   Projects page is untouched. */
+   also when it is switched while the page is open. Linked from the tools hub, the Projects page, Ctrl+K and the terminal, and kept out of
+   search and the sitemap while it is a prototype (docs/TESSERACT.md). The normal Projects page is untouched. Without WebGL it shows the
+   eight places as a plain list. */
 
 interface Item { id: string; n: string; title: string; kind: string; year: string; pitch: string; chips: string[]; href: string; shot?: string }
 
@@ -179,7 +180,17 @@ export default function TesseractLab() {
     const speedK = Number.isFinite(speedQ) && speedQ > 0 ? speedQ : 1;
     const inkNow = () => getComputedStyle(document.documentElement).getPropertyValue("--ink").trim() || "#0d0d0d";
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch (err) {
+      // No WebGL (an old device, or the browser has 3D switched off). The page is linked from the site, so it must not end as an error
+      // page: show the eight places as a plain list instead.
+      console.error("the tesseract needs WebGL, showing the plain list instead", err);
+      el.removeAttribute("data-pre");
+      el.setAttribute("data-nogl", ""); // the stylesheet does the rest (tesseract.css, "no WebGL")
+      return;
+    }
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     renderer.domElement.className = "tl-canvas";
     el.prepend(renderer.domElement);
@@ -510,13 +521,14 @@ export default function TesseractLab() {
     <main className="tl-root" ref={host} data-pre="">
       <header className="tl-top">
         <Link href="/projects" prefetch={false} className="tl-back">{'←'} The normal projects page</Link>
-        <span className="tl-tag">PROTOTYPE {'·'} NOT LINKED FROM THE SITE</span>
+        <span className="tl-tag">PROTOTYPE {'·'} A 4D VIEW</span>
       </header>
 
       <div className="tl-title">
         <p className="tl-eyebrow">A 4D CUBE</p>
         <h1>The<br />tesseract.</h1>
         <p className="tl-lede">A tesseract has exactly eight cubic cells. Here each cell is one of my projects, plus About and Contact, and its poster is on one of its faces. Drag to turn it through the fourth dimension, or choose a cell and it turns to face you.</p>
+        <p className="tl-nogl-note">This browser could not start the 3D view, so here are the same eight places as a plain list.</p>
         <ol className="tl-index" aria-label="Choose a cell">
           {items.map((it, i) => (
             <li key={it.id}><button type="button" aria-current={sel === i ? "true" : undefined} data-front={front === i && sel === null ? "" : undefined} onClick={() => api.current?.bring(i)}><span>{it.n}</span>{it.title}</button></li>
