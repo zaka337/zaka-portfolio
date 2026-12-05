@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
-import { breadcrumbNode, personNode, LAST_UPDATED, WEBSITE_ID } from "@/lib/seo";
+import { breadcrumbNode, isoDateTime, personNode, WEBSITE_ID } from "@/lib/seo";
+import { dateOf } from "@/lib/pageDates";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import "./about.css";
 
@@ -35,7 +36,7 @@ export default function AboutLayout({ children }: { children: React.ReactNode })
             "@id": `${SITE_URL}/about#profile`,
             url: `${SITE_URL}/about`,
             name: `About ${SITE_NAME}`,
-            dateModified: LAST_UPDATED,
+            dateModified: isoDateTime(dateOf("/about")),
             inLanguage: "en",
             isPartOf: { "@id": WEBSITE_ID },
             mainEntity: personNode(),

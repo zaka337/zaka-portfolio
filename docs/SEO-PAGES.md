@@ -42,6 +42,10 @@ Cross links: every guide ends with the free checker (`/tools/site-check`) and li
 
 After any change to a page, run `node scripts/page-dates.mjs` and commit the result. A project case study's date is the later of its template and its own entry in `lib/projects.ts`; the template is shared, so changing it moves all six.
 
+## Dates in structured data
+
+A `dateModified` (or `datePublished`, `dateCreated`) in a page's JSON-LD is always the full date, time and time zone, made by `isoDateTime()` in `lib/seo.ts` from the page's date in `lib/pageDates.ts` (`2026-12-05` becomes `2026-12-05T00:00:00+05:00`: the day is real, the time is the start of that day in Pakistan). A bare date was rejected by Google's Profile page check on 2026-12-05 ("Invalid datetime value for 'dateModified'", Search Console, for `/about`), so the About page's `ProfilePage` was fixed, and the guide, glossary and service pages, which had the same bare date, were changed with it. `scripts/check-seo-pages.mjs` reads `app/` and `components/` and fails if one of those three properties is not wrapped in `isoDateTime(`. The About page's date used to be a fixed `LAST_UPDATED` constant (2026-11-03, long out of date); it now follows `dateOf("/about")` like every other page.
+
 ## Adding a page
 
 1. Add the content file to `lib/kb/guides`, `glossary` or `services`, and list it in that folder's `index.ts` at the right step of the ladder. The file name is the address and must equal `slug`.

@@ -10,7 +10,7 @@ import { AVAIL } from "@/lib/availability";
 import { SERVICE_PAGES, getServicePage } from "@/lib/kb/services";
 import type { Block } from "@/lib/kb/types";
 import { dateOf } from "@/lib/pageDates";
-import { WEBSITE_ID, breadcrumbNode, personRef } from "@/lib/seo";
+import { WEBSITE_ID, breadcrumbNode, isoDateTime, personRef } from "@/lib/seo";
 import { SERVICES, askMessage, timelineOf } from "@/lib/services";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -99,7 +99,7 @@ export default async function ServicePageRoute({ params }: { params: Promise<{ s
             name: p.title,
             description: p.description,
             inLanguage: "en",
-            dateModified: modified,
+            dateModified: isoDateTime(modified),
             isPartOf: { "@id": WEBSITE_ID },
             mainEntity: { "@id": serviceId },
           },

@@ -6,7 +6,7 @@ import Inline from "@/components/kb/Inline";
 import { Crumbs, Faq, KbFoot, KbShell, Ladder, RefList } from "@/components/kb/Parts";
 import { TERMS, getTerm, termNeighbours } from "@/lib/kb/glossary";
 import { dateOf } from "@/lib/pageDates";
-import { PERSON_ID, WEBSITE_ID, breadcrumbNode } from "@/lib/seo";
+import { PERSON_ID, WEBSITE_ID, breadcrumbNode, isoDateTime } from "@/lib/seo";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 /* One page per glossary term (lib/kb/glossary). Static, no script of its own. */
@@ -69,7 +69,7 @@ export default async function TermPage({ params }: { params: Promise<{ slug: str
             url,
             mainEntityOfPage: url,
             inLanguage: "en",
-            dateModified: modified,
+            dateModified: isoDateTime(modified),
             author: { "@id": PERSON_ID },
             isPartOf: { "@id": WEBSITE_ID },
           },

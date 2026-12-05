@@ -293,6 +293,31 @@ for (const s of onlyKind("service")) {
   if (!s.links.some((l) => /^\/(guides|glossary|tools|qa-challenge|projects)/.test(l))) bad(`${s.path}: links to no guide, glossary page, tool or case study`);
 }
 
+/* ── dates in structured data ─────────────────────────────────────────────
+   Google's Profile page check rejected a bare date as dateModified ("Invalid datetime value for 'dateModified'", Search
+   Console, 2026-12-05). Every date a page puts into its JSON-LD goes through isoDateTime() in lib/seo.ts, which gives the
+   full date, time and time zone. This reads the source of app/ and components/; the rendered output is tested on a build. */
+{
+  const sources = [];
+  const walkSources = (dir) => {
+    for (const name of readdirSync(join(root, dir))) {
+      const full = join(dir, name);
+      if (statSync(join(root, full)).isDirectory()) walkSources(full);
+      else if (/\.(tsx?|mjs)$/.test(name)) sources.push(full);
+    }
+  };
+  walkSources("app");
+  walkSources("components");
+  let wrapped = 0;
+  for (const f of sources) {
+    const src = read(f);
+    for (const m of src.matchAll(/\b(dateModified|datePublished|dateCreated)\s*:\s*(?![\s]|isoDateTime\()/g)) bad(`${f.split("\\").join("/")}: ${m[1]} is not wrapped in isoDateTime() (lib/seo.ts); Google rejects a bare date there`);
+    wrapped += (src.match(/\bisoDateTime\(/g) ?? []).length;
+  }
+  if (!wrapped) bad("no page calls isoDateTime() any more, so the dates in structured data are no longer checked (lib/seo.ts)");
+  if (!/export const isoDateTime\b/.test(read("lib/seo.ts"))) bad("lib/seo.ts no longer exports isoDateTime");
+}
+
 /* ── report ───────────────────────────────────────────────────────────── */
 console.log(`Pages: ${guideFiles.length} guides, ${termFiles.length} glossary terms, ${serviceFiles.length} service pages (+ 2 hubs)`);
 console.log(`Checks of the scanner: ${checkIds.length}, each explained by one guide: ${[...owner.keys()].length}\n`);

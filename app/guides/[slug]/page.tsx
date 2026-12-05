@@ -6,7 +6,7 @@ import Inline from "@/components/kb/Inline";
 import { CheckCta, Crumbs, Faq, KbShell, Ladder, RefList } from "@/components/kb/Parts";
 import { CATEGORY_NAME, GUIDES, checksOf, getGuide, neighbours } from "@/lib/kb/guides";
 import { dateOf } from "@/lib/pageDates";
-import { PERSON_ID, WEBSITE_ID, breadcrumbNode } from "@/lib/seo";
+import { PERSON_ID, WEBSITE_ID, breadcrumbNode, isoDateTime } from "@/lib/seo";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 /* One page per group of checks of the free website health check (lib/kb/guides). Static, no script of its own. */
@@ -63,7 +63,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             url,
             mainEntityOfPage: url,
             inLanguage: "en",
-            dateModified: modified,
+            dateModified: isoDateTime(modified),
             author: { "@id": PERSON_ID },
             isPartOf: { "@id": WEBSITE_ID },
           },

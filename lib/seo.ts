@@ -6,8 +6,11 @@ import { SITE_URL, SITE_NAME, SOCIAL } from "@/lib/site";
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
-/** The sitemap's lastmod. Bump it when the content of the site really changes, not on every deploy. */
-export const LAST_UPDATED = "2026-11-03";
+/** A page's date (YYYY-MM-DD, as lib/pageDates.ts gives it) as the full date and time that Google's structured data asks for.
+    Search Console rejected the bare date on the About page ("Invalid datetime value for 'dateModified'", Profile page, 2026-12-05).
+    The day is the real information; the time is the start of that day in Pakistan (UTC+5), the time zone the dates are taken in.
+    Every dateModified in a page's JSON-LD goes through this (scripts/check-seo-pages.mjs fails the build check if one does not). */
+export const isoDateTime = (day: string): string => `${day}T00:00:00+05:00`;
 
 /** JSON for a <script type="application/ld+json">. "<" is escaped so the data can never close the tag. */
 export function jsonLdString(data: unknown): string {
