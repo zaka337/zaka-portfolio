@@ -338,6 +338,12 @@ textarea.cm-field { min-height: 6.5rem; line-height: 1.4; }
   text-underline-offset: 4px;
 }
 .cm-foot-links a:hover, .cm-foot-links a:focus-visible { color: var(--ink); }
+/* The "Established online" badge from Website Launches (components/LaunchBadge.tsx): a row of its own under the footer line, at the left.
+   The picture has a fixed width and height, so nothing moves when it arrives; where it cannot load, the component removes itself and
+   the row is gone. max-width keeps it inside a very narrow phone. */
+.cm-badge { flex: 1 0 100%; margin-top: 6px; }
+.cm-badge a { display: block; width: fit-content; max-width: 100%; border-radius: 8px; }
+.cm-badge img { display: block; max-width: 100%; height: auto; }
 /* On a phone the reading-options and dark-mode buttons float over the bottom right corner of every page (about 90px tall), so the two links
    get a row of their own at the left, above the copyright line, and the footer has room under it: scrolled to the end, nothing is covered. */
 @media (max-width: 640px) {

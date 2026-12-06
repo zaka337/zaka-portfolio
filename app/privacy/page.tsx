@@ -22,7 +22,8 @@ export const metadata: Metadata = {
 };
 
 /* A plain-language page. Every claim here is about what the code does (the cookie-free analytics in app/layout.tsx,
-   the contact route, the camera feature, the voice feature, the game's ad space). If any of those change, change this. */
+   the contact route, the camera feature, the voice feature, the game's ad space, the launch badge at the end of the
+   contact page: components/LaunchBadge.tsx and img-src in next.config.ts). If any of those change, change this. */
 export default function PrivacyPage() {
   return (
     <div className="rs-page">
@@ -37,7 +38,7 @@ export default function PrivacyPage() {
         <header className="rs-head">
           <h1>Privacy</h1>
           <p className="rs-title">How this site treats your data, in plain words.</p>
-          <p className="rs-contact"><span>Last updated 31 October 2026</span></p>
+          <p className="rs-contact"><span>Last updated 6 December 2026</span></p>
         </header>
 
         <section>
@@ -47,8 +48,9 @@ export default function PrivacyPage() {
             following you around the web, it never sells or shares anything about you, and the camera feature never
             leaves your device.{" "}
             {adsEnabled
-              ? "The one exception is the ad in the MINI MAYHEM game, explained below."
-              : "The game has an ad space that is switched off right now; what it would mean is explained below."}
+              ? "One exception is the ad in the MINI MAYHEM game, explained below."
+              : "The game has an ad space that is switched off right now; what it would mean is explained below."}{" "}
+            The contact page also ends with a small badge picture that is loaded from another website; that is explained below too.
           </p>
         </section>
 
@@ -93,6 +95,16 @@ export default function PrivacyPage() {
               ? "The MINI MAYHEM game shows one small ad on its title screen and its results screen, never while you race. It comes from Google AdSense, which may use cookies and similar identifiers to choose and measure the ad. In the EU, the EEA, the UK and Switzerland, nothing from Google is loaded until you press Allow ads; No thanks is remembered. Everywhere else the ad loads straight away. You can change your mind by clearing this site's data in your browser, and you can manage Google's ad settings at "
               : "The MINI MAYHEM game has an ad space that is switched off right now, so nothing from any ad company is loaded. If it is switched on, it would be one small ad on the title and results screens, never while you race, from Google AdSense, which may use cookies and similar identifiers. In the EU, the EEA, the UK and Switzerland it would load only after you press Allow ads. Google's ad settings are at "}
             <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">adssettings.google.com</a>.
+          </p>
+        </section>
+
+        <section>
+          <h2>The launch badge</h2>
+          <p>
+            The contact page ends with a small badge from Website Launches (websitelaunches.com), a directory that keeps a public
+            record of when this site went online. The picture is loaded from their server, so they can see your IP address and that
+            you came from this site, the way any server does when you load a picture from it. Nothing else is loaded from them.
+            If you follow the badge you are on their website, with their own privacy rules.
           </p>
         </section>
 

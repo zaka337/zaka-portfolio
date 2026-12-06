@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { useScrollUnlock } from "@/lib/scrollStory";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import LaunchBadge from "@/components/LaunchBadge";
 import { BrandIcon, type BrandName } from "@/components/BrandIcons";
 import { NEEDS, TIMELINES, MAX_MESSAGE, sendContact } from "@/lib/contactForm";
 import { useAsleep } from "@/lib/sleep";
@@ -363,6 +364,7 @@ export default function ContactMe() {
           <Link href="/privacy" prefetch={false}>PRIVACY</Link>
         </nav>
         <span>BASED IN PAKISTAN</span>
+        <LaunchBadge className="cm-badge" />
       </footer>
     </main>
   );

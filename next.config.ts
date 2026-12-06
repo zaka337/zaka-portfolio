@@ -8,9 +8,12 @@ import type { NextConfig } from "next";
    allowed for this site only, because the hidden features use them. Production only: the
    development server needs eval, which this policy would block.
 
-   The one exception: when the game's ad space is switched on (the two NEXT_PUBLIC_ADS_* settings, lib/ads.ts), the
-   MINI MAYHEM page alone also lets Google's ad servers in. Every other page keeps the strict policy. Nothing else
-   about the policy changes, and with the settings missing nothing changes at all. */
+   Two exceptions. (1) The one picture the site takes from another server: the "Established online" badge at the end
+   of the contact page (components/LaunchBadge.tsx), from Website Launches. img-src names that single address (BADGE_HOST),
+   nothing broader, and the privacy page says so. (2) When the game's ad space is switched on (the two NEXT_PUBLIC_ADS_*
+   settings, lib/ads.ts), the MINI MAYHEM page alone also lets Google's ad servers in. Every other page keeps the strict
+   policy. Nothing else about the policy changes, and with the ad settings missing the ad part changes nothing at all. */
+const BADGE_HOST = "https://websitelaunches.com";
 const adsOn = /^ca-pub-\d{10,20}$/.test(process.env.NEXT_PUBLIC_ADS_CLIENT ?? "") && /^\d{6,20}$/.test(process.env.NEXT_PUBLIC_ADS_SLOT ?? "");
 const AD_HOSTS = [
   "https://pagead2.googlesyndication.com", "https://*.googlesyndication.com", "https://*.google.com", "https://*.googleadservices.com",
@@ -32,7 +35,7 @@ const securityHeaders = (ads: boolean) => [
           "default-src 'self'",
           `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${ads ? " " + AD_HOSTS : ""}`,
           "style-src 'self' 'unsafe-inline'",
-          ads ? "img-src 'self' data: blob: https:" : "img-src 'self' data: blob:",
+          ads ? "img-src 'self' data: blob: https:" : `img-src 'self' data: blob: ${BADGE_HOST}`,
           "font-src 'self' data:",
           `connect-src 'self' data: blob:${ads ? " " + AD_HOSTS : ""}`,
           ...(ads ? [`frame-src ${AD_HOSTS}`] : []),
