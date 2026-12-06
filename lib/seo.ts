@@ -22,7 +22,9 @@ export function personNode() {
     "@type": "Person",
     "@id": PERSON_ID,
     name: SITE_NAME,
-    alternateName: ["Zaka Waheed", "Zaka"],
+    /* "zakaullahwaheed" is the name as one word, the way it is written in the address and the handle, so a search for it
+       finds the same person as the three-word name (owner's wish, 2026-12-04). */
+    alternateName: ["Zaka Waheed", "Zaka", "zakaullahwaheed"],
     url: SITE_URL,
     image: { "@type": "ImageObject", url: `${SITE_URL}/opengraph-image`, width: 1200, height: 630 },
     sameAs: [SOCIAL.github, SOCIAL.linkedin, SOCIAL.instagram],
@@ -52,7 +54,7 @@ export function websiteNode() {
     "@id": WEBSITE_ID,
     url: SITE_URL,
     name: SITE_NAME,
-    alternateName: [`${SITE_NAME} Portfolio`, "Zaka Portfolio"],
+    alternateName: [`${SITE_NAME} Portfolio`, "Zaka Portfolio", "zakaullahwaheed.com"],
     description: "The 3D interactive portfolio of Zaka Ullah Waheed, full-stack developer and QA automation engineer from Islamabad, Pakistan.",
     inLanguage: "en",
     publisher: { "@id": PERSON_ID },

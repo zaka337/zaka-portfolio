@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { SITE_URL } from "@/lib/site";
 
 interface Repo {
   id: number;
@@ -35,9 +36,12 @@ const LIVE_URLS: Record<string, string> = {
   "glamourhub":    "https://glamourhubpk.netlify.app/",
   "MG-Outlet":     "https://glamourhubpk.netlify.app/",
   "mg-outlet":     "https://glamourhubpk.netlify.app/",
+  // This site's own repository points at THIS site. It used to point at the older Netlify portfolio, which sent visitors
+  // (and any link signal) away from the new address (found in the SEO review of 2026-12-07). `my-portfolio` really is
+  // the older portfolio (its card says OLD PORTFOLIO), so it keeps its own live address.
   "my-portfolio":  "https://zakasportfolio.netlify.app/",
-  "Zaka-Portfolio":"https://zakasportfolio.netlify.app/",
-  "zaka-portfolio":"https://zakasportfolio.netlify.app/",
+  "Zaka-Portfolio":`${SITE_URL}/`,
+  "zaka-portfolio":`${SITE_URL}/`,
   "portfolio":     "https://zakasportfolio.netlify.app/",
 };
 

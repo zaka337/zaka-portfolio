@@ -25,7 +25,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   // (opengraph-image.tsx), which Next adds itself when no image is set here.
   const image = p.shot ? { url: p.shot, width: 1280, height: 800, alt: `${p.title} screenshot` } : null;
   return {
-    title: `${p.title} — Case Study`,
+    // No dash, so the longest one still fits in 60 characters with the template's " | Zaka Ullah Waheed Portfolio":
+    // "Zong Health Scanner — Case Study" made a 62-character title, which the website health check flags as cut off.
+    title: `${p.title} Case Study`,
     description: PROJECT_META[p.slug] ?? p.summary,
     keywords: [p.title, `${p.title} case study`, p.kind, ...p.chips, "Zaka Ullah Waheed"],
     alternates: { canonical: url },

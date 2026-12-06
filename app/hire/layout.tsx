@@ -4,7 +4,8 @@ import { breadcrumbNode } from "@/lib/seo";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: { absolute: "Hire Zaka Ullah Waheed | Full-Stack & QA Automation Developer" },
+  /* 60 characters: the website health check flags a title over 60 as cut off in search results (it was 61 with "Developer") */
+  title: { absolute: "Hire Zaka Ullah Waheed | Full-Stack & QA Automation Engineer" },
   description:
     "Hire Zaka Ullah Waheed: paste a job description to check the fit, find a call time in your time zone, or get a rough project estimate. Open to remote work.",
   alternates: {
