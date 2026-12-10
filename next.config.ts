@@ -81,6 +81,14 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // The orrery lab's pictures: the page asks for them as name.webp?v=<hash of all of them> (lib/orrery.ts), so a new render is a new address.
+        // `:path+` (one or more), not `:path*`: the page /labs/orrery itself must not get this header
+        source: "/labs/orrery/:path+",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+      {
         // The camera feature's face model and engine: large, never change, and only fetched on demand
         source: "/mediapipe/:path*",
         headers: [

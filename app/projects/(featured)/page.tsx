@@ -322,6 +322,8 @@ export default function Projects() {
             <Link className="pj-btn pj-btn-solid" href="/projects/all">Explore all repos in 3D</Link>
             {/* A prototype: the same projects as the cells of a 4D cube. prefetch is off because it is a heavy 3D page */}
             <Link className="pj-btn pj-btn-ghost" href="/labs/tesseract" prefetch={false}>See them in 4D {'→'}</Link>
+            {/* The other lab: a gold sphere path traced in Blender. prefetch is off here too (it loads fifteen pictures) */}
+            <Link className="pj-btn pj-btn-ghost" href="/labs/orrery" prefetch={false}>The gold orrery {'→'}</Link>
             <Link className="pj-btn pj-btn-ghost" href="/contact">Say hi</Link>
             <button type="button" className="pj-btn pj-btn-ghost" onClick={toTop}>Run it again {'↻'}</button>
           </div>
