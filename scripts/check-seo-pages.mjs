@@ -265,19 +265,15 @@ for (const p of [...routes].sort()) {
 }
 for (const p of Object.keys(UNLISTED)) if (!routes.has(p)) bad(`${p}: is on the UNLISTED list but is not a page of the site any more`);
 // the places that point at the pages that used to have no link at all
-for (const p of ["/labs/tesseract", "/labs/orrery", "/privacy"]) {
+for (const p of ["/labs/tesseract", "/privacy"]) {
   if (!palette.includes(`"${p}"`)) bad(`${p}: missing from the Ctrl+K list (lib/palette.ts)`);
   if (!terminal.includes(`to: "${p}"`)) bad(`${p}: missing from the terminal's open list (components/Terminal.tsx)`);
 }
-for (const p of ["/labs/tesseract", "/labs/orrery"]) {
-  if (!read("app/projects/(featured)/page.tsx").includes(`href="${p}"`)) bad(`the Projects page no longer links to ${p}`);
-}
+if (!read("app/projects/(featured)/page.tsx").includes('href="/labs/tesseract"')) bad("the Projects page no longer links to /labs/tesseract");
 if (!read("app/contact-me/page.tsx").includes('href="/privacy"')) bad("the contact page no longer links to /privacy");
-// the labs are linked for visitors but stay out of search and the sitemap: the tesseract shows the same projects as /projects and must not compete
-// with it, and the orrery is a showpiece with nothing to search for (docs/TESSERACT.md, docs/ORRERY.md)
+// the lab is linked for visitors but stays out of search and the sitemap: it shows the same projects as /projects and must not compete with it
 if (!/index:\s*false/.test(read("app/labs/tesseract/page.tsx"))) bad("/labs/tesseract is no longer noindex (docs/TESSERACT.md says why it is)");
-if (!/index:\s*false/.test(read("app/labs/orrery/page.tsx"))) bad("/labs/orrery is no longer noindex (docs/ORRERY.md says why it is)");
-if (sitemap.includes("/labs")) bad("app/sitemap.ts lists a lab, and the labs are meant to stay out of the sitemap (docs/TESSERACT.md, docs/ORRERY.md)");
+if (sitemap.includes("/labs")) bad("app/sitemap.ts lists the Tesseract lab, which is meant to stay out of the sitemap (docs/TESSERACT.md)");
 
 /* ── the link ladder, as a map ────────────────────────────────────────── */
 const lines = [];
