@@ -29,3 +29,8 @@ yarn-error.log*
 
 # The service worker: generated after every build by scripts/make-sw.mjs
 /public/sw.js
+
+# The perfume boutique's Blender work files (the baked light, the exported data, test pictures; about 70 MB). scripts/blender/boutique/build_web.ps1
+# makes them again in about 25 minutes, and scripts/pack-boutique.mjs turns them into the small files in public/labs/boutique (those ARE committed).
+/scripts/blender/boutique/renders/
+/scripts/blender/boutique/__pycache__/

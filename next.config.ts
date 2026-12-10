@@ -81,6 +81,14 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // The perfume boutique's packed files (scripts/pack-boutique.mjs): the name of every file carries a hash of its content, so a changed
+        // file is a new address and the old one can be kept forever. The manifest that names them (/labs/boutique-manifest.json) is outside this folder on purpose.
+        source: "/labs/boutique/:path+",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+      {
         // The camera feature's face model and engine: large, never change, and only fetched on demand
         source: "/mediapipe/:path*",
         headers: [
@@ -105,6 +113,7 @@ const nextConfig: NextConfig = {
       ...to("/tools/llmcheck", ["/llmcheck", "/llm-check", "/llm_check", "/tools/llm-check", "/tools/llm_check", "/tool/llmcheck", "/tool/llm-check"]),
       ...to("/tools", ["/tool", "/toolbox", "/free-tools", "/tools/index"]),
       ...to("/services", ["/service", "/offers"]),
+      ...to("/labs/boutique", ["/boutique", "/perfume", "/satti-dior", "/labs/perfume"]),
       ...to("/certificates", ["/certificate", "/certification", "/certifications", "/certs", "/certified", "/credentials", "/internship", "/internships"]),
     ];
   },

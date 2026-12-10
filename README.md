@@ -34,6 +34,7 @@ A 3D, scroll-driven developer portfolio built with Next.js, React and three.js, 
 
 - **Tools hub.** `/tools` lists everything a visitor can use on the site: one card for every page, so nothing is left without a link (`scripts/check-seo-pages.mjs` fails if a page has no card and is not on its short list of exceptions).
 - **Tesseract (prototype).** `/labs/tesseract`: the projects as the eight cells of a four-dimensional cube you can turn with a drag, with the five-cursor intro and sound. Linked from the hub and the Projects page, kept out of search and the sitemap while it is a prototype; shows a plain list where WebGL is not available. Notes: `docs/TESSERACT.md`.
+- **Perfume boutique (demo).** `/labs/boutique`: a walkable luxury perfume shop in 3D. The shop was modelled and lit in Blender (from Python, no downloaded models), the light is baked, and it is drawn live in the browser with three.js. Pick up ten invented fragrances, turn them in the light, read their notes, fill a bag, and "check out" through a clearly labelled demo (no payment, no form, nothing sent). Has sound, a fragrance finder, touch controls and a plain text version. A fictional brand; kept out of search and the sitemap. Notes (including the trademark caution about the name, and why Unreal Engine was not used): `docs/BOUTIQUE.md`.
 - **Website health check.** `/tools/site-check`: paste an address and get a score and a fix for 36 checks of security headers, SEO, performance, accessibility and broken links. It runs [sitepulse](https://github.com/zaka337/sitepulse), my open-source scanner (also on npm), with protection against being pointed at private networks.
 - **llmcheck.** `/tools/llmcheck` explains [llmcheck](https://github.com/zaka337/llmcheck), my open-source test runner for AI features.
 - **MINI MAYHEM.** `/mini-mayhem`: a 3D racing game in the browser. Four tiny cars with giant cartoon heads, three laps; you can race with your own face.
@@ -101,7 +102,7 @@ Copy `.env.example` to `.env.local`. Everything is optional; the site runs witho
 
 ```
 app/                  Routes: home, about, projects (featured, all, [slug]), tldr, resume, certificates, services, hire,
-                      tools (hub, site-check, llmcheck), labs/tesseract, mini-mayhem, qa-challenge, contact, contact-me,
+                      tools (hub, site-check, llmcheck), labs/tesseract, labs/boutique, mini-mayhem, qa-challenge, contact, contact-me,
                       privacy, offline, ur/ (Urdu pages), whatsapp, api/ (contact, repos, site-check, proof,
                       region), 404, error pages, sitemap, robots, manifest, ads.txt
 components/           AvatarScene (3D) and face/, homebuild/, portrait/, mayhem/ (the game), tools/,
@@ -111,7 +112,8 @@ lib/                  projects.ts (case studies), resume.ts, site.ts (links and 
                       (generated copy of the scanner), ...
 public/               Avatar.glb, face-still.webp, env/ (baked lighting), project screenshots, resume PDF,
                       llms.txt
-scripts/              bake-env, bake-face-lines, copy-mediapipe, make-sw, sync-sitepulse
+scripts/              bake-env, bake-face-lines, copy-mediapipe, make-sw, sync-sitepulse, pack-boutique, check-boutique,
+                      blender/boutique (the Blender side of the perfume shop)
 docs/                 One file per feature (below), screenshots for this README
 ```
 
@@ -134,6 +136,7 @@ Each larger feature has a short note on how it works, how it was tested and how 
 | [TESTIMONIALS.md](docs/TESTIMONIALS.md) | How to add a real testimonial |
 | [CERTIFICATES.md](docs/CERTIFICATES.md) | The certificates page: how to add an entry, and what is and is not published |
 | [TESSERACT.md](docs/TESSERACT.md) | The 4D cube prototype: how it is built, where it is linked, why it stays out of search |
+| [BOUTIQUE.md](docs/BOUTIQUE.md) | The walkable perfume boutique: the Blender pipeline, the engine, the demo rules, the checks, the limits, the name caution |
 | [ADS.md](docs/ADS.md) | The game's ad space (off) and how to turn it on |
 
 ## Performance notes

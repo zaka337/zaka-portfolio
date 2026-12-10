@@ -265,15 +265,17 @@ for (const p of [...routes].sort()) {
 }
 for (const p of Object.keys(UNLISTED)) if (!routes.has(p)) bad(`${p}: is on the UNLISTED list but is not a page of the site any more`);
 // the places that point at the pages that used to have no link at all
-for (const p of ["/labs/tesseract", "/privacy"]) {
+for (const p of ["/labs/tesseract", "/labs/boutique", "/privacy"]) {
   if (!palette.includes(`"${p}"`)) bad(`${p}: missing from the Ctrl+K list (lib/palette.ts)`);
   if (!terminal.includes(`to: "${p}"`)) bad(`${p}: missing from the terminal's open list (components/Terminal.tsx)`);
 }
 if (!read("app/projects/(featured)/page.tsx").includes('href="/labs/tesseract"')) bad("the Projects page no longer links to /labs/tesseract");
+if (!read("app/projects/(featured)/page.tsx").includes('href="/labs/boutique"')) bad("the Projects page no longer links to /labs/boutique");
 if (!read("app/contact-me/page.tsx").includes('href="/privacy"')) bad("the contact page no longer links to /privacy");
 // the lab is linked for visitors but stays out of search and the sitemap: it shows the same projects as /projects and must not compete with it
 if (!/index:\s*false/.test(read("app/labs/tesseract/page.tsx"))) bad("/labs/tesseract is no longer noindex (docs/TESSERACT.md says why it is)");
-if (sitemap.includes("/labs")) bad("app/sitemap.ts lists the Tesseract lab, which is meant to stay out of the sitemap (docs/TESSERACT.md)");
+if (!/index:\s*false/.test(read("app/labs/boutique/page.tsx"))) bad("/labs/boutique is no longer noindex (docs/BOUTIQUE.md says why it is)");
+if (sitemap.includes("/labs")) bad("app/sitemap.ts lists a lab, and the labs are meant to stay out of the sitemap (docs/TESSERACT.md, docs/BOUTIQUE.md)");
 
 /* ── the link ladder, as a map ────────────────────────────────────────── */
 const lines = [];

@@ -29,7 +29,10 @@ const CORE = ["/", "/offline"];        // if these cannot be saved the install f
 const SLOW_MS = 4500;                  // a saved page is shown instead of waiting longer than this
 const MAX_IMAGES = 160;
 
-const NEVER = [/^\/api\//, /^\/_vercel\//, /^\/whatsapp/, /^\/sw\.js$/];
+// The perfume boutique's packed files and the manifest that names them (/labs/boutique, about 6 MB) are left to the browser's own cache: the files are
+// named after their content and cached for a year, and a stale copy of the manifest would point at files a later deploy had removed. (The page itself,
+// /labs/boutique with no slash after it, is not in this list, so it is still saved and still has its offline fallback.)
+const NEVER = [/^\/api\//, /^\/_vercel\//, /^\/whatsapp/, /^\/sw\.js$/, /^\/labs\/boutique\//, /^\/labs\/boutique-manifest\.json$/];
 const IMMUTABLE = /^\/(_next\/static\/|Avatar\.glb$|mobile\.jpg$)/;
 
 self.addEventListener("install", (event) => {

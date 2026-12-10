@@ -24,7 +24,7 @@ type Line = { kind: "in" | "out" | "dim" | "err"; text: string; href?: string };
 
 const COMMANDS = [
   "help", "whoami", "ls", "cat", "cd", "open", "neofetch", "theme", "sudo", "rm", "clear",
-  "exit", "ping", "date", "echo", "pwd", "history", "snake", "git", "hello", "xray", "talk", "say", "camera", "secrets", "lamp", "tour", "sound", "print", "bugs", "fit", "meet", "estimate", "qa", "tldr", "search", "doodle", "race", "dissolve", "boom", "look", "boop", "squish", "install", "tools", "rebuild", "portrait", "tesseract", "privacy",
+  "exit", "ping", "date", "echo", "pwd", "history", "snake", "git", "hello", "xray", "talk", "say", "camera", "secrets", "lamp", "tour", "sound", "print", "bugs", "fit", "meet", "estimate", "qa", "tldr", "search", "doodle", "race", "dissolve", "boom", "look", "boop", "squish", "install", "tools", "rebuild", "portrait", "tesseract", "boutique", "privacy",
 ];
 
 const WHERE: Record<string, { label: string; to: string; external?: boolean }> = {
@@ -50,12 +50,13 @@ const WHERE: Record<string, { label: string; to: string; external?: boolean }> =
   glossary: { label: "the QA glossary", to: "/glossary" },
   race: { label: "MINI MAYHEM", to: "/mini-mayhem" },
   tesseract: { label: "the projects in 4D (a prototype)", to: "/labs/tesseract" },
+  boutique: { label: "the perfume boutique (a 3D demo shop)", to: "/labs/boutique" },
   privacy: { label: "the privacy page", to: "/privacy" },
   home: { label: "home", to: "/" },
 };
 
 /* Other words people type for the same place: `open lab` and `open 4d` go to the tesseract */
-const ALIAS: Record<string, string> = { "4d": "tesseract", lab: "tesseract", labs: "tesseract" };
+const ALIAS: Record<string, string> = { "4d": "tesseract", lab: "tesseract", labs: "tesseract", shop: "boutique", perfume: "boutique", store: "boutique" };
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -365,6 +366,9 @@ export default function Terminal() {
     } else if (c === "tesseract" || c === "4d" || c === "lab" || c === "labs") {
       out("the projects as the eight cells of a four-dimensional cube. drag to turn it.");
       setTimeout(() => go("/labs/tesseract"), 300);
+    } else if (c === "boutique" || c === "perfume" || c === "shop") {
+      out("a made-up luxury perfume shop to walk through in 3D. nothing is for sale.");
+      setTimeout(() => go("/labs/boutique"), 300);
     } else if (c === "privacy") {
       out("what this site keeps, measures and shares, in plain words...");
       setTimeout(() => go("/privacy"), 250);

@@ -71,6 +71,7 @@ export const HUB: HubGroup[] = [
       { id: "projects", title: "Projects", blurb: "Six featured projects, each with a case study of what was built and how.", href: "/projects", tags: ["CASE STUDIES"] },
       { id: "all-projects", title: "All repositories", blurb: "Every public GitHub repository in a 3D carousel.", href: "/projects/all", tags: ["3D"] },
       { id: "tesseract", title: "Tesseract: projects in 4D", blurb: "The projects, plus About and Contact, as the eight cells of a four-dimensional cube. Drag to turn it, pick a cell to open it.", href: "/labs/tesseract", tags: ["PROTOTYPE", "3D"] },
+      { id: "boutique", title: "Satti Dior: a walkable perfume boutique", blurb: "A made-up luxury perfume shop you can walk through in 3D. Pick up ten invented fragrances, read their notes and fill a demo bag. Nothing is for sale.", href: "/labs/boutique", tags: ["DEMO", "3D", "HAS SOUND"] },
       { id: "guides", title: "Website health check guides", blurb: "What each of the 36 checks means, how it is scored and how to fix it, with the exact rules the scanner uses.", href: "/guides", tags: ["TO READ", "FREE"] },
       { id: "glossary", title: "QA glossary", blurb: "Testing terms explained with real examples from the QA challenge, the Zong scanner and llmcheck.", href: "/glossary", tags: ["TO READ", "FREE"] },
       { id: "about", title: "About", blurb: "My story, toolkit and journey from first HTML to production apps.", href: "/about", tags: [] },
