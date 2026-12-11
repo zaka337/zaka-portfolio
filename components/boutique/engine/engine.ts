@@ -50,7 +50,7 @@ export interface Engine {
   setSound(on: boolean): boolean;
   setQuality(t: "auto" | 0 | 1 | 2 | 3): void;
   audio: Audio | null;
-  /** The owner behind the counter (null on lite devices, or while he is still loading). */
+  /** The owner behind the counter (null on phones, or while he is still loading). */
   owner: Owner | null;
   player: Player;
   pose(): { x: number; z: number; yaw: number };
@@ -243,10 +243,10 @@ export async function createEngine(canvas: HTMLCanvasElement, man: Manifest, ev:
   ev.onProgress?.(1, "Ready");
   renderer.render(world.scene, camera);
 
-  // the owner behind the counter: loaded after the shop is up, and not at all on the lite mode (phones, touch screens, narrow windows, in-app browsers, no graphics card)
-  if (lite && new URLSearchParams(location.search).get("owner") !== "1") console.info("[boutique] lite mode: the owner is not loaded (add ?owner=1 to the address to load him anyway)");
-  const ownerQ = new URLSearchParams(location.search).get("owner");      // ?owner=0 hides him, ?owner=1 shows him even on the lite mode
-  if (ownerQ !== "0" && (!lite || ownerQ === "1")) {
+  // the owner behind the counter: loaded on every machine except phones (?owner=1 forces him, ?owner=0 hides him)
+  const ownerQ = new URLSearchParams(location.search).get("owner");
+  const phone = /iPhone|iPod|Android.*Mobile|Mobile.*Firefox|Windows Phone/i.test(navigator.userAgent || "") || (matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) <= 600);
+  if (ownerQ !== "0" && (!phone || ownerQ === "1")) {
     Promise.all([import("./salesman"), import("./owner")]).then(async ([{ loadSalesman }, { Owner: OwnerCls }]) => {
       const s = await loadSalesman(world.scene, world.envTexture);
       if (disposed) { s.dispose(); return; }

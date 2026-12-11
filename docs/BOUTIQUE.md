@@ -113,7 +113,7 @@ By hand in a real browser (the preview pane, Chrome on an Intel Iris Xe laptop),
 
 ## The owner behind the counter
 
-The owner is the Avaturn model from the home page (public/Avatar.glb, full body), standing behind the checkout (SALESMAN in engine/layout.ts). Not loaded on the lite mode (add ?owner=1 to force it, ?owner=0 to hide him).
+The owner is the Avaturn model from the home page (public/Avatar.glb, full body), standing behind the checkout (SALESMAN in engine/layout.ts). Loaded on every machine except phones (a phone = a phone user agent, or a touch-first screen no bigger than 600 px); ?owner=1 forces him, ?owner=0 hides him. On the lite and software tiers his body animates at half rate.
 
 - engine/salesman.ts loads and places him; engine/rig.ts poses bones by direction and a two-bone arm solver; engine/idle.ts is the body language (breathing, one idle action at a time, gaze with limits, arm commands, fingers, blinks via components/face/life.ts); engine/owner.ts is the behaviour (notice, greet once per visit, follow, gestures, the bottle he presents); engine/voice.ts is the browser voice (off until the visitor turns it on).
 - lib/boutique-owner.ts is the dialogue: scripted, catalogue-only, no AI, no network. It returns lines and plain actions. components/boutique/owner-panel.tsx is the panel. Test the dialogue with node --experimental-strip-types scripts/check-owner.mjs.
