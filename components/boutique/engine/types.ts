@@ -38,6 +38,10 @@ export interface EngineEvents {
   onInspect?(key: string): void;
   onStation?(): void;
   onCheckout?(): void;
+  /** E was pressed on the owner behind the counter */
+  onOwner?(): void;
+  /** what the owner is saying on his own (the greeting): shown as a subtitle; null = nothing */
+  onOwnerSay?(text: string | null): void;
   onLock?(locked: boolean): void;
   /** the browser would not hold the mouse: from now on the picture is turned by dragging */
   onDragMode?(on: boolean): void;
@@ -45,7 +49,7 @@ export interface EngineEvents {
   onQuality?(info: QualityInfo): void;
   onFail?(why: string): void;
 }
-export interface Focus { kind: "bottle" | "station" | "checkout" | "door"; key?: string; label: string }
+export interface Focus { kind: "bottle" | "station" | "checkout" | "door" | "owner"; key?: string; label: string }
 export interface QualityInfo { tier: number; pixelRatio: number; reflection: boolean; fps: number }
 
 export interface Circle { x: number; z: number; r: number }

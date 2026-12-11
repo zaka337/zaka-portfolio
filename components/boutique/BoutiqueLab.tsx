@@ -2,12 +2,14 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { BRAND, BRAND_CAPS, DEMO_LINE, SMELL_LINE, TAGLINE, AREAS as AREA_TEXT, bagCount, byKey, type AreaId } from "@/lib/boutique-data";
+import { BRAND, BRAND_CAPS, DEMO_LINE, SMELL_LINE, TAGLINE, AREAS as AREA_TEXT, bagCount, byKey, type AreaId, type BottleKey } from "@/lib/boutique-data";
 import type { Engine, PlaceId } from "./engine/engine";
+import type { Owner } from "./engine/owner";
 import { AREAS as PLACES } from "./engine/layout";
 import type { EngineEvents, Focus, QualityInfo } from "./engine/types";
 import { useBag } from "./useBag";
 import { BagPanel, GoPanel, HelpPanel, Icon, ProductDetail, StationPanel } from "./panels";
+import OwnerPanel from "./owner-panel";
 import Minimap from "./Minimap";
 import Plain from "./Plain";
 import "./boutique.css";
@@ -21,7 +23,7 @@ import "./boutique.css";
    It stays out of search engines (it is linked from the tools hub, Ctrl+K, the terminal and the Projects page, like the other labs). */
 
 type Phase = "boot" | "loading" | "ready" | "playing" | "plain";
-type PanelState = { k: "product"; key: string } | { k: "bag" } | { k: "station" } | { k: "go" } | { k: "help" } | null;
+type PanelState = { k: "product"; key: string } | { k: "bag" } | { k: "station" } | { k: "go" } | { k: "help" } | { k: "owner"; owner: Owner } | null;
 
 declare global { interface Window { __boutique?: { engine: Engine; info(): Record<string, unknown>; pose(): { x: number; z: number; yaw: number }; teleport(id: PlaceId): void } } }
 
@@ -44,6 +46,7 @@ export default function BoutiqueLab() {
   const [locked, setLocked] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
   const [toast, setToast] = useState("");
+  const [ownerLine, setOwnerLine] = useState<string | null>(null);   // what the owner says unasked (the greeting), shown as a subtitle
   const [hint, setHint] = useState(true);
   const [paused, setPaused] = useState(false);
   const [touch, setTouch] = useState(false);
@@ -57,6 +60,7 @@ export default function BoutiqueLab() {
   const engineRef = useRef<Engine | null>(null);
   const panelRef = useRef<PanelState>(null);
   const toastTimer = useRef(0);
+  const lastBottle = useRef<{ key: BottleKey; at: number } | null>(null);   // the last bottle looked at or picked up: "this one" for the owner
 
   const say = useCallback((t: string) => {
     setToast(t);
@@ -112,8 +116,10 @@ export default function BoutiqueLab() {
 
     const events: EngineEvents = {
       onProgress: (p, l) => { if (!cancelled) { setProgress(p); setStatus(l); } },
-      onFocus: (f) => setFocus(f),
-      onInspect: (key) => openPanel({ k: "product", key }),
+      onFocus: (f) => { setFocus(f); if (f?.kind === "bottle" && f.key) lastBottle.current = { key: f.key as BottleKey, at: Date.now() }; },
+      onInspect: (key) => { lastBottle.current = { key: key as BottleKey, at: Date.now() }; openPanel({ k: "product", key }); },
+      onOwner: () => { const o = eng?.owner; if (o) openPanel({ k: "owner", owner: o }); },
+      onOwnerSay: (t) => setOwnerLine(t),
       onStation: () => openPanel({ k: "station" }),
       onCheckout: () => openPanel({ k: "bag" }),
       onLock: (l) => setLocked(l),
@@ -252,7 +258,7 @@ export default function BoutiqueLab() {
   const placeName = area === "plaza" ? "Outside" : area ? PLACES.find((a) => a.id === area)?.name ?? BRAND_CAPS : BRAND_CAPS;
   const placeSub = area ? (area in AREA_TEXT ? AREA_TEXT[area as AreaId].blurb : SUBS[area] ?? TAGLINE) : TAGLINE;
   const focusP = focus?.kind === "bottle" && focus.key ? byKey(focus.key) : undefined;
-  const prompt = focus ? (focusP ? { t: focusP.name, s: "Pick up and look closer" } : focus.kind === "station" ? { t: "Fragrance discovery", s: "Find a scent that suits you" } : { t: "Checkout (demo)", s: "Open your bag" }) : null;
+  const prompt = focus ? (focus.kind === "owner" ? { t: "Talk to the Store Owner", s: "Ask for a recommendation" } : focusP ? { t: focusP.name, s: "Pick up and look closer" } : focus.kind === "station" ? { t: "Fragrance discovery", s: "Find a scent that suits you" } : { t: "Checkout (demo)", s: "Open your bag" }) : null;
   const product = panel?.k === "product" ? byKey(panel.key) : undefined;
 
   if (phase === "plain") {
@@ -347,6 +353,15 @@ export default function BoutiqueLab() {
           } />
         </aside>
       )}
+      {phase === "playing" && panel?.k === "owner" && (
+        <OwnerPanel
+          owner={panel.owner} bag={bag} say={say}
+          nearKey={() => (lastBottle.current && Date.now() - lastBottle.current.at < 120000 ? lastBottle.current.key : null)}
+          area={() => area}
+          onClose={closePanel} onOpenBag={() => openPanel({ k: "bag" })} onOpenStation={() => openPanel({ k: "station" })}
+        />
+      )}
+      {phase === "playing" && !panel && ownerLine && <div className="bq-ownerline" role="status"><b>Store owner</b>{ownerLine}</div>}
       {phase === "playing" && panel?.k === "bag" && <BagPanel bag={bag} onClose={closePanel} onGoShop={closePanel} />}
       {phase === "playing" && panel?.k === "station" && <StationPanel bag={bag} say={say} onClose={closePanel} onLook={(k) => openPanel({ k: "product", key: k })} />}
       {phase === "playing" && panel?.k === "go" && <GoPanel onClose={closePanel} onGo={(id) => { engineRef.current?.teleport(id); closePanel(); }} />}

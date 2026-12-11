@@ -227,3 +227,25 @@ html[data-zcur][data-zcur] body .bq-root button[disabled] { cursor: default !imp
 @media (prefers-reduced-motion: reduce) { .bq-panel, .bq-intro { animation: none; transition: none; } .bq-toast, .bq-hud { transition: none; } }
 @media (pointer: coarse) { .bq-keys-desktop { display: none; } }
 @media (pointer: fine) { .bq-keys-touch { display: none; } }
+
+/* ---- the owner: the conversation panel and the greeting subtitle ---- */
+.bq-owner .bq-chat { flex: 1; min-height: 120px; overflow-y: auto; padding: 14px 18px 6px; display: flex; flex-direction: column; gap: 10px; }
+.bq-owner .bq-chat p { margin: 0; max-width: 92%; padding: 9px 13px; border-radius: 12px; font-size: 14px; line-height: 1.45; }
+.bq-owner .bq-chat p span { display: block; margin-bottom: 2px; font-size: 10px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--bq-gold); }
+.bq-owner .bq-chat .is-owner { align-self: flex-start; background: rgba(217, 181, 107, 0.09); border: 1px solid rgba(217, 181, 107, 0.16); }
+.bq-owner .bq-chat .is-you { align-self: flex-end; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.1); }
+.bq-owner .bq-chat .is-you span { color: var(--bq-dim); }
+.bq-owner .bq-chat .is-typing { opacity: 0.6; }
+.bq-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px 18px 4px; }
+.bq-chip-q { padding: 7px 12px; border: 1px solid var(--bq-line); border-radius: 999px; background: none; color: inherit; font: inherit; font-size: 12px; cursor: pointer; }
+.bq-chip-q:hover, .bq-chip-q:focus-visible { background: rgba(217, 181, 107, 0.14); }
+.bq-ask { display: flex; gap: 8px; padding: 8px 18px 6px; }
+.bq-ask input { flex: 1; min-width: 0; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--bq-line); background: rgba(0, 0, 0, 0.35); color: inherit; font: inherit; font-size: 14px; }
+.bq-ask input:focus-visible { outline: 2px solid var(--bq-gold); outline-offset: 1px; }
+.bq-owner-foot { padding: 4px 18px 6px; align-items: center; }
+.bq-owner-foot .bq-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; vertical-align: -2px; }
+.bq-owner-note { margin: 0; padding: 4px 18px 14px; font-size: 11px; line-height: 1.5; color: var(--bq-dim); }
+.bq-ownerline { position: absolute; left: 50%; bottom: 74px; transform: translateX(-50%); width: min(620px, calc(100vw - 32px)); padding: 12px 18px; border: 1px solid var(--bq-line); border-radius: 14px; background: rgba(12, 9, 6, 0.8); backdrop-filter: blur(10px); font-size: 15px; line-height: 1.5; text-align: center; animation: bq-fade 0.5s ease both; pointer-events: none; }
+.bq-ownerline b { display: block; margin-bottom: 3px; font-size: 10px; font-weight: 500; letter-spacing: 0.28em; text-transform: uppercase; color: var(--bq-gold); }
+@media (max-width: 760px) { .bq-ownerline { bottom: 96px; font-size: 14px; } }
+@keyframes bq-fade { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: 1; transform: translate(-50%, 0); } }

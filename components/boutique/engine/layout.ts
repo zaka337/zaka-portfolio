@@ -13,6 +13,8 @@ export const TABLE = { x: 0, z: -6.4 };
 export const STATION = { x: -3.0, z: -1.45 };
 export const CHECKOUT = { x: 3.0, z: -10.9 };
 export const LOUNGE = { x: -2.3, z: -10.7 };
+/** The owner, behind the checkout counter (its back edge is z = -11.38, the back wall is z = -12.3). yaw 0 = facing +z, out into the shop. */
+export const SALESMAN = { x: 3.0, z: -11.64, yaw: 0, height: 1.76 };
 
 export const PORTAL = { x0: -2.6, x1: 2.6, top: 3.45 };        // the glass front
 export const DOOR = { half: 1.2, top: 2.55, z: 0.11 };         // two sliding leaves, each `half` wide

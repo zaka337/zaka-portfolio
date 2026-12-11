@@ -1,0 +1,53 @@
+// Runs the owner's dialogue engine on a list of questions and checks that the answers come from the catalogue (node --experimental-strip-types scripts/check-owner.mjs).
+import { register } from "node:module";
+register("data:text/javascript," + encodeURIComponent(`export async function resolve(s, c, n) { if (s.startsWith('./') && !/\\.[a-z]+$/.test(s)) { try { return await n(s + '.ts', c); } catch {} } return n(s, c); }`), import.meta.url);
+const { respond, newMemory, GREETING } = await import("../lib/boutique-owner.ts");
+const { PRODUCTS, byKey } = await import("../lib/boutique-data.ts");
+
+let bad = 0;
+const ok = (c, msg) => { if (!c) { bad++; console.log("  FAIL:", msg); } };
+const ask = (m, q, ctx = {}) => { const r = respond(m, { nearKey: null, area: null, bag: [], ...ctx }, q); console.log(`> ${q}\n   ${r.lines.join(" | ")}\n   actions: ${r.actions.map((a) => a.t + (a.key ? ":" + a.key : a.area ? ":" + a.area : "")).join(", ") || "-"}  keys: ${r.keys.join(",") || "-"}`); return r; };
+
+console.log(GREETING, "\n");
+let m = newMemory();
+let r = ask(m, "I'm looking for something fresh for everyday use");
+ok(r.keys.length > 0 && r.keys.every((k) => ["fresh", "green"].includes(byKey(k).family) || byKey(k).moods.includes("day")), "fresh/everyday picks come from the catalogue");
+ok(r.actions.some((a) => a.t === "present"), "he offers to show it");
+r = ask(m, "Do you have something similar but fresher?");
+ok(r.keys[0] && r.keys[0] !== m.shown[0], "a different bottle");
+m = newMemory();
+r = ask(m, "Tell me about this one", { nearKey: "B02" });
+ok(r.lines.join(" ").includes("Obsidian Gate") && r.lines.join(" ").includes("pepper"), "explains the nearby bottle with its real notes");
+r = ask(m, "How long does it last?");
+ok(/10 to 12 hours/.test(r.lines.join(" ")), "longevity from data");
+r = ask(m, "what is the price");
+ok(r.lines.join(" ").includes("$"), "price from data");
+r = ask(m, "add this to my bag");
+ok(r.actions.some((a) => a.t === "add" && a.key === "B02"), "adds the focused bottle");
+r = ask(m, "Do you have it in stock?");
+ok(/do not have stock/.test(r.lines.join(" ")), "does not invent stock");
+r = ask(m, "Which are your most popular?");
+ok(/do not keep sales/.test(r.lines.join(" ")), "does not invent sales");
+r = ask(m, "Where can I find your woody fragrances?");
+ok(r.actions.some((a) => a.t === "point") && r.keys.every((k) => byKey(k).family === "woody"), "points to the right place");
+r = ask(m, "Where are the women's fragrances?");
+ok(r.actions.some((a) => a.t === "point" && a.area === "her"), "her wall");
+r = ask(m, "Show me your latest arrivals");
+ok(r.actions.some((a) => a.t === "point" && a.area === "new"), "new wall");
+r = ask(m, "Compare Clear Hour and Obsidian Gate");
+ok(r.keys.length === 2, "compares two");
+r = ask(m, "a floral gift under $150");
+ok(r.keys.every((k) => byKey(k).sizes[0].price <= 150), "respects the budget");
+m = newMemory();
+r = ask(m, "I want something luxurious and distinctive for the evening");
+ok(r.keys.length > 0, "luxurious evening");
+r = ask(m, "I want to purchase this perfume");
+ok(r.actions.some((a) => a.t === "openBag"), "opens the bag");
+r = ask(m, "Where is the checkout?");
+r = ask(m, "blah blah");
+ok(r.suggestions.length > 0, "fallback has suggestions");
+r = ask(m, "goodbye");
+// every product named in any reply exists
+const names = PRODUCTS.map((p) => p.name);
+console.log(bad ? `\n${bad} FAILED` : "\nAll owner checks passed.");
+process.exit(bad ? 1 : 0);

@@ -123,6 +123,23 @@ export class BottleField {
     return best;
   }
 
+  /** A loose copy of one bottle (its near version) to be carried in a hand: the same geometry and materials as the shelf ones, one instance. */
+  makeHeld(key: string): { group: THREE.Group; height: number; dispose(): void } | null {
+    const s = this.slots[key];
+    if (!s) return null;
+    const group = new THREE.Group();
+    const it = this.items.find((i) => i.key === key);
+    const fake: Item = { idx: -1, key, name: "held", x: 0, y: 0, z: 0, rot: 0, scale: it?.scale ?? 1, light: [0.62, 0.47, 0.3], h: it?.h ?? 0.14, r: it?.r ?? 0.03 };
+    const mine: Slot[] = [];
+    for (const sl of s.near) {
+      const h = new Slot(sl.mesh.geometry, sl.mesh.material as THREE.Material, 1);
+      h.begin(); h.push(fake, false); h.end();
+      h.mesh.renderOrder = sl.mesh.renderOrder;
+      group.add(h.mesh); mine.push(h);
+    }
+    return { group, height: fake.h, dispose: () => { for (const h of mine) h.mesh.geometry.dispose(); } };
+  }
+
   setHover(idx: number) { if (idx !== this.hovered) { this.hovered = idx; this.lastKey = ""; } }
   dispose() { this.group.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).geometry.dispose(); }); }
 }

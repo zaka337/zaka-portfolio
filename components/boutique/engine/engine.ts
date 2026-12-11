@@ -6,6 +6,8 @@ import { Player } from "./player";
 import { Inspector } from "./inspector";
 import { buildWorld, type World } from "./world";
 import type { EngineEvents, Focus, Manifest } from "./types";
+import type { Salesman } from "./salesman";
+import type { Owner } from "./owner";
 
 /* The loop that ties the page together: it builds the world, walks the visitor round it, finds what they are looking at, draws the reflection and the
    scene, and watches the frame rate so a slower machine gets a lighter picture instead of a stutter. */
@@ -43,11 +45,13 @@ export interface Engine {
   bench(n?: number): { median: number; mean: number; p90: number; w: number; h: number };
   teleport(id: PlaceId): void;
   /** For testing: the pieces of the running engine. */
-  debug: { scene: THREE.Scene; renderer: THREE.WebGLRenderer; camera: THREE.PerspectiveCamera; mirror: Mirror; world: World };
+  debug: { scene: THREE.Scene; renderer: THREE.WebGLRenderer; camera: THREE.PerspectiveCamera; mirror: Mirror; world: World; salesman: Salesman | null };
   /** Turns the sound on (making it the first time, which needs a click) or off. */
   setSound(on: boolean): boolean;
   setQuality(t: "auto" | 0 | 1 | 2 | 3): void;
   audio: Audio | null;
+  /** The owner behind the counter (null on lite devices, or while he is still loading). */
+  owner: Owner | null;
   player: Player;
   pose(): { x: number; z: number; yaw: number };
   info(): Record<string, unknown>;
@@ -75,6 +79,9 @@ export async function createEngine(canvas: HTMLCanvasElement, man: Manifest, ev:
   let audio: Audio | null = null;
   let inspector: Inspector | null = null;
   let inspecting = false;
+  let salesman: Salesman | null = null;
+  let owner: Owner | null = null;
+  let disposed = false;
   let inspectToken = 0;                       // a newer open or a close cancels one that is still loading
   const inset = { l: 0, b: 0 };
 
@@ -95,6 +102,7 @@ export async function createEngine(canvas: HTMLCanvasElement, man: Manifest, ev:
     const t = TIERS[tier];
     mirror.on = t.mirror > 0 && floatOk;
     mirror.scale = t.mirror || 0.4;
+    if (owner) owner.level = tier >= 2 ? 1 : 0;
     world.shared.reflectOn.value = mirror.on ? 1 : 0;
     resize();
     ev.onQuality?.({ tier, pixelRatio: renderer.getPixelRatio(), reflection: mirror.on, fps });
@@ -127,6 +135,7 @@ export async function createEngine(canvas: HTMLCanvasElement, man: Manifest, ev:
     if (focus.kind === "bottle" && focus.key) ev.onInspect?.(focus.key);
     else if (focus.kind === "station") ev.onStation?.();
     else if (focus.kind === "checkout") ev.onCheckout?.();
+    else if (focus.kind === "owner") ev.onOwner?.();
   };
   player.onTap = interact;
   player.onKey = (k) => { if (k === "e" || k === "enter") interact(); };
@@ -184,12 +193,15 @@ export async function createEngine(canvas: HTMLCanvasElement, man: Manifest, ev:
     if (s.stepped && started) audio?.step(surfaceAt(player.pos.x, player.pos.z), s.speed > 2.6);
     audio?.setZone(player.pos.z < 0.2 ? 1 : 0, dt);
 
+    if (owner) owner.update(dt, camera); else salesman?.update(dt, camera);
+
     // what is the visitor looking at?
     if (player.enabled) {
       camera.getWorldDirection(dir);
       const hit = world.field.pick(camera.position, dir, 3.1);
       let f: Focus | null = null, idx = -1;
       if (hit) { f = { kind: "bottle", key: hit.item.key, label: hit.item.key }; idx = hit.item.idx; }
+      else if (owner && owner.canTalk(player.pos.x, player.pos.z, dir.x, dir.z)) { f = { kind: "owner", label: "Talk to the Store Owner" }; }
       else {
         for (const h of HOTSPOTS) {
           const dx = h.x - player.pos.x, dz = h.z - player.pos.z, dist = Math.hypot(dx, dz);
@@ -230,6 +242,20 @@ export async function createEngine(canvas: HTMLCanvasElement, man: Manifest, ev:
   try { await renderer.compileAsync(world.scene, camera); } catch { /* compiled on first draw instead */ }
   ev.onProgress?.(1, "Ready");
   renderer.render(world.scene, camera);
+
+  // the owner behind the counter: loaded after the shop is up, and not at all on the lite mode (phones, touch screens, narrow windows, in-app browsers, no graphics card)
+  if (lite && new URLSearchParams(location.search).get("owner") !== "1") console.info("[boutique] lite mode: the owner is not loaded (add ?owner=1 to the address to load him anyway)");
+  const ownerQ = new URLSearchParams(location.search).get("owner");      // ?owner=0 hides him, ?owner=1 shows him even on the lite mode
+  if (ownerQ !== "0" && (!lite || ownerQ === "1")) {
+    Promise.all([import("./salesman"), import("./owner")]).then(async ([{ loadSalesman }, { Owner: OwnerCls }]) => {
+      const s = await loadSalesman(world.scene, world.envTexture);
+      if (disposed) { s.dispose(); return; }
+      salesman = s;
+      owner = new OwnerCls(s, world.field, world.scene, { say: (t) => ev.onOwnerSay?.(t) });
+      owner.level = tier >= 2 ? 1 : 0;
+      try { await renderer.compileAsync(world.scene, camera); } catch { /* compiled on first draw */ }
+    }).catch((err) => { console.warn("[boutique] the owner could not load; the shop works without him", err); });
+  }
 
   const onVis = () => { if (document.hidden) renderer.setAnimationLoop(null); else if (started) { last = performance.now(); renderer.setAnimationLoop(tick); } };
   document.addEventListener("visibilitychange", onVis);
@@ -310,8 +336,9 @@ export async function createEngine(canvas: HTMLCanvasElement, man: Manifest, ev:
       if (t === "auto") { auto = true; return; }
       auto = false; tier = t; dprScale = 1; applyTier();
     },
-    debug: { scene: world.scene, renderer, camera, mirror, world },
+    debug: { scene: world.scene, renderer, camera, mirror, world, get salesman() { return salesman; } },
     get audio() { return audio; },
+    get owner() { return owner; },
     player,
     pose: () => ({ x: player.pos.x, z: player.pos.z, yaw: player.yaw }),
     info: () => ({
@@ -319,6 +346,7 @@ export async function createEngine(canvas: HTMLCanvasElement, man: Manifest, ev:
       textures: renderer.info.memory.textures, geometries: renderer.info.memory.geometries, programs: renderer.info.programs?.length, world: world.stats, areas: AREAS.length,
     }),
     dispose() {
+      disposed = true; owner?.dispose(); salesman?.dispose();
       renderer.setAnimationLoop(null);
       ro.disconnect();
       document.removeEventListener("visibilitychange", onVis);

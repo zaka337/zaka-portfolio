@@ -111,6 +111,14 @@ By hand in a real browser (the preview pane, Chrome on an Intel Iris Xe laptop),
 
 **Not tested**: a real phone or tablet, Safari, Firefox, a screen reader, a long session (memory), a game controller, the ear-quality of the sound. Say so if anyone asks.
 
+## The owner behind the counter
+
+The owner is the Avaturn model from the home page (public/Avatar.glb, full body), standing behind the checkout (SALESMAN in engine/layout.ts). Not loaded on the lite mode (add ?owner=1 to force it, ?owner=0 to hide him).
+
+- engine/salesman.ts loads and places him; engine/rig.ts poses bones by direction and a two-bone arm solver; engine/idle.ts is the body language (breathing, one idle action at a time, gaze with limits, arm commands, fingers, blinks via components/face/life.ts); engine/owner.ts is the behaviour (notice, greet once per visit, follow, gestures, the bottle he presents); engine/voice.ts is the browser voice (off until the visitor turns it on).
+- lib/boutique-owner.ts is the dialogue: scripted, catalogue-only, no AI, no network. It returns lines and plain actions. components/boutique/owner-panel.tsx is the panel. Test the dialogue with node --experimental-strip-types scripts/check-owner.mjs.
+- Known limits: no lip sync (the model has no jaw or mouth shapes), painted eyes (the head does the looking), a T-shirt and cap (what the Avaturn export gave), the presented bottle appears on the counter rather than coming off the shelf, no stock or sales data so he says so.
+
 ## Limits (be honest about these)
 
 - The light is **baked**: if a visitor opens a door or moves a bottle, the shadows do not change. Only the doors, the reflections and the bottle you hold change as you play.
