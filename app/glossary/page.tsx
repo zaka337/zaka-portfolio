@@ -29,12 +29,12 @@ const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateStrin
 
 const FAQ = [
   {
-    q: "Why only six terms?",
+    q: "Why so few terms?",
     a: "Because a term is only here when this site has something of its own to show for it: one of the six bugs in the [QA challenge](/qa-challenge), the visual check in the [Zong Health Scanner](/projects/zong-health-scanner), or the repeated runs of [llmcheck](/tools/llmcheck). A longer list of definitions copied from elsewhere would help nobody.",
   },
   {
     q: "Can I try these ideas on a real example?",
-    a: "Yes. The [QA challenge](/qa-challenge) hides six bugs in a made-up checkout. Four of the terms here are about those bugs, and after you find each one the page shows the Playwright check that would catch it.",
+    a: "Yes. The [QA challenge](/qa-challenge) hides six bugs in a made-up checkout. Six of the terms here are about those bugs, and after you find each one the page shows the Playwright check that would catch it.",
   },
 ];
 
