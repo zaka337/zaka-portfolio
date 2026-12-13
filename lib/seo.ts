@@ -24,7 +24,7 @@ export function personNode() {
     name: SITE_NAME,
     /* "zakaullahwaheed" is the name as one word, the way it is written in the address and the handle, so a search for it
        finds the same person as the three-word name (owner's wish, 2026-12-04). */
-    alternateName: ["Zaka Waheed", "Zaka", "zakaullahwaheed"],
+    alternateName: ["Zaka Waheed", "Zakaullah Waheed", "Zaka", "zakaullahwaheed"],
     url: SITE_URL,
     image: { "@type": "ImageObject", url: `${SITE_URL}/opengraph-image`, width: 1200, height: 630 },
     sameAs: [SOCIAL.github, SOCIAL.linkedin, SOCIAL.instagram],
