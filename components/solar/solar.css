@@ -100,3 +100,7 @@
 .sl-more p { max-width: 75ch; font-size: 15px; line-height: 1.65; color: rgba(238, 240, 255, 0.82); margin: 0 0 14px; }
 .sl-more a { color: #9fd0ff; }
 .sl-guides ol { padding: 0 0 0 20px; margin: 0 0 16px; display: grid; gap: 6px; max-width: 75ch; font-size: 15px; line-height: 1.5; }
+
+.sl-ai { margin: 0 0 12px; }
+.sl-ai .sl-btn { font-size: 10px; padding: 8px 12px; }
+.sl-ai-t { margin: 0 0 6px; white-space: pre-line; font-size: 13px; line-height: 1.55; color: #eef0ff; padding: 10px 12px; border-left: 3px solid #9fd0ff; background: rgba(159, 208, 255, 0.07); }

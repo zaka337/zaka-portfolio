@@ -79,6 +79,8 @@ export default function SiteSolar({ children }: { children?: React.ReactNode }) 
   const [error, setError] = useState("");
   const [url, setUrl] = useState("");
   const [copied, setCopied] = useState(false);
+  const [aiOn, setAiOn] = useState(false);
+  const [ai, setAi] = useState<Record<string, { state: "busy" | "done" | "error"; text: string }>>({});
   const abortRef = useRef<AbortController | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   useScrollUnlock();
@@ -442,6 +444,7 @@ export default function SiteSolar({ children }: { children?: React.ReactNode }) 
     try {
       const q = new URLSearchParams(window.location.search).get("url");
       if (q) setUrl(q.slice(0, 300));
+      fetch("/api/site-explain").then((r) => r.json()).then((j) => setAiOn(j?.enabled === true)).catch(() => {});
       if (window.location.search.includes("hud")) host.current?.setAttribute("data-hud", "");
     } catch { /* an empty box is fine */ }
     return () => abortRef.current?.abort();
@@ -455,7 +458,7 @@ export default function SiteSolar({ children }: { children?: React.ReactNode }) 
     abortRef.current = ctl;
     let timedOut = false;
     const timer = window.setTimeout(() => { timedOut = true; ctl.abort(); }, 28000);
-    setPhase("running"); setError(""); setCopied(false);
+    setPhase("running"); setError(""); setCopied(false); setAi({});
     api.current?.setScanning(true);
     try {
       const res = await fetch("/api/site-check", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ url: value }), signal: ctl.signal });
@@ -481,6 +484,18 @@ export default function SiteSolar({ children }: { children?: React.ReactNode }) 
       api.current?.setScanning(false);
     }
   }, []);
+
+  const explain = async (id: Def["id"]) => {
+    const items = resultsOf(id).filter((r) => r.status === "warn" || r.status === "fail").map((r) => ({ id: r.id, status: r.status }));
+    setAi((a) => ({ ...a, [id]: { state: "busy", text: "" } }));
+    try {
+      const res = await fetch("/api/site-explain", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ category: id, items }) });
+      const j = await res.json().catch(() => null);
+      setAi((a) => ({ ...a, [id]: res.ok && j?.ok ? { state: "done", text: String(j.text) } : { state: "error", text: typeof j?.message === "string" ? j.message : "The explanation could not be made right now." } }));
+    } catch {
+      setAi((a) => ({ ...a, [id]: { state: "error", text: "Could not reach the explanation service." } }));
+    }
+  };
 
   const copySummary = async () => {
     if (!report) return;
@@ -560,6 +575,14 @@ export default function SiteSolar({ children }: { children?: React.ReactNode }) 
               <ul>{d.checks.map((c) => <li key={c}>{c}</li>)}</ul>
               <p className="sl-note">These are the real checks. Scan a website to see how this planet looks for it.</p>
             </>
+          )}
+          {scanned && aiOn && level(sel) > 0.25 && (
+            <div className="sl-ai">
+              {!ai[d.id] || ai[d.id].state === "error" ? <button type="button" className="sl-btn" onClick={() => void explain(d.id)}>Explain this in plain words (AI)</button> : null}
+              {ai[d.id]?.state === "busy" && <p className="sl-note">Writing...</p>}
+              {ai[d.id]?.state === "error" && <p className="sl-note">{ai[d.id].text}</p>}
+              {ai[d.id]?.state === "done" && <><p className="sl-ai-t">{ai[d.id].text}</p><p className="sl-note">Written by an AI from the findings above, so it can be wrong. The list is the source of truth.</p></>}
+            </div>
           )}
           {scanned && level(sel) > 0.25 && <p className="sl-note"><Link href="/services/website-health-audit" prefetch={false}>Want these fixed? See the written audit</Link></p>}
         </aside>
