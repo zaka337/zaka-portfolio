@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { ROLES, roleName } from "@/lib/roles";
 import { play, soundOn } from "@/lib/sound";
 import "./roletype.css";
@@ -11,7 +12,8 @@ import "./roletype.css";
      board, a gravity drop, an explosion that reassembles, a scramble that decodes, and a 3D drum;
    - on a computer, the letters near the cursor stretch and lift like elastic (a fisheye for type),
      the far ones dim, and the change comes faster while it is hovered;
-   - a click or a tap blows the letters out from where you touched and rebuilds them as the next role;
+   - a click or a tap blows the letters out from where you touched, then opens the website solar system
+     (/tools/site-solar, the free health check as a 3D scene);
    - the block is a real button, so the keyboard can do it too (Enter or Space).
 
    With Reduce Motion or calm mode nothing moves by itself: the role changes instantly when pressed.
@@ -49,6 +51,8 @@ export default function RoleType() {
   const [run, setRun] = useState<Run | null>(null);
   const [tick, setTick] = useState(0);        // the decode effect's clock
   const btn = useRef<HTMLButtonElement>(null);
+  const router = useRouter();
+  const leaving = useRef(false);
   const press = useRef<(at: { x: number; y: number } | null) => void>(() => {});
 
   /* All of the timing and the cursor physics live here, outside React's render. */
@@ -245,6 +249,10 @@ export default function RoleType() {
       const r = btn.current.getBoundingClientRect();
       press.current({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
     } else press.current({ x: e.clientX, y: e.clientY });
+    // The press is a door: the letters burst, then the website solar system (/tools/site-solar) opens
+    if (leaving.current) return;
+    leaving.current = true;
+    window.setTimeout(() => { router.push("/tools/site-solar"); leaving.current = false; }, calmNow() ? 0 : 750);
   };
 
   /* ── Drawing ── */
@@ -298,7 +306,7 @@ export default function RoleType() {
           className={`rt${run ? " is-running" : ""}`}
           data-fx={run?.fx ?? "idle"}
           data-burst={run?.burst ? "1" : "0"}
-          aria-label={`${roleName(role)}. Press for another of my roles.`}
+          aria-label={`${roleName(role)}. Press to check your website as a 3D solar system.`}
           style={run ? ({ ["--k" as string]: run.k } as React.CSSProperties) : undefined}
           onClick={onClick}
         >
@@ -310,7 +318,7 @@ export default function RoleType() {
           ))}
         </button>
       </div>
-      <p className="nav-hint">PRESS FOR ANOTHER</p>
+      <p className="nav-hint">CHECK YOUR WEBSITE IN 3D</p>
     </div>
   );
 }
