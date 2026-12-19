@@ -24,7 +24,7 @@ type Line = { kind: "in" | "out" | "dim" | "err"; text: string; href?: string };
 
 const COMMANDS = [
   "help", "whoami", "ls", "cat", "cd", "open", "neofetch", "theme", "sudo", "rm", "clear",
-  "exit", "ping", "date", "echo", "pwd", "history", "snake", "git", "hello", "xray", "talk", "say", "camera", "secrets", "lamp", "tour", "sound", "print", "bugs", "fit", "meet", "estimate", "qa", "tldr", "search", "doodle", "race", "dissolve", "boom", "look", "boop", "squish", "install", "tools", "rebuild", "portrait", "tesseract", "boutique", "privacy",
+  "exit", "ping", "date", "echo", "pwd", "history", "snake", "git", "hello", "xray", "talk", "say", "camera", "secrets", "lamp", "tour", "sound", "print", "bugs", "fit", "meet", "estimate", "qa", "tldr", "search", "doodle", "race", "dissolve", "boom", "look", "boop", "squish", "install", "tools", "rebuild", "portrait", "solar", "tesseract", "boutique", "privacy",
 ];
 
 const WHERE: Record<string, { label: string; to: string; external?: boolean }> = {
@@ -49,6 +49,7 @@ const WHERE: Record<string, { label: string; to: string; external?: boolean }> =
   guides: { label: "the website health check guides", to: "/guides" },
   glossary: { label: "the QA glossary", to: "/glossary" },
   race: { label: "MINI MAYHEM", to: "/mini-mayhem" },
+  solar: { label: "the website health check as a 3D solar system", to: "/tools/site-solar" },
   tesseract: { label: "the projects in 4D (a prototype)", to: "/labs/tesseract" },
   boutique: { label: "the perfume boutique (a 3D demo shop)", to: "/labs/boutique" },
   privacy: { label: "the privacy page", to: "/privacy" },
@@ -56,7 +57,7 @@ const WHERE: Record<string, { label: string; to: string; external?: boolean }> =
 };
 
 /* Other words people type for the same place: `open lab` and `open 4d` go to the tesseract */
-const ALIAS: Record<string, string> = { "4d": "tesseract", lab: "tesseract", labs: "tesseract", shop: "boutique", perfume: "boutique", store: "boutique" };
+const ALIAS: Record<string, string> = { planets: "solar", "4d": "tesseract", lab: "tesseract", labs: "tesseract", shop: "boutique", perfume: "boutique", store: "boutique" };
 
 const sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
@@ -363,6 +364,9 @@ export default function Terminal() {
     } else if (c === "tools") {
       out("the free tools, the services and the rest, in one place...");
       setTimeout(() => go("/tools"), 250);
+    } else if (c === "solar" || c === "planets") {
+      out("your website as a 3D solar system: type an address and a satellite scans it.");
+      setTimeout(() => go("/tools/site-solar"), 300);
     } else if (c === "tesseract" || c === "4d" || c === "lab" || c === "labs") {
       out("the projects as the eight cells of a four-dimensional cube. drag to turn it.");
       setTimeout(() => go("/labs/tesseract"), 300);

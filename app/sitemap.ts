@@ -36,6 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page("/services", "monthly", 0.8),
     ...SERVICE_PAGES.map((s) => page(`/services/${s.slug}`, "monthly", 0.7)),
     page("/tools/site-check", "monthly", 0.7),
+    page("/tools/site-solar", "monthly", 0.6),
     page("/guides", "monthly", 0.7),
     ...GUIDES.map((g) => page(`/guides/${g.slug}`, "monthly", 0.6)),
     page("/tools/llmcheck", "monthly", 0.7),

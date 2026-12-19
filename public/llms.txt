@@ -21,6 +21,7 @@ This is his portfolio site: a 3D interactive site with a live avatar, case studi
 
 ## Free tools
 - [Tools and services](https://zakaullahwaheed.com/tools): everything on the site that a visitor can use, in one place.
+- [Website solar system](https://zakaullahwaheed.com/tools/site-solar): the same health check as a live 3D solar system. Type an address, a scanner satellite checks it, and each planet shows one group of checks with a storm for every problem. Free, nothing stored.
 - [Website health check](https://zakaullahwaheed.com/tools/site-check): paste a web address and get a score and a fix for 36 checks of security headers, SEO, performance, accessibility and broken links. Free, nothing stored.
 - [llmcheck](https://zakaullahwaheed.com/tools/llmcheck): an open-source test runner for AI features: YAML test cases, repeated runs that catch flaky answers, a pass rate, JUnit reports. Works with any OpenAI-compatible endpoint.
 

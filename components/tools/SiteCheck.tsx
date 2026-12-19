@@ -180,7 +180,7 @@ export default function SiteCheck({ children }: { children?: React.ReactNode }) 
       {children}
 
       <footer className="sc-foot">
-        <p>Want someone to fix what it finds? <Link href="/services#audit">See how I can help</Link>{', or '}<Link href="/contact-me">send a project brief</Link>{'.'} More free tools: <Link href="/tools">all tools</Link>{'.'}</p>
+        <p>Want someone to fix what it finds? <Link href="/services#audit">See how I can help</Link>{', or '}<Link href="/contact-me">send a project brief</Link>{'.'} See the same check as a <Link href="/tools/site-solar">3D solar system</Link>{'.'} More free tools: <Link href="/tools">all tools</Link>{'.'}</p>
       </footer>
     </main>
   );

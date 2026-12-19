@@ -14,6 +14,7 @@ export const PAGE_DATES: Record<string, string> = {
   "/tools": "2026-12-11",
   "/services": "2026-12-04",
   "/tools/site-check": "2026-12-05",
+  "/tools/site-solar": "2026-12-19",
   "/tools/llmcheck": "2026-12-04",
   "/contact-me": "2026-12-07",
   "/mini-mayhem": "2026-12-07",

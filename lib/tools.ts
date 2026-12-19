@@ -33,6 +33,7 @@ export const HUB: HubGroup[] = [
     lead: "Use them now. Nothing to install, no account, nothing stored.",
     items: [
       { id: "site-check", title: "Website health check", blurb: "Paste an address and get a score and a fix for 36 checks of security, SEO, speed, accessibility and links.", href: "/tools/site-check", tags: ["FREE", "ABOUT 10 SECONDS"] },
+      { id: "site-solar", title: "Website solar system", blurb: "The same health check as a live 3D solar system: type an address, watch a scanner satellite check it, and see a storm on every planet that has a problem.", href: "/tools/site-solar", tags: ["FREE", "3D", "ABOUT 10 SECONDS"] },
       { id: "fit", title: "Job-fit check", blurb: "Paste a job description and see how my skills match it, and where they do not.", href: "/hire#fit", tags: ["FREE", "RUNS IN YOUR BROWSER"] },
       { id: "call", title: "Find a call time", blurb: "See the hours we are both working in your own time zone, and send a call request.", href: "/hire#call", tags: ["FREE"] },
       { id: "estimate", title: "Project estimate", blurb: "Say what you need and how big it is, and get a rough timeline.", href: "/hire#estimate", tags: ["FREE", "TIMELINE, NOT A PRICE"] },

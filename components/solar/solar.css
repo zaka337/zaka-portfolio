@@ -1,0 +1,102 @@
+/* The website solar system (components/solar/SiteSolar.tsx, /tools/site-solar). Every rule starts with .sl. Always dark: it is a view of space. */
+
+.sl-root { position: relative; width: 100%; height: 100dvh; min-height: 540px; overflow: hidden; background: #02030a; color: #eef0ff; user-select: none; -webkit-user-select: none; }
+.sl-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; pointer-events: auto; cursor: grab; } /* the site's global `canvas { pointer-events: none }` is for the 3D head: this one must take drags */
+.sl-canvas:active { cursor: grabbing; }
+
+.sl-top { position: absolute; z-index: 4; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; gap: 12px; padding: 16px clamp(16px, 3vw, 36px); pointer-events: none; }
+.sl-top > * { pointer-events: auto; }
+.sl-back, .sl-tag { font: 700 11px/1.3 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.1em; text-transform: uppercase; color: #eef0ff; text-decoration: none; }
+.sl-back:hover { text-decoration: underline; }
+.sl-tag { color: #ffd36b; text-align: right; }
+
+.sl-title { position: absolute; z-index: 3; left: clamp(16px, 3vw, 36px); top: 72px; max-width: min(34ch, 40vw); pointer-events: none; }
+.sl-eyebrow { margin: 0 0 8px; font: 700 11px/1.3 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.14em; color: rgba(238, 240, 255, 0.55); }
+.sl-title h1 { margin: 0 0 10px; font-size: clamp(32px, 4.4vw, 64px); line-height: 0.92; font-weight: 900; letter-spacing: -0.04em; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.8); }
+.sl-lede { margin: 0 0 14px; font-size: clamp(12px, 1vw, 15px); line-height: 1.5; color: rgba(238, 240, 255, 0.78); text-shadow: 0 1px 12px rgba(0, 0, 0, 0.9); }
+.sl-nogl { margin: 12px 0 0; font-weight: 700; color: #ff9b6e; }
+.sl-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; pointer-events: auto; }
+.sl-list button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 12px; border: 1px solid rgba(238, 240, 255, 0.3); border-radius: 999px; background: rgba(2, 3, 10, 0.6); color: #eef0ff; font: 700 11px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; text-align: left; }
+.sl-list button span { margin-left: auto; opacity: 0.55; }
+.sl-list button:hover, .sl-list button[aria-current="true"] { background: #eef0ff; color: #02030a; border-color: #eef0ff; }
+.sl-dot { width: 8px; height: 8px; border-radius: 50%; background: #7ddfa8; flex: none; }
+.sl-dot[data-s="mid"] { background: #ffd36b; }
+.sl-dot[data-s="bad"] { background: #ff6a4a; }
+
+.sl-label { position: absolute; z-index: 2; left: 0; top: 0; margin: 0; padding: 3px 9px; border: 1px solid rgba(238, 240, 255, 0.35); border-radius: 999px; background: rgba(2, 3, 10, 0.55); color: #eef0ff; font: 700 10px/1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; cursor: pointer; will-change: transform; transition: opacity 0.2s; }
+.sl-label:hover, .sl-label[data-on] { background: #eef0ff; color: #02030a; }
+.sl-sat { pointer-events: none; cursor: default; color: #5ff0ff; border-color: rgba(95, 240, 255, 0.5); }
+
+.sl-hud { display: none; position: absolute; z-index: 3; left: clamp(16px, 3vw, 36px); bottom: clamp(14px, 3vh, 28px); pointer-events: none; }
+.sl-root[data-hud] .sl-hud { display: block; }
+.sl-hud span { font: 700 10px/1.3 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.12em; color: #7ddfa8; }
+
+.sl-panel { position: absolute; z-index: 3; right: clamp(72px, 6vw, 96px); top: 72px; width: min(330px, calc(100% - 32px)); max-height: calc(100dvh - 180px); overflow: auto; padding: 18px 20px; border: 1px solid rgba(238, 240, 255, 0.3); border-radius: 16px; background: rgba(2, 3, 10, 0.78); backdrop-filter: blur(6px); }
+.sl-panel h2 { margin: 0 0 4px; font-size: 30px; line-height: 1; font-weight: 900; letter-spacing: -0.03em; }
+.sl-status { margin: 0 0 10px; font: 700 11px/1.3 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.12em; text-transform: uppercase; color: #7ddfa8; }
+.sl-status[data-s="mid"] { color: #ffd36b; }
+.sl-status[data-s="bad"] { color: #ff6a4a; }
+.sl-blurb { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: rgba(238, 240, 255, 0.82); }
+.sl-panel ul { margin: 0 0 12px; padding: 0 0 0 18px; font-size: 13px; line-height: 1.6; color: rgba(238, 240, 255, 0.9); }
+.sl-note { margin: 0; font-size: 11px; line-height: 1.5; color: rgba(238, 240, 255, 0.5); }
+
+.sl-controls { position: absolute; z-index: 4; left: 50%; bottom: clamp(14px, 3vh, 28px); transform: translateX(-50%); display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: max-content; max-width: calc(100% - 32px); }
+.sl-btn { font: 700 11px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.08em; text-transform: uppercase; padding: 10px 14px; border: 1px solid #eef0ff; border-radius: 999px; background: rgba(2, 3, 10, 0.78); color: #eef0ff; cursor: pointer; }
+.sl-btn:hover, .sl-btn[aria-pressed="true"] { background: #eef0ff; color: #02030a; }
+.sl-btn:focus-visible, .sl-back:focus-visible, .sl-list button:focus-visible, .sl-label:focus-visible { outline: 2px solid #eef0ff; outline-offset: 3px; }
+
+@media (max-width: 860px) {
+  .sl-title { max-width: calc(100% - 32px); top: 56px; }
+  .sl-lede { display: none; }
+  .sl-title h1 { font-size: 26px; margin-bottom: 8px; }
+  .sl-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sl-panel { right: 16px; left: 16px; width: auto; top: auto; bottom: 70px; max-height: 38dvh; }
+}
+
+.sl-dot[data-s="idle"] { background: rgba(238, 240, 255, 0.35); }
+.sl-status[data-s="idle"] { color: rgba(238, 240, 255, 0.6); }
+
+.sl-vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.sl-form { margin: 0 0 8px; pointer-events: auto; user-select: auto; -webkit-user-select: auto; }
+.sl-row { display: flex; gap: 6px; }
+.sl-input { flex: 1; min-width: 0; padding: 10px 14px; border: 1px solid rgba(238, 240, 255, 0.45); border-radius: 999px; background: rgba(2, 3, 10, 0.7); color: #eef0ff; font: 600 15px/1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace; user-select: text; -webkit-user-select: text; }
+.sl-input::placeholder { color: rgba(238, 240, 255, 0.4); }
+.sl-input:focus-visible, .sl-go:focus-visible, .sl-eg button:focus-visible { outline: 2px solid #eef0ff; outline-offset: 2px; }
+.sl-go { padding: 10px 18px; border: 0; border-radius: 999px; background: #eef0ff; color: #02030a; font: 800 12px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; }
+.sl-go:disabled { opacity: 0.6; cursor: progress; }
+.sl-eg { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.sl-eg span { font: 700 10px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.12em; color: rgba(238, 240, 255, 0.5); }
+.sl-eg button { padding: 4px 10px; border: 1px solid rgba(238, 240, 255, 0.3); border-radius: 999px; background: rgba(2, 3, 10, 0.55); color: #eef0ff; font: 600 11px/1.2 ui-monospace, "SF Mono", Menlo, Consolas, monospace; cursor: pointer; }
+.sl-eg button:hover { background: #eef0ff; color: #02030a; }
+.sl-live { min-height: 1.4em; margin: 0 0 10px; font: 700 11px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.06em; color: #ffd36b; text-shadow: 0 1px 10px rgba(0, 0, 0, 0.9); }
+
+.sl-results { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 10px; }
+.sl-results li { font-size: 13px; line-height: 1.4; padding-left: 10px; border-left: 3px solid #7ddfa8; }
+.sl-results li[data-s="warn"] { border-color: #ffd36b; }
+.sl-results li[data-s="fail"] { border-color: #ff6a4a; }
+.sl-results li[data-s="skip"] { border-color: rgba(238, 240, 255, 0.3); }
+.sl-results li b, .sl-plain li b { font: 800 10px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.1em; margin-right: 4px; }
+.sl-results li span { display: block; color: rgba(238, 240, 255, 0.72); font-size: 12px; }
+.sl-results li .sl-fix { color: #ffe3a0; }
+.sl-results li a, .sl-note a, .sl-plain a:not(.sl-btn) { color: #9fd0ff; }
+.sl-panel { pointer-events: auto; user-select: text; -webkit-user-select: text; }
+
+.sl-plain { position: relative; background: #02030a; color: #eef0ff; padding: 56px clamp(16px, 5vw, 72px) 160px; border-top: 1px solid rgba(238, 240, 255, 0.15); }
+.sl-plain h2 { margin: 0 0 8px; font-size: clamp(22px, 3vw, 34px); line-height: 1.1; font-weight: 900; letter-spacing: -0.02em; }
+.sl-sum { margin: 0 0 16px; color: rgba(238, 240, 255, 0.75); font-size: 14px; line-height: 1.5; }
+.sl-plain-act { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+.sl-plain-act .sl-btn { text-decoration: none; display: inline-block; }
+.sl-plain-cat h3 { margin: 22px 0 8px; font-size: 18px; font-weight: 800; }
+.sl-plain-cat h3 span { font: 700 11px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: 0.1em; color: rgba(238, 240, 255, 0.55); margin-left: 8px; }
+.sl-plain ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; max-width: 80ch; }
+.sl-plain li { font-size: 14px; line-height: 1.5; padding-left: 10px; border-left: 3px solid #7ddfa8; color: rgba(238, 240, 255, 0.88); }
+.sl-plain li[data-s="warn"] { border-color: #ffd36b; }
+.sl-plain li[data-s="fail"] { border-color: #ff6a4a; }
+.sl-plain li[data-s="skip"] { border-color: rgba(238, 240, 255, 0.3); }
+
+.sl-more { background: #02030a; color: #eef0ff; padding: 48px clamp(16px, 5vw, 72px) 24px; border-top: 1px solid rgba(238, 240, 255, 0.15); }
+.sl-more:last-of-type { padding-bottom: 160px; }
+.sl-more h2 { margin: 0 0 12px; font-size: clamp(22px, 3vw, 34px); line-height: 1.1; font-weight: 900; letter-spacing: -0.02em; }
+.sl-more p { max-width: 75ch; font-size: 15px; line-height: 1.65; color: rgba(238, 240, 255, 0.82); margin: 0 0 14px; }
+.sl-more a { color: #9fd0ff; }
+.sl-guides ol { padding: 0 0 0 20px; margin: 0 0 16px; display: grid; gap: 6px; max-width: 75ch; font-size: 15px; line-height: 1.5; }
