@@ -8,9 +8,53 @@ import { breadcrumbNode, personRef } from "@/lib/seo";
 import { SITE_URL, SITE_NAME } from "@/lib/site";
 import ScrollUnlock from "@/components/ScrollUnlock";
 import LiveProof from "@/components/LiveProof";
+import RelatedReading, { type Related } from "@/components/kb/RelatedReading";
 import "./case.css";
 
 export const dynamicParams = false;
+
+/* The explainer pages that say more about the same work (guides, glossary, services). Each one is a page this project
+   really shows the thinking for: the QA challenge for the bug terms, the Zong scanner for the health-check guides. */
+const RELATED: Record<string, Related[]> = {
+  "qa-with-zaka": [
+    { kind: "service", slug: "playwright-test-automation" },
+    { kind: "service", slug: "ai-feature-quality-testing" },
+    { kind: "term", slug: "regression-testing" },
+    { kind: "term", slug: "boundary-value-analysis" },
+    { kind: "term", slug: "flaky-test" },
+  ],
+  "zong-health-scanner": [
+    { kind: "service", slug: "website-health-audit" },
+    { kind: "service", slug: "playwright-test-automation" },
+    { kind: "term", slug: "visual-regression-testing" },
+    { kind: "guide", slug: "security-headers-and-cookie-flags" },
+    { kind: "guide", slug: "what-counts-as-a-broken-link" },
+  ],
+  "momcare-ai": [
+    { kind: "service", slug: "ai-feature-quality-testing" },
+    { kind: "term", slug: "regression-testing" },
+    { kind: "term", slug: "boundary-value-analysis" },
+  ],
+  glamourhub: [
+    { kind: "service", slug: "nextjs-marketing-website" },
+    { kind: "term", slug: "double-submit-bug" },
+    { kind: "term", slug: "coupon-stacking-bug" },
+    { kind: "term", slug: "card-number-validation" },
+  ],
+  bazaarbox: [
+    { kind: "term", slug: "coupon-stacking-bug" },
+    { kind: "term", slug: "double-submit-bug" },
+    { kind: "term", slug: "off-by-one-error" },
+    { kind: "term", slug: "email-plus-sign-validation" },
+  ],
+  portfolio: [
+    { kind: "service", slug: "nextjs-marketing-website" },
+    { kind: "service", slug: "website-health-audit" },
+    { kind: "guide", slug: "page-not-indexed-robots-txt-sitemap-and-noindex" },
+    { kind: "guide", slug: "title-tag-and-meta-description-length" },
+    { kind: "guide", slug: "slow-server-response-compression-and-redirect-chains" },
+  ],
+};
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
@@ -210,6 +254,8 @@ export default async function CaseStudy({ params }: { params: Promise<{ slug: st
           <LiveProof slug={p.slug} hasSite={!!p.live} hasRepo={!!p.repo} />
         </section>
       )}
+
+      <RelatedReading title="Go deeper on this work" items={RELATED[p.slug] ?? []} />
 
       {/* Next / previous */}
       <nav className="cs-more" aria-label="More case studies">

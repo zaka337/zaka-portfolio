@@ -3,6 +3,7 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
 import ScrollUnlock from "@/components/ScrollUnlock";
+import RelatedReading from "@/components/kb/RelatedReading";
 import { CREDENTIALS, GROUPS, credentialsOf, type CredentialLink } from "@/lib/certificates";
 import { breadcrumbNode, personRef } from "@/lib/seo";
 import { SITE_NAME, SITE_URL, SOCIAL } from "@/lib/site";
@@ -121,6 +122,18 @@ export default function CertificatesPage() {
           </section>
         ))}
       </div>
+
+      <RelatedReading
+        title="What the training turned into"
+        lead="Plain explanations written from real work: test automation, the QA bugs I found, and how I check a website."
+        items={[
+          { kind: "service", slug: "playwright-test-automation" },
+          { kind: "service", slug: "ai-feature-quality-testing" },
+          { kind: "term", slug: "regression-testing" },
+          { kind: "term", slug: "flaky-test" },
+          { kind: "service", slug: "website-health-audit" },
+        ]}
+      />
 
       <section className="sv-end">
         <h2 className="sv-h2">Want to check one?</h2>

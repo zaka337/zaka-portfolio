@@ -3,6 +3,7 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
 import ScrollUnlock from "@/components/ScrollUnlock";
+import RelatedReading from "@/components/kb/RelatedReading";
 import { breadcrumbNode, personRef } from "@/lib/seo";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { HUB, HUB_COUNT } from "@/lib/tools";
@@ -104,6 +105,22 @@ export default function ToolsPage() {
           </section>
         ))}
       </div>
+
+      <RelatedReading
+        title="Plain explanations behind the tools"
+        lead="The checks, the test bugs and the work, each explained on its own page."
+        items={[
+          { kind: "guide", slug: "page-not-indexed-robots-txt-sitemap-and-noindex" },
+          { kind: "guide", slug: "security-headers-and-cookie-flags" },
+          { kind: "guide", slug: "content-security-policy-unsafe-inline-and-nonces" },
+          { kind: "guide", slug: "title-tag-and-meta-description-length" },
+          { kind: "term", slug: "regression-testing" },
+          { kind: "term", slug: "boundary-value-analysis" },
+          { kind: "term", slug: "double-submit-bug" },
+          { kind: "term", slug: "visual-regression-testing" },
+          { kind: "service", slug: "n8n-workflow-automation" },
+        ]}
+      />
 
       <section className="sv-end">
         <h2 className="sv-h2">Cannot find what you need?</h2>
