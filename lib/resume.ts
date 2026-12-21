@@ -10,7 +10,7 @@ export const RESUME_PDF = "/Zaka-Ullah-Waheed-Resume.pdf";
 
 export const resume = {
   name: "Zaka Ullah Waheed",
-  title: "Full-Stack Developer and QA Automation Engineer",
+  title: "Full-Stack, Machine Learning and Mobile Developer",
   location: "Islamabad, Pakistan",
   contact: [
     { label: "zakas2379@gmail.com", href: `mailto:${SOCIAL.email}` },
@@ -20,7 +20,7 @@ export const resume = {
   ],
 
   summary:
-    "Frontend and full-stack developer who designs, builds and ships web platforms end to end: React frontends, backend APIs, database integration and production deployment. Brings a QA mindset to everything built, with reliability baked in from the start. Currently deepening Next.js, AI-assisted development and n8n workflow automation. Open to remote work.",
+    "Full-stack developer who designs, builds and ships web platforms end to end: React frontends, backend APIs, database integration and production deployment. Also trains and serves machine learning models in Python and builds mobile apps in Flutter. Brings a QA mindset to everything built, with reliability baked in from the start. Currently deepening Next.js, AI-assisted development and n8n workflow automation. Open to remote work.",
 
   experience: [
     {
@@ -56,6 +56,24 @@ export const resume = {
       ],
     },
     {
+      name: "MomCare AI",
+      meta: "Python, FastAPI, scikit-learn, pandas",
+      link: "github.com/zaka337/momcare-ai-backend",
+      bullets: [
+        "Trained a Random Forest classifier on 17 health, lifestyle and background features to predict maternal health risk as low, mid or high.",
+        "Served it through a validated FastAPI endpoint that returns a confidence score for each class.",
+      ],
+    },
+    {
+      name: "BazaarBox",
+      meta: "Flutter, Dart, Firebase, Riverpod",
+      link: "github.com/zaka337/ECOMMERCE-PLATFORM",
+      bullets: [
+        "Cross-platform e-commerce app: product browsing, cart, checkout and order confirmation, with Firebase and Google sign-in.",
+        "Store registration and a seller dashboard in the same app.",
+      ],
+    },
+    {
       name: "sitepulse",
       meta: "TypeScript, Node.js, MCP",
       link: "github.com/zaka337/sitepulse",
@@ -72,24 +90,6 @@ export const resume = {
       bullets: [
         "Open-source test runner for AI features: write cases in YAML, run them against any OpenAI-compatible endpoint, repeat every prompt so flaky answers show up, and require a pass rate you choose.",
         "14 deterministic checks plus a judge check that asks a second model, request errors kept apart from wrong answers, and text, Markdown, JSON and JUnit reports for CI. 169 tests, with CI on Linux and Windows.",
-      ],
-    },
-    {
-      name: "MomCare AI",
-      meta: "Python, FastAPI, scikit-learn",
-      link: "github.com/zaka337/momcare-ai-backend",
-      bullets: [
-        "Trained a Random Forest classifier on 17 health, lifestyle and background features to predict maternal health risk as low, mid or high.",
-        "Served it through a validated FastAPI endpoint that returns a confidence score for each class.",
-      ],
-    },
-    {
-      name: "BazaarBox",
-      meta: "Flutter, Dart, Firebase, Riverpod",
-      link: "github.com/zaka337/ECOMMERCE-PLATFORM",
-      bullets: [
-        "Cross-platform e-commerce app: product browsing, cart, checkout and order confirmation, with Firebase and Google sign-in.",
-        "Store registration and a seller dashboard in the same app.",
       ],
     },
     {
@@ -112,10 +112,11 @@ export const resume = {
 
   skills: [
     { group: "Frontend", items: "React, Next.js, TypeScript, JavaScript, Tailwind CSS, HTML5, CSS3, Three.js" },
-    { group: "Mobile", items: "Flutter, Dart" },
+    { group: "Mobile", items: "Flutter, Dart, Firebase, Riverpod" },
+    { group: "Machine learning", items: "scikit-learn (Random Forest), pandas, NumPy, model serving with FastAPI" },
     { group: "Backend and data", items: "Python (FastAPI, Flask), Node.js, REST APIs, Supabase, Firebase, MongoDB, SQL" },
     { group: "QA and testing", items: "Playwright, Selenium WebDriver, Postman and Newman, Apache JMeter, Vitest, pytest, GitHub Actions" },
-    { group: "Automation and AI", items: "n8n workflows, AI-assisted development, MCP servers, LLM testing, scikit-learn" },
+    { group: "Automation and AI", items: "n8n workflows, AI-assisted development, MCP servers, LLM testing" },
     { group: "Tools", items: "Git and GitHub, Docker, Vercel, Netlify" },
   ],
 
