@@ -17,6 +17,7 @@ export type Reply = {
 const HEARD: Record<string, string[]> = {
   "qa-with-zaka": ["qawithzaka", "qawithzakka", "queuewithzaka", "learningplatform", "qaplatform"],
   "zong-health-scanner": ["zong", "healthscanner", "websitescanner", "healthscan"],
+  "momcare-solutions": ["momcaresolutions", "momcaresolution", "finalyearproject", "fyp", "hospitalportal"],
   "momcare-ai": ["momcare", "mumcare", "mamacare", "maternal", "momkare"],
   "glamourhub": ["glamourhub", "glamorhub", "glamorushub", "glamourhob", "glamourhubb"],
   "bazaarbox": ["bazaarbox", "bazarbox", "bizarrebox", "bazaarboks", "bazarboks"],

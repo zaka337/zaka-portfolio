@@ -7,7 +7,7 @@ import "./projects.css";
 export const metadata: Metadata = {
   title: "Projects — QA with Zaka & More",
   description:
-    "Projects by Zaka Ullah Waheed: QA with Zaka, Zong Health Scanner, MomCare AI, GlamourHub and BazaarBox. React, Next.js, Flutter, Python and Playwright.",
+    "Projects by Zaka Ullah Waheed: MomCare Solutions (final year project), QA with Zaka, Zong Health Scanner, MomCare AI, GlamourHub and BazaarBox. React, Next.js, Flutter, Python and Playwright.",
   keywords: [
     "QA with Zaka",
     "QA with Zaka platform",
@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     "automated testing Pakistan",
     "Zong health scanner",
     "MomCare AI",
+    "MomCare Solutions",
     "React projects",
     "Next.js projects",
     "Flutter apps",
@@ -46,6 +47,15 @@ const projectsJsonLd = {
     "Featured projects by Zaka Ullah Waheed, each with its own case study, including QA with Zaka — a full-stack QA automation learning platform — alongside Zong Health Scanner, MomCare AI, and more.",
   author: personRef(),
   hasPart: [
+    {
+      "@type": "SoftwareApplication",
+      name: "MomCare Solutions",
+      url: `${SITE_URL}/projects/momcare-solutions`,
+      description: "Final year project: a remote maternal health monitoring platform for hospitals, with a Next.js hospital portal and a Flutter patient app.",
+      applicationCategory: "HealthApplication",
+      operatingSystem: "Web",
+      author: personRef(),
+    },
     {
       "@type": "SoftwareApplication",
       name: QA_ZAKA.name,

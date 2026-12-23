@@ -4,8 +4,8 @@
 export const PAGE_DATES: Record<string, string> = {
   "/": "2026-12-03",
   "/about": "2026-12-20",
-  "/projects": "2026-12-11",
-  "/resume": "2026-12-22",
+  "/projects": "2026-12-24",
+  "/resume": "2026-12-24",
   "/certificates": "2026-12-20",
   "/hire": "2026-12-07",
   "/ur/hire": "2026-11-02",
@@ -23,6 +23,7 @@ export const PAGE_DATES: Record<string, string> = {
   "/privacy": "2026-12-07",
   "/guides": "2026-12-04",
   "/glossary": "2026-12-12",
+  "/projects/momcare-solutions": "2026-12-20",
   "/projects/qa-with-zaka": "2026-12-20",
   "/projects/zong-health-scanner": "2026-12-20",
   "/projects/momcare-ai": "2026-12-20",

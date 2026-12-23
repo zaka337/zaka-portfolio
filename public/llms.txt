@@ -11,6 +11,7 @@ This is his portfolio site: a 3D interactive site with a live avatar, case studi
 - [The short version](https://zakaullahwaheed.com/tldr): what he does, three projects worth opening, how to work with him, on one screen.
 
 ## Projects (each has a case study)
+- [MomCare Solutions](https://zakaullahwaheed.com/projects/momcare-solutions): his final year project at Air University, built in a team: a remote maternal health monitoring platform for hospitals. He built the hospital web portal (Next.js, React, TypeScript) and the patient mobile app (Flutter, Android and iOS, English and Urdu) and worked on the Django REST API. Live at https://momcare.solutions/. A student project, not a medical device.
 - [QA with Zaka](https://zakaullahwaheed.com/projects/qa-with-zaka): a QA automation learning platform with four courses (Python, Selenium, Playwright, Appium), a student dashboard, an admin dashboard, an AI assistant and Stripe payments. Built with React, TypeScript, Vite and Supabase. Live at https://qa-with-zaka-4pc9.vercel.app/
 - [Zong Health Scanner](https://zakaullahwaheed.com/projects/zong-health-scanner): a website health scanner built during the Zong 5G internship. It runs eight checks (visual changes, broken links, console errors, load time, SEO basics, security headers, mobile layout, accessibility) and emails one report. Python, Flask, Playwright, Docker, n8n.
 - [MomCare AI](https://zakaullahwaheed.com/projects/momcare-ai): a prototype FastAPI backend that predicts maternal health risk (low, mid or high) from a patient's vitals. Python, scikit-learn.

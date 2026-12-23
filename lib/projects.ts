@@ -39,6 +39,67 @@ const GH = "https://github.com/zaka337";
 
 export const PROJECTS: Project[] = [
   {
+    slug: "momcare-solutions",
+    title: "MomCare Solutions",
+    kind: "Final year project: hospital portal and patient app",
+    year: "2026",
+    status: "Live",
+    role: "Web portal and patient app (team project)",
+    bg: "#e9c9c3",
+    pitch: "Remote maternal health monitoring for hospitals: a web portal for clinical staff and a mobile app for the mother.",
+    points: ["Hospital portal in Next.js with views for each staff role", "Patient app in Flutter, in English and Urdu, for Android and iOS", "Django API with risk grading and timed alerts"],
+    chips: ["Next.js", "Flutter", "Django REST", "PostgreSQL"],
+    summary:
+      "MomCare is my final year project at Air University, built with a small team: a remote maternal health platform for hospitals. A mother wears a band that takes readings, the platform grades each reading as low, medium or high risk with the reason why, and an alert climbs a timed ladder of staff until somebody answers. I built the hospital web portal and the patient mobile app, and worked on the Django backend behind both.",
+    goal:
+      "Make sure a warning sign between two hospital visits does not wait to be noticed: give clinical staff one place to watch their patients, and give each mother a simple app for her week, her readings and a quick way to get help.",
+    built: [
+      {
+        title: "Hospital web portal",
+        text: "A Next.js and React site with a marketing part and one signed-in portal at /dashboard. The same page shows different views depending on who signed in: hospital admin, provider, nurse or care manager. It is a client of the Django API only; the site has no database of its own.",
+      },
+      {
+        title: "Sign-in that survives a reload without keeping a token on disk",
+        text: "The access token is held in memory only and the refresh token lives in an HttpOnly cookie that JavaScript never reads, so a reload or a new tab restores the session from the cookie. A request that gets a 401 refreshes once and retries, and the portal signs out after 30 minutes of inactivity.",
+      },
+      {
+        title: "Registration that is an application",
+        text: "A hospital applies at /register and cannot sign in until a platform admin approves it. Clinical staff never sign themselves up: a hospital admin invites them and they set their own password from a link.",
+      },
+      {
+        title: "Patient mobile app",
+        text: "A Flutter app for one woman: her pregnancy week, her readings, her risk, her appointments and a nearby-care map. It runs on Android and iOS, in English and Urdu (right-to-left included), with Riverpod for state, go_router for navigation and the sign-in token in secure storage.",
+      },
+      {
+        title: "The API behind both",
+        text: "A multi-tenant Django REST API with PostgreSQL, where many hospitals share one deployment and each hospital's data stays separate. It covers hospital registration with a review step, six roles, staff invitations, patients and pregnancy tracking, vitals from devices, a rules-based risk engine and alerts with a three-level escalation ladder. I contributed to this part together with a teammate who owns most of it.",
+      },
+    ],
+    stack: [
+      { group: "Web portal", items: ["Next.js", "React", "TypeScript", "Tailwind CSS", "TanStack Query", "Vitest"] },
+      { group: "Patient app", items: ["Flutter", "Dart", "Riverpod", "go_router", "Firebase Cloud Messaging"] },
+      { group: "Backend", items: ["Django REST Framework", "PostgreSQL", "Celery", "Redis"] },
+      { group: "Hosting", items: ["Vercel", "Railway"] },
+    ],
+    facts: [
+      { value: "2", label: "apps: hospital portal and patient app" },
+      { value: "6", label: "user roles in the platform" },
+      { value: "3", label: "levels in the alert ladder" },
+      { value: "2", label: "languages in the patient app" },
+    ],
+    outcome: [
+      "The hospital portal and the API are live at momcare.solutions and api.momcare.solutions.",
+      "The patient app runs on Android and iOS; its source is in a private repository.",
+      "A team project: the backend and the patient app are shared with teammates.",
+    ],
+    note: "A student project, not a medical device. The risk rules still need review by a practising obstetrician before any real clinical use, and the machine learning model is not connected to the live risk engine yet.",
+    live: "https://momcare.solutions",
+    repo: "https://github.com/MomCare-AI/momcare_web",
+    repoName: "momcare_web",
+    language: "TypeScript",
+    shot: "/projects/momcare-solutions.jpg",
+  },
+  {
     slug: "qa-with-zaka",
     title: "QA with Zaka",
     kind: "QA automation learning platform",
@@ -420,6 +481,7 @@ export function getProject(slug: string): Project | undefined {
 export const PROJECT_META: Record<string, string> = {
   "qa-with-zaka": "QA with Zaka: a QA automation learning platform by Zaka Ullah Waheed. Four courses (Python, Selenium, Playwright, Appium), a dashboard and an AI helper.",
   "zong-health-scanner": "Case study: a website health scanner built at Zong 5G. It loads a page in a real browser, runs eight checks and emails one report. By Zaka Ullah Waheed.",
+  "momcare-solutions": "Case study: MomCare Solutions, my final year project: a hospital web portal in Next.js and a Flutter patient app for remote maternal health monitoring.",
   "momcare-ai": "Case study: MomCare AI, a FastAPI backend that predicts maternal health risk (low, mid or high) from a patient's vitals. Built by Zaka Ullah Waheed.",
   glamourhub: "Case study: GlamourHub, a premium e-commerce web app for the Pakistani market with makeup, dressing and jewelry collections. By Zaka Ullah Waheed.",
   bazaarbox: "Case study: BazaarBox, a Flutter e-commerce app with a cart, checkout and a store-owner dashboard, running on Firebase. Built by Zaka Ullah Waheed.",

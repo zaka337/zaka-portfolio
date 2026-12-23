@@ -46,6 +46,15 @@ export const resume = {
 
   projects: [
     {
+      name: "MomCare Solutions",
+      meta: "Final year project: Next.js, Flutter, Django REST",
+      link: "momcare.solutions",
+      bullets: [
+        "Remote maternal health monitoring for hospitals, built with a team: readings are graded low, medium or high risk and alerts climb a timed ladder of staff. Built the hospital web portal in Next.js, React and TypeScript, with views that change by role and sign-in that keeps its token in memory with a refresh cookie.",
+        "Built the patient mobile app in Flutter and Riverpod for Android and iOS, in English and Urdu, and contributed to the multi-tenant Django REST API and PostgreSQL backend. Live in production.",
+      ],
+    },
+    {
       name: "QA with Zaka",
       meta: "React, TypeScript, Vite, Supabase, Stripe",
       link: "qa-with-zaka-4pc9.vercel.app",

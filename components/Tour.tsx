@@ -29,7 +29,7 @@ const STEPS: Step[] = [
   { path: "/about", target: ".st-hero-name", title: "The story", ms: 9000,
     text: "My story is told as you scroll: where I started, what I build with, and what I am learning now." },
   { path: "/projects", target: ".pj-hero", title: "The work", ms: 9000,
-    text: "Six projects, most of them live. Each opens into a case study: the goal, what I built, the stack and the outcome." },
+    text: "Seven projects, most of them live. Each opens into a case study: the goal, what I built, the stack and the outcome." },
   { path: "/projects/qa-with-zaka", target: ".lp", title: "Proof, not promises", ms: 10000,
     text: "Every case study ends with a button that checks the live site and the code while you watch. You do not have to take my word." },
   { path: "/contact-me", target: ".cm-brief-head", title: "Work together", ms: 9000,
