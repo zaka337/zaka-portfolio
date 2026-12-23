@@ -23,7 +23,7 @@ export const PAGE_DATES: Record<string, string> = {
   "/privacy": "2026-12-07",
   "/guides": "2026-12-04",
   "/glossary": "2026-12-12",
-  "/projects/momcare-solutions": "2026-12-20",
+  "/projects/momcare-solutions": "2026-12-24",
   "/projects/qa-with-zaka": "2026-12-20",
   "/projects/zong-health-scanner": "2026-12-20",
   "/projects/momcare-ai": "2026-12-20",
