@@ -79,6 +79,7 @@ export const HUB: HubGroup[] = [
       { id: "certificates", title: "Certificates and internships", blurb: "Courses, internship letters and recognition, each with who issued it, when, and a link to check it.", href: "/certificates", tags: ["WITH PROOF"] },
       { id: "tldr", title: "The short version", blurb: "What I do, three projects worth opening, and how to work with me, on one screen.", href: "/tldr", tags: ["THIRTY SECONDS", "ALSO IN URDU"] },
       { id: "mini-mayhem", title: "MINI MAYHEM", blurb: "A playable 3D racing game in the browser. Four tiny cars, giant cartoon heads, one island.", href: "/mini-mayhem", tags: ["FREE GAME"] },
+      { id: "racer", title: "Satti Racer: Islamabad", blurb: "A 3D race through the real street map of Islamabad, past the Centaurus and the metro stations, by day or night. A mountain valley is the second map. Keyboard or touch.", href: "/labs/racer", tags: ["FREE GAME", "3D", "HAS SOUND"] },
       { id: "privacy", title: "Privacy", blurb: "What this site keeps on your device, what it measures, and what happens to a message you send, in plain words.", href: "/privacy", tags: [] },
     ],
   },

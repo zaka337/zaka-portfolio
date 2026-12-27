@@ -313,6 +313,22 @@ export default function Projects() {
         </Reveal>
       </section>
 
+      {/* The second game: a static build of its own (public/labs/racer, docs/RACER.md), so this is a plain link and not a route */}
+      <section className="pj-game" aria-labelledby="pj-racer-h" style={{ paddingTop: 0 }}>
+        <Reveal distance={44} duration={900}>
+          <a className="pj-game-card" href="/labs/racer" aria-label="Play Satti Racer, a 3D race through Islamabad">
+            <Image className="pj-game-img" src="/racer-preview.jpg" alt="" width={1200} height={630} sizes="(max-width: 900px) 92vw, 54vw" draggable={false} />
+            <div className="pj-game-text">
+              <p className="pj-label">Playable in your browser</p>
+              <h2 id="pj-racer-h">SATTI RACER</h2>
+              <p className="pj-game-tag">Six cars. One city.</p>
+              <p className="pj-game-copy">A 3D race on the real street map of Islamabad, past the Centaurus and the metro stations, by day or by night, with a mountain valley as the second map. Keyboard or touch.</p>
+              <span className="pj-btn pj-btn-solid">Race now {'→'}</span>
+            </div>
+          </a>
+        </Reveal>
+      </section>
+
       {/* Closing */}
       <section className="pj-cta">
         <Reveal><p className="pj-label">That&apos;s the highlight reel</p></Reveal>

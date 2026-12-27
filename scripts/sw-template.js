@@ -32,7 +32,8 @@ const MAX_IMAGES = 160;
 // The perfume boutique's packed files and the manifest that names them (/labs/boutique, about 6 MB) are left to the browser's own cache: the files are
 // named after their content and cached for a year, and a stale copy of the manifest would point at files a later deploy had removed. (The page itself,
 // /labs/boutique with no slash after it, is not in this list, so it is still saved and still has its offline fallback.)
-const NEVER = [/^\/api\//, /^\/_vercel\//, /^\/whatsapp/, /^\/sw\.js$/, /^\/labs\/boutique\//, /^\/labs\/boutique-manifest\.json$/];
+// Satti Racer (/labs/racer) is left alone whole, page included: it is a separate static game of about 8 MB, and a saved page would ask for code files a later build had replaced.
+const NEVER = [/^\/api\//, /^\/_vercel\//, /^\/whatsapp/, /^\/sw\.js$/, /^\/labs\/boutique\//, /^\/labs\/boutique-manifest\.json$/, /^\/labs\/racer(\/|$)/];
 const IMMUTABLE = /^\/(_next\/static\/|Avatar\.glb$|mobile\.jpg$)/;
 
 self.addEventListener("install", (event) => {

@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 };
 
 /* A plain-language page. Every claim here is about what the code does (the cookie-free analytics in app/layout.tsx,
-   the contact route, the camera feature, the voice feature, the game's ad space, the launch badge at the end of the
+   the contact route, the camera feature, the voice feature, the game's ad space, the YouTube songs in the racing game (docs/RACER.md), the launch badge at the end of the
    contact page: components/LaunchBadge.tsx and img-src in next.config.ts). If any of those change, change this. */
 export default function PrivacyPage() {
   return (
@@ -38,7 +38,7 @@ export default function PrivacyPage() {
         <header className="rs-head">
           <h1>Privacy</h1>
           <p className="rs-title">How this site treats your data, in plain words.</p>
-          <p className="rs-contact"><span>Last updated 6 December 2026</span></p>
+          <p className="rs-contact"><span>Last updated 27 December 2026</span></p>
         </header>
 
         <section>
@@ -50,7 +50,7 @@ export default function PrivacyPage() {
             {adsEnabled
               ? "One exception is the ad in the MINI MAYHEM game, explained below."
               : "The game has an ad space that is switched off right now; what it would mean is explained below."}{" "}
-            The contact page also ends with a small badge picture that is loaded from another website; that is explained below too.
+            The contact page also ends with a small badge picture that is loaded from another website, and the car radio in Satti Racer can play songs from YouTube; both are explained below too.
           </p>
         </section>
 
@@ -105,6 +105,15 @@ export default function PrivacyPage() {
             record of when this site went online. The picture is loaded from their server, so they can see your IP address and that
             you came from this site, the way any server does when you load a picture from it. Nothing else is loaded from them.
             If you follow the badge you are on their website, with their own privacy rules.
+          </p>
+        </section>
+
+        <section>
+          <h2>The car radio in Satti Racer</h2>
+          <p>
+            The racing game Satti Racer has a car radio. Nothing is loaded from YouTube until you tap a song from its Naeem Hazarvi list;
+            then the song plays in YouTube{"'"}s own player, and Google{"'"}s privacy rules apply to it. Song files you add yourself are kept in
+            your browser only and are never uploaded.
           </p>
         </section>
 

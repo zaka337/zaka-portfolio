@@ -265,12 +265,15 @@ for (const p of [...routes].sort()) {
 }
 for (const p of Object.keys(UNLISTED)) if (!routes.has(p)) bad(`${p}: is on the UNLISTED list but is not a page of the site any more`);
 // the places that point at the pages that used to have no link at all
-for (const p of ["/labs/tesseract", "/labs/boutique", "/privacy"]) {
+for (const p of ["/labs/tesseract", "/labs/boutique", "/labs/racer", "/privacy"]) {
   if (!palette.includes(`"${p}"`)) bad(`${p}: missing from the Ctrl+K list (lib/palette.ts)`);
   if (!terminal.includes(`to: "${p}"`)) bad(`${p}: missing from the terminal's open list (components/Terminal.tsx)`);
 }
 if (!read("app/projects/(featured)/page.tsx").includes('href="/labs/tesseract"')) bad("the Projects page no longer links to /labs/tesseract");
 if (!read("app/projects/(featured)/page.tsx").includes('href="/labs/boutique"')) bad("the Projects page no longer links to /labs/boutique");
+if (!read("app/projects/(featured)/page.tsx").includes('href="/labs/racer"')) bad("the Projects page no longer links to /labs/racer");
+if (!inHub("/labs/racer")) bad("/labs/racer has no card on the tools hub (it is a static game in public/, so it is not among the routes checked above)");
+if (!/noindex/.test(read("public/labs/racer/index.html"))) bad("/labs/racer is no longer noindex (docs/RACER.md says why it is)");
 if (!read("app/contact-me/page.tsx").includes('href="/privacy"')) bad("the contact page no longer links to /privacy");
 // the lab is linked for visitors but stays out of search and the sitemap: it shows the same projects as /projects and must not compete with it
 if (!/index:\s*false/.test(read("app/labs/tesseract/page.tsx"))) bad("/labs/tesseract is no longer noindex (docs/TESSERACT.md says why it is)");

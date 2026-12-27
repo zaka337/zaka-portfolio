@@ -8,11 +8,13 @@ import type { NextConfig } from "next";
    allowed for this site only, because the hidden features use them. Production only: the
    development server needs eval, which this policy would block.
 
-   Two exceptions. (1) The one picture the site takes from another server: the "Established online" badge at the end
+   Three exceptions. (1) The one picture the site takes from another server: the "Established online" badge at the end
    of the contact page (components/LaunchBadge.tsx), from Website Launches. img-src names that single address (BADGE_HOST),
    nothing broader, and the privacy page says so. (2) When the game's ad space is switched on (the two NEXT_PUBLIC_ADS_*
    settings, lib/ads.ts), the MINI MAYHEM page alone also lets Google's ad servers in. Every other page keeps the strict
-   policy. Nothing else about the policy changes, and with the ad settings missing the ad part changes nothing at all. */
+   policy. Nothing else about the policy changes, and with the ad settings missing the ad part changes nothing at all.
+   (3) Satti Racer (/labs/racer, docs/RACER.md): its car radio can play songs in YouTube's own player, so that one address also
+   lets YouTube's player script and frame in. Nothing is loaded from YouTube until the driver taps a song. */
 const BADGE_HOST = "https://websitelaunches.com";
 const adsOn = /^ca-pub-\d{10,20}$/.test(process.env.NEXT_PUBLIC_ADS_CLIENT ?? "") && /^\d{6,20}$/.test(process.env.NEXT_PUBLIC_ADS_SLOT ?? "");
 const AD_HOSTS = [
@@ -20,7 +22,7 @@ const AD_HOSTS = [
   "https://*.doubleclick.net", "https://*.adtrafficquality.google", "https://www.googletagservices.com",
 ].join(" ");
 
-const securityHeaders = (ads: boolean) => [
+const securityHeaders = (ads: boolean, youtube = false) => [
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "SAMEORIGIN" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -33,12 +35,13 @@ const securityHeaders = (ads: boolean) => [
         key: "Content-Security-Policy",
         value: [
           "default-src 'self'",
-          `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${ads ? " " + AD_HOSTS : ""}`,
+          `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${ads ? " " + AD_HOSTS : ""}${youtube ? " https://www.youtube.com" : ""}`,
           "style-src 'self' 'unsafe-inline'",
           ads ? "img-src 'self' data: blob: https:" : `img-src 'self' data: blob: ${BADGE_HOST}`,
           "font-src 'self' data:",
           `connect-src 'self' data: blob:${ads ? " " + AD_HOSTS : ""}`,
           ...(ads ? [`frame-src ${AD_HOSTS}`] : []),
+          ...(youtube ? ["frame-src https://www.youtube-nocookie.com https://www.youtube.com"] : []),
           "media-src 'self' blob:",
           "worker-src 'self' blob:",
           "object-src 'none'",
@@ -54,11 +57,22 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // Satti Racer is a finished static game (built from its own project into public/labs/racer), not a route of this app
+  async rewrites() {
+    return [{ source: "/labs/racer", destination: "/labs/racer/index.html" }];
+  },
   async headers() {
     return [
       // Every page but the game gets the strict policy; the game gets it too unless its ad space is on (see above)
       { source: adsOn ? "/:path((?!mini-mayhem).*)" : "/:path*", headers: securityHeaders(false) },
       ...(adsOn ? [{ source: "/mini-mayhem", headers: securityHeaders(true) }] : []),
+      // The later entry wins where two match, so this replaces the strict policy for the racing game alone
+      { source: "/labs/racer", headers: securityHeaders(false, true) },
+      {
+        // The racing game's code: the file names carry a hash of their content
+        source: "/labs/racer/assets/:path+",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
       {
         // The service worker (written by scripts/make-sw.mjs): never cached, so a new deploy reaches every visitor
         source: "/sw.js",
@@ -114,6 +128,7 @@ const nextConfig: NextConfig = {
       ...to("/tools", ["/tool", "/toolbox", "/free-tools", "/tools/index"]),
       ...to("/services", ["/service", "/offers"]),
       ...to("/labs/boutique", ["/boutique", "/perfume", "/satti-dior", "/labs/perfume"]),
+      ...to("/labs/racer", ["/racer", "/satti-racer", "/sattiracer", "/labs/satti-racer"]),
       ...to("/certificates", ["/certificate", "/certification", "/certifications", "/certs", "/certified", "/credentials", "/internship", "/internships"]),
     ];
   },
