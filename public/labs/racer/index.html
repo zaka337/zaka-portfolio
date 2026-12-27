@@ -4,8 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Satti Racer: a 3D racing game in Islamabad</title><meta name="description" content="A free 3D racing game in the browser: six cars on the real streets of Islamabad, or a mountain valley at sunset. Works on phones, tablets and computers."><meta name="robots" content="noindex,nofollow"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#0b0f1a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b3141f'/%3E%3Cpath d='M7 24 15 8h11l-2 4h-7l-1 3h6l-2 4h-6l-2 5z' fill='%23ffd34a'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="/labs/racer/assets/index-CcRykhBX.js"></script>
-  <link rel="stylesheet" crossorigin href="/labs/racer/assets/index-BthkOOb8.css">
+  <script type="module" crossorigin src="/labs/racer/assets/index-Df_LrRKe.js"></script>
+  <link rel="stylesheet" crossorigin href="/labs/racer/assets/index-Cz9DvfD1.css">
 </head>
 <body>
 <canvas id="gl" aria-label="Racing game view"></canvas>
@@ -22,7 +22,7 @@
   <div class="stage" role="group" aria-label="Where to drive"><button id="scity" aria-pressed="true">Islamabad</button><button id="svalley" aria-pressed="false">Mountain valley</button></div>
   <div class="go"><button id="race" class="main">Race</button><button id="roam">Free drive</button><button id="mradio">Car radio</button><button id="mday">Switch to day</button><button id="mfull" hidden>Full screen</button></div>
   </div>
-  <p class="keys"><kbd>W A S D</kbd> or arrows drive <kbd>Space</kbd> drift <kbd>Shift</kbd> nitro <kbd>C</kbd> camera <kbd>R</kbd> reset <kbd>M</kbd> radio <kbd>N</kbd> next song <kbd>T</kbd> day or night <kbd>P</kbd> engine room</p>
+  <p class="keys"><kbd>W A S D</kbd> or arrows drive <kbd>Space</kbd> drift <kbd>Shift</kbd> nitro <kbd>C</kbd> camera <kbd>Mouse</kbd> look around <kbd>B</kbd> look back <kbd>R</kbd> reset <span class="own"><kbd>M</kbd> radio <kbd>N</kbd> next song </span><kbd>T</kbd> day or night <kbd>P</kbd> engine room</p>
 </section>
 <div id="hud" hidden>
   <div id="pos"><b id="place">1</b><span id="of"></span></div>
@@ -32,14 +32,15 @@
   <div id="street"></div><div id="msg" role="status"></div>
 </div>
 <div id="touch" hidden><div id="steer"><button data-k="left" aria-label="Steer left">&#9664;&#xFE0E;</button><button data-k="right" aria-label="Steer right">&#9654;&#xFE0E;</button></div><div id="pedals"><button data-k="hand">Drift</button><button data-k="nitro">Nitro</button><button data-k="brake">Brake</button><button data-k="gas">Gas</button></div></div>
-<div id="tools" hidden><button id="bpause" aria-label="Pause">II</button><button id="bday">Day</button><button id="bradio">Radio</button><button id="bmus" aria-pressed="true">Music</button><button id="bmute" aria-pressed="true">Sound</button><button id="btech">Engine room</button></div>
+<div id="tools" hidden><button id="bpause" aria-label="Pause">II</button><button id="bday">Day</button><button id="bcam" aria-expanded="false" aria-controls="camera">Camera</button><button id="bradio">Radio</button><button id="bmus" aria-pressed="true">Music</button><button id="bmute" aria-pressed="true">Sound</button><button id="btech">Engine room</button></div>
 <aside id="tech" hidden><h3>Engine room</h3><p id="tfps"></p><ul id="tlist"></ul></aside>
+<aside id="camera" hidden aria-label="Camera"><h3>Camera</h3><button id="cclose" aria-label="Close camera settings">Close</button><div id="cviews" role="group" aria-label="View"></div><div id="csliders"></div><div class="go"><button id="cback" aria-pressed="true">Look returns by itself</button><button id="cinv" aria-pressed="false">Invert up and down</button><button id="creset">Reset</button></div><p class="mhelp">Drag the picture to look around. Click it once to let the mouse steer the view, Esc to stop. The wheel zooms.</p><p class="thelp">Drag the picture with a finger to look around.</p></aside>
 <aside id="radio" hidden aria-label="Car radio"><h3>Car radio</h3><button id="rclose" aria-label="Close radio">Close</button>
   <h4>Audio songs</h4><p>Add song files from this device, or drop them on the game. It plays about one minute of each, from the loudest part. Only sound, no internet, no ads. They stay in this browser.</p><ul id="rmine"></ul><div class="go"><button id="radd">Add songs</button><button id="rclear" hidden>Remove my songs</button></div><input id="rfile" type="file" accept="audio/*" multiple hidden><p id="rnote" role="status"></p>
   <h4>Naeem Hazarvi</h4><p>His most replayed parts, one minute each, from his official YouTube channel. YouTube only plays with its small video showing. Add your own file of a song, with the song name in the file name, and it plays as audio here.</p><ul id="rnaeem"></ul></aside>
 <div id="rnow" hidden><div id="rvideo"><div id="rframe"></div></div><p><b id="rname"></b><span id="rby"></span></p><button id="rnext">Next song</button><button id="roff">Radio off</button></div>
 <section id="end" hidden><h2 id="etitle"></h2><ol id="elist"></ol><div class="go"><button id="again" class="main">Race again</button><button id="tomenu">Change car</button></div></section>
-<section id="paused" hidden><h2>Paused</h2><div class="go"><button id="resume" class="main">Resume</button><button id="quit">Quit to menu</button></div><div class="go"><button id="pcam">Change camera</button><button id="pfix">Back on the road</button><button id="pmus" aria-pressed="true">Game music</button></div></section>
+<section id="paused" hidden><h2>Paused</h2><div class="go"><button id="resume" class="main">Resume</button><button id="quit">Quit to menu</button></div><div class="go"><button id="pcam">Camera</button><button id="pfix">Back on the road</button><button id="pmus" aria-pressed="true">Game music</button></div></section>
 <section id="lost" hidden><h2>Picture lost</h2><p>This device ran out of graphics memory. Loading the game again usually fixes it.</p><div class="go"><button id="reload" class="main">Load again</button></div></section>
 <footer id="credit">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors &middot; <a href="/labs/racer/credits.html" target="_blank" rel="noopener">3D model credits</a></footer>
 </body>

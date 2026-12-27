@@ -18,3 +18,7 @@ In the game's project run `npm run live`. It type-checks, builds with the addres
 - **The name is Satti Racer.** Not the name of the film series, which is a trademark. All cars, shops and posters carry invented brands.
 - **No song files in the repository.** The radio plays the visitor's own files, which stay in their browser, or YouTube's official player.
 - Data files are gzipped (`.bin.gz`) and opened in the browser with DecompressionStream (Safari 16.4 or later).
+
+## Camera (December 2026)
+
+Four views, mouse and finger look, a Camera panel and real interiors. How it works is in the README of the satti-racer repository. The edition for game sites (`npm run portal` there) is not used on this site.
