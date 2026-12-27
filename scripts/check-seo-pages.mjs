@@ -272,6 +272,7 @@ for (const p of ["/labs/tesseract", "/labs/boutique", "/labs/racer", "/privacy"]
 if (!read("app/projects/(featured)/page.tsx").includes('href="/labs/tesseract"')) bad("the Projects page no longer links to /labs/tesseract");
 if (!read("app/projects/(featured)/page.tsx").includes('href="/labs/boutique"')) bad("the Projects page no longer links to /labs/boutique");
 if (!read("app/projects/(featured)/page.tsx").includes('href="/labs/racer"')) bad("the Projects page no longer links to /labs/racer");
+if (!read("components/PlayDoor.tsx").includes('href="/labs/racer"')) bad("the home page sticker no longer opens /labs/racer");
 if (!inHub("/labs/racer")) bad("/labs/racer has no card on the tools hub (it is a static game in public/, so it is not among the routes checked above)");
 if (!/noindex/.test(read("public/labs/racer/index.html"))) bad("/labs/racer is no longer noindex (docs/RACER.md says why it is)");
 if (!read("app/contact-me/page.tsx").includes('href="/privacy"')) bad("the contact page no longer links to /privacy");

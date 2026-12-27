@@ -10,7 +10,7 @@ In the game's project run `npm run live`. It type-checks, builds with the addres
 
 - `next.config.ts`: a rewrite serves `/labs/racer/index.html` at `/labs/racer`; mistyped addresses redirect to it; the game's code files are cached for a year; this one address also allows YouTube's player (the car radio), and nothing is loaded from YouTube until a song is tapped.
 - `scripts/sw-template.js`: the service worker leaves the game alone, so a saved page can never ask for code files a later build replaced. The game does not work offline.
-- Links: a card on `/tools`, a card on `/projects`, Ctrl+K, and `racer` in the terminal. It is `noindex` and not in the sitemap, like the other labs. `scripts/check-seo-pages.mjs` guards the links and the `noindex`.
+- Links: the round PLAY sticker on the home page (`components/PlayDoor.tsx`), a card on `/tools`, a card on `/projects`, Ctrl+K, and `racer` in the terminal. It is `noindex` and not in the sitemap, like the other labs. `scripts/check-seo-pages.mjs` guards the links and the `noindex`.
 
 ## Rules
 
